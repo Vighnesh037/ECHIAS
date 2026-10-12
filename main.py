@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 app = FastAPI(
     title="ECHIAS Integration API",
     description="Prototype federated retrieval from independent synthetic HIPs",
-    version="0.2.0",
+    version="0.3.0",
 )
 
 HIP_SERVICES = {
@@ -39,15 +39,18 @@ async def health():
 
 
 async def retrieve_from_hip(client, hip_id, base_url, patient_key):
-    url = f"{base_url.rstrip('/')}/patients/{patient_key}/records"
+    records_url = (
+        f"{base_url.rstrip('/')}/patients/{patient_key}/records"
+    )
 
     try:
-        response = await client.get(url)
+        response = await client.get(records_url)
 
         if response.status_code == 404:
             return {
                 "hip_id": hip_id,
                 "status": "patient_not_found",
+                "source_file": None,
                 "records": None,
             }
 
@@ -55,6 +58,7 @@ async def retrieve_from_hip(client, hip_id, base_url, patient_key):
             return {
                 "hip_id": hip_id,
                 "status": "unavailable",
+                "source_file": None,
                 "records": None,
             }
 
@@ -63,23 +67,69 @@ async def retrieve_from_hip(client, hip_id, base_url, patient_key):
                 "hip_id": hip_id,
                 "status": "provider_error",
                 "http_status": response.status_code,
+                "source_file": None,
                 "records": None,
             }
 
         response.raise_for_status()
         bundle = response.json()
 
-        if not isinstance(bundle, dict) or bundle.get("resourceType") != "Bundle":
+        if (
+            not isinstance(bundle, dict)
+            or bundle.get("resourceType") != "Bundle"
+        ):
             return {
                 "hip_id": hip_id,
                 "status": "invalid_response",
+                "source_file": None,
                 "records": None,
             }
+
+        # Obtain source metadata separately.
+        # Keep the original FHIR Bundle unchanged.
+        source_file = None
+        metadata_status = "unavailable"
+
+        metadata_url = (
+            f"{base_url.rstrip('/')}/patients/{patient_key}"
+        )
+
+        try:
+            metadata_response = await client.get(metadata_url)
+
+            if metadata_response.status_code == 200:
+                metadata = metadata_response.json()
+
+                if (
+                    isinstance(metadata, dict)
+                    and metadata.get("hip_id") == hip_id
+                    and isinstance(metadata.get("patient"), dict)
+                    and metadata.get("source_file")
+                ):
+                    source_file = metadata["source_file"]
+                    metadata_status = "verified"
+                else:
+                    metadata_status = "invalid_response"
+
+            elif metadata_response.status_code == 404:
+                metadata_status = "patient_not_found"
+            else:
+                metadata_status = "metadata_error"
+
+        except httpx.TimeoutException:
+            metadata_status = "timeout"
+        except httpx.ConnectError:
+            metadata_status = "connection_error"
+        except (ValueError, httpx.DecodingError):
+            metadata_status = "invalid_response"
+        except httpx.HTTPError:
+            metadata_status = "metadata_error"
 
         return {
             "hip_id": hip_id,
             "status": "success",
-            "source_file": bundle.get("source_file"),
+            "source_file": source_file,
+            "metadata_status": metadata_status,
             "records": bundle,
         }
 
@@ -87,6 +137,7 @@ async def retrieve_from_hip(client, hip_id, base_url, patient_key):
         return {
             "hip_id": hip_id,
             "status": "timeout",
+            "source_file": None,
             "records": None,
         }
 
@@ -94,6 +145,7 @@ async def retrieve_from_hip(client, hip_id, base_url, patient_key):
         return {
             "hip_id": hip_id,
             "status": "connection_error",
+            "source_file": None,
             "records": None,
         }
 
@@ -102,6 +154,7 @@ async def retrieve_from_hip(client, hip_id, base_url, patient_key):
             "hip_id": hip_id,
             "status": "http_error",
             "http_status": exc.response.status_code,
+            "source_file": None,
             "records": None,
         }
 
@@ -109,6 +162,7 @@ async def retrieve_from_hip(client, hip_id, base_url, patient_key):
         return {
             "hip_id": hip_id,
             "status": "invalid_response",
+            "source_file": None,
             "records": None,
         }
 
@@ -121,14 +175,18 @@ async def federated_patient_records(patient_key: str):
         results = await asyncio.gather(
             *[
                 retrieve_from_hip(
-                    client, hip_id, base_url, patient_key
+                    client,
+                    hip_id,
+                    base_url,
+                    patient_key,
                 )
                 for hip_id, base_url in HIP_SERVICES.items()
             ]
         )
 
     successful = sum(
-        result["status"] == "success" for result in results
+        result["status"] == "success"
+        for result in results
     )
 
     if successful == 0:
@@ -145,7 +203,8 @@ async def federated_patient_records(patient_key: str):
     return {
         "patient_key": patient_key,
         "status": (
-            "complete" if successful == len(results)
+            "complete"
+            if successful == len(results)
             else "partial"
         ),
         "successful_sources": successful,
