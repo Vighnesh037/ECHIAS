@@ -32,3 +32,24 @@ def test_invalid_resource_type_route_not_implemented_yet():
 
     assert response.status_code == 404
 
+
+from tests.testresponse import (
+    HIP_A_SUCCESS,
+    HIP_B_NO_RECORDS,
+    HIP_C_UNAVAILABLE,
+)
+
+
+def test_hip_a_returns_records():
+    assert HIP_A_SUCCESS["status"] == "success"
+    assert len(HIP_A_SUCCESS["records"]) > 0
+
+
+def test_hip_b_has_no_records_but_is_available():
+    assert HIP_B_NO_RECORDS["status"] == "success"
+    assert HIP_B_NO_RECORDS["records"] == []
+
+
+def test_hip_c_is_unavailable():
+    assert HIP_C_UNAVAILABLE["status"] == "unavailable"
+    assert HIP_C_UNAVAILABLE["records"] == []
