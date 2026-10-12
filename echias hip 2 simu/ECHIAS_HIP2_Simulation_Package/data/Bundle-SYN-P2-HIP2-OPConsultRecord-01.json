@@ -1,0 +1,470 @@
+{
+  "resourceType": "Bundle",
+  "id": "SYN-P2-HIP2-OPConsultRecord-01",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-09-29T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "http://hip.in",
+    "value": "fc4bb0cb-f441-5fd4-8c89-fbece195e060"
+  },
+  "type": "document",
+  "timestamp": "2026-09-29T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:a452f199-719c-5a31-adde-20a25e1eb0ee",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "a452f199-719c-5a31-adde-20a25e1eb0ee",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-09-29T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://ndhm.in/phr",
+          "value": "09c0399b-044e-593a-90a7-47730399843a"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+          "display": "Meena K. Nair (Synthetic P2)"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e9ecbae3-05f5-5ecf-9f59-decb8b3793ec",
+          "display": "Encounter"
+        },
+        "date": "2026-09-29T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:1faf35c2-fb7d-5612-8673-a589cb708807",
+            "display": "Dr. Synthetic Physician Two"
+          }
+        ],
+        "title": "Consultation Report",
+        "custodian": {
+          "reference": "urn:uuid:fec87107-9413-556b-a3f1-5ffadb494e1f",
+          "display": "HIP2 Synthetic Clinic"
+        },
+        "section": [
+          {
+            "title": "Chief complaints",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:0d480f4d-1b5c-5ce7-ba5d-ddc0976d50f2",
+                "display": "Headache"
+              }
+            ]
+          },
+          {
+            "title": "Medical History",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:94d57edf-9f2f-5a66-8f25-7e37adb730f5",
+                "display": "Essential hypertension"
+              }
+            ]
+          },
+          {
+            "title": "Medications",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:73166f29-387e-52b6-b4e4-ea493f59ec96",
+                "display": "Amlodipine (current)"
+              },
+              {
+                "reference": "urn:uuid:a6247a1a-4b2a-5548-a6b5-149b3220566c",
+                "display": "Amlodipine (ordered)"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Composition: Consultation Report</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1faf35c2-fb7d-5612-8673-a589cb708807",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "1faf35c2-fb7d-5612-8673-a589cb708807",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MD",
+                  "display": "Medical License number"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-0000-0000-2001"
+          }
+        ],
+        "name": [
+          {
+            "text": "Dr. Synthetic Physician Two"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Dr. Synthetic Physician Two</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fec87107-9413-556b-a3f1-5ffadb494e1f",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "fec87107-9413-556b-a3f1-5ffadb494e1f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "HIP2-0001"
+          }
+        ],
+        "name": "HIP2 Synthetic Clinic",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+91 000 0000 0002",
+            "use": "work"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: HIP2 Synthetic Clinic</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0002"
+          }
+        ],
+        "name": [
+          {
+            "text": "Meena K. Nair (Synthetic P2)"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+919000000002",
+            "use": "home"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1965-08-02",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Meena K. Nair (Synthetic P2)</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e9ecbae3-05f5-5ecf-9f59-decb8b3793ec",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "e9ecbae3-05f5-5ecf-9f59-decb8b3793ec",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://ndhm.in",
+            "value": "HIP2-ENC-0002"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+          "display": "Meena K. Nair (Synthetic P2)"
+        },
+        "period": {
+          "start": "2026-09-29T10:00:00+05:30",
+          "end": "2026-09-29T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Ambulatory visit 2026-09-29</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0d480f4d-1b5c-5ce7-ba5d-ddc0976d50f2",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "0d480f4d-1b5c-5ce7-ba5d-ddc0976d50f2",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "25064002",
+              "display": "Headache"
+            }
+          ],
+          "text": "Headache"
+        },
+        "subject": {
+          "reference": "urn:uuid:314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+          "display": "Meena K. Nair (Synthetic P2)"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Headache</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:94d57edf-9f2f-5a66-8f25-7e37adb730f5",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "94d57edf-9f2f-5a66-8f25-7e37adb730f5",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59621000",
+              "display": "Essential hypertension"
+            }
+          ],
+          "text": "Essential hypertension"
+        },
+        "subject": {
+          "reference": "urn:uuid:314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+          "display": "Meena K. Nair (Synthetic P2)"
+        },
+        "onsetDateTime": "2015-02-10",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Essential hypertension</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:73166f29-387e-52b6-b4e4-ea493f59ec96",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "73166f29-387e-52b6-b4e4-ea493f59ec96",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "386864001",
+              "display": "Amlodipine (substance)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+          "display": "Meena K. Nair (Synthetic P2)"
+        },
+        "effectivePeriod": {
+          "start": "2015-02-10"
+        },
+        "dateAsserted": "2026-09-29T10:30:00+05:30",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Amlodipine (substance)</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a6247a1a-4b2a-5548-a6b5-149b3220566c",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "a6247a1a-4b2a-5548-a6b5-149b3220566c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationRequest"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "386864001",
+              "display": "Amlodipine (substance)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:314310a0-3cbd-58c8-b6a5-b9d92a5992c1",
+          "display": "Meena K. Nair (Synthetic P2)"
+        },
+        "authoredOn": "2026-09-29",
+        "requester": {
+          "reference": "urn:uuid:1faf35c2-fb7d-5612-8673-a589cb708807",
+          "display": "Dr. Synthetic Physician Two"
+        },
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:94d57edf-9f2f-5a66-8f25-7e37adb730f5",
+            "display": "Essential hypertension"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "10 mg orally once daily in the morning  [DOSE DIFFERS from HIP1: 5 mg]",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ]
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationRequest: Amlodipine (substance)</div>"
+        }
+      }
+    }
+  ]
+}

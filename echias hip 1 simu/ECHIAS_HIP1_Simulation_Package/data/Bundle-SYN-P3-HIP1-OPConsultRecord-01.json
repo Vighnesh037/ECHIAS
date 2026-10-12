@@ -1,0 +1,610 @@
+{
+  "resourceType": "Bundle",
+  "id": "SYN-P3-HIP1-OPConsultRecord-01",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-09-16T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "http://hip.in",
+    "value": "a7ccd0a1-1cf6-5d6a-91cf-cbe1a01e1963"
+  },
+  "type": "document",
+  "timestamp": "2026-09-16T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:9e55e421-e357-5cf7-82dd-951b46f99c73",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "9e55e421-e357-5cf7-82dd-951b46f99c73",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-09-16T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://ndhm.in/phr",
+          "value": "7827702d-c71c-59ed-878f-410ceaf65990"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "encounter": {
+          "reference": "urn:uuid:0188929a-ec71-5ca0-8a2c-4c054b8d0043",
+          "display": "Encounter"
+        },
+        "date": "2026-09-16T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:f29d02ca-0e7d-5574-bfeb-549551958c93",
+            "display": "Dr. Synthetic Physician One"
+          }
+        ],
+        "title": "Consultation Report",
+        "custodian": {
+          "reference": "urn:uuid:276ad89a-4bd2-55db-b645-71f9bcf87be9",
+          "display": "HIP1 Synthetic Hospital"
+        },
+        "section": [
+          {
+            "title": "Chief complaints",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:d9a29283-2269-5192-9bf1-0730e87e7529",
+                "display": "Wheezing"
+              },
+              {
+                "reference": "urn:uuid:4cae8f44-b3ea-5cfa-b9de-5fab0675372a",
+                "display": "Cough"
+              }
+            ]
+          },
+          {
+            "title": "Allergies",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "722446000",
+                  "display": "Allergy record"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:b22ba1ee-ec3a-5b2c-82b8-0bafdfcb6240",
+                "display": "Allergy to peanut"
+              }
+            ]
+          },
+          {
+            "title": "Medical History",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:724e2580-814c-595f-b5e0-8371775f9c41",
+                "display": "Asthma"
+              }
+            ]
+          },
+          {
+            "title": "Medications",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:5ad76b5c-9a3e-535a-95cb-fdb1fcd9c3bc",
+                "display": "Albuterol (current)"
+              },
+              {
+                "reference": "urn:uuid:da6798b2-25ee-5417-aea5-2958e0f7f8a8",
+                "display": "Albuterol (ordered)"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Composition: Consultation Report</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f29d02ca-0e7d-5574-bfeb-549551958c93",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "f29d02ca-0e7d-5574-bfeb-549551958c93",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MD",
+                  "display": "Medical License number"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-0000-0000-1001"
+          }
+        ],
+        "name": [
+          {
+            "text": "Dr. Synthetic Physician One"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Dr. Synthetic Physician One</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:276ad89a-4bd2-55db-b645-71f9bcf87be9",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "276ad89a-4bd2-55db-b645-71f9bcf87be9",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "HIP1-0001"
+          }
+        ],
+        "name": "HIP1 Synthetic Hospital",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+91 000 0000 0001",
+            "use": "work"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: HIP1 Synthetic Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0003"
+          }
+        ],
+        "name": [
+          {
+            "text": "Aarav Menon (Synthetic P3)"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+919000000003",
+            "use": "home"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "2018-11-20",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Aarav Menon (Synthetic P3)</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0188929a-ec71-5ca0-8a2c-4c054b8d0043",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "0188929a-ec71-5ca0-8a2c-4c054b8d0043",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://ndhm.in",
+            "value": "HIP1-ENC-0003"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "period": {
+          "start": "2026-09-16T10:00:00+05:30",
+          "end": "2026-09-16T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Ambulatory visit 2026-09-16</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b22ba1ee-ec3a-5b2c-82b8-0bafdfcb6240",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "b22ba1ee-ec3a-5b2c-82b8-0bafdfcb6240",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/AllergyIntolerance"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "food"
+        ],
+        "criticality": "high",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91935009",
+              "display": "Allergy to peanut"
+            }
+          ],
+          "text": "Peanut allergy"
+        },
+        "patient": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "recordedDate": "2026-09-16T10:15:00+05:30",
+        "recorder": {
+          "reference": "urn:uuid:f29d02ca-0e7d-5574-bfeb-549551958c93",
+          "display": "Dr. Synthetic Physician One"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "126485001",
+                    "display": "Urticaria"
+                  }
+                ]
+              }
+            ],
+            "severity": "moderate"
+          }
+        ],
+        "note": [
+          {
+            "text": "Synthetic."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC AllergyIntolerance: Peanut allergy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d9a29283-2269-5192-9bf1-0730e87e7529",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "d9a29283-2269-5192-9bf1-0730e87e7529",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "56018004",
+              "display": "Wheezing"
+            }
+          ],
+          "text": "Wheezing"
+        },
+        "subject": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Wheezing</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4cae8f44-b3ea-5cfa-b9de-5fab0675372a",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "4cae8f44-b3ea-5cfa-b9de-5fab0675372a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "49727002",
+              "display": "Cough"
+            }
+          ],
+          "text": "Cough"
+        },
+        "subject": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Cough</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:724e2580-814c-595f-b5e0-8371775f9c41",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "724e2580-814c-595f-b5e0-8371775f9c41",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "195967001",
+              "display": "Asthma"
+            }
+          ],
+          "text": "Asthma"
+        },
+        "subject": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "onsetDateTime": "2022-04-01",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Asthma</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5ad76b5c-9a3e-535a-95cb-fdb1fcd9c3bc",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "5ad76b5c-9a3e-535a-95cb-fdb1fcd9c3bc",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "372897005",
+              "display": "Albuterol (substance)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "effectivePeriod": {
+          "start": "2022-04-01"
+        },
+        "dateAsserted": "2026-09-16T10:30:00+05:30",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Albuterol (substance)</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:da6798b2-25ee-5417-aea5-2958e0f7f8a8",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "da6798b2-25ee-5417-aea5-2958e0f7f8a8",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationRequest"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "372897005",
+              "display": "Albuterol (substance)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:f0926b49-7f65-53d3-a7a4-4cc968c56fca",
+          "display": "Aarav Menon (Synthetic P3)"
+        },
+        "authoredOn": "2026-09-16",
+        "requester": {
+          "reference": "urn:uuid:f29d02ca-0e7d-5574-bfeb-549551958c93",
+          "display": "Dr. Synthetic Physician One"
+        },
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:724e2580-814c-595f-b5e0-8371775f9c41",
+            "display": "Asthma"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "2 puffs inhaled when wheezing, up to every 6 hours",
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ]
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationRequest: Albuterol (substance)</div>"
+        }
+      }
+    }
+  ]
+}
