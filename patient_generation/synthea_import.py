@@ -1,0 +1,287 @@
+"""Import a synthetic Synthea FHIR R4 export into provider-owned study documents."""
+import json
+from collections import defaultdict
+from datetime import datetime, timezone
+from hashlib import sha256
+from pathlib import Path
+from uuid import NAMESPACE_URL, uuid5
+
+from emergency_evidence import (
+    MEDICATION_UNITS, OBSERVATION_UNITS, PATIENT_ID_SYSTEM, codings, fhir_id,
+    normalize_date, objects, reference, safe_quantity, version,
+)
+
+MAPPING_VERSION = 1
+SYNTHEA_SOURCE_SYSTEM = "https://github.com/synthetichealth/synthea"
+FIRST_PATIENT = 101
+MAX_EVENTS_PER_TYPE = 12
+ACUTE_ENCOUNTERS = ("EMER", "IMP", "ACUTE", "ICU")
+ALLERGY_VERIFICATION = "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
+DATE_FIELD = {
+    "AllergyIntolerance": "recordedDate", "Condition": "recordedDate",
+    "MedicationRequest": "authoredOn", "MedicationStatement": "dateAsserted",
+    "Observation": "effectiveDateTime",
+}
+RESOURCE_LABELS = {
+    "AllergyIntolerance": "Allergies", "Condition": "Conditions",
+    "MedicationRequest": "Medication orders", "MedicationStatement": "Medication statements",
+    "Observation": "Observations",
+}
+MEDICATION_STATUSES = {
+    "MedicationRequest": ("active", "on-hold", "cancelled", "completed", "entered-in-error", "stopped", "draft", "unknown"),
+    "MedicationStatement": ("active", "completed", "entered-in-error", "intended", "stopped", "on-hold", "unknown", "not-taken"),
+}
+MEDICATION_INTENTS = ("proposal", "plan", "order", "original-order", "reflex-order", "filler-order", "instance-order", "option")
+OBSERVATION_STATUSES = ("registered", "preliminary", "final", "amended", "corrected", "cancelled", "entered-in-error", "unknown")
+
+
+def entry_aliases(entry):
+    resource = entry["resource"]
+    return {value for value in (entry.get("fullUrl"), f"{resource['resourceType']}/{resource['id']}",
+                                f"urn:uuid:{resource['id']}") if isinstance(value, str) and value}
+
+
+def load_patients(export_directory):
+    patients = {}
+    for path in sorted(export_directory.glob("*.json")):
+        try:
+            bundle = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"Cannot read Synthea JSON export {path.name}") from exc
+        if not isinstance(bundle, dict) or bundle.get("resourceType") != "Bundle" or not isinstance(bundle.get("entry", []), list):
+            raise ValueError(f"Expected a Synthea FHIR Bundle in {path.name}")
+        entries = [
+            entry for entry in objects(bundle.get("entry"))
+            if isinstance(entry.get("resource"), dict)
+        ]
+        anchors = [entry for entry in entries if entry["resource"].get("resourceType") == "Patient"]
+        if not anchors:  # Synthea also exports hospital and practitioner Bundles.
+            continue
+        if len(anchors) != 1:
+            raise ValueError(f"Expected exactly one patient in {path.name}")
+        anchor = anchors[0]
+        patient = anchor["resource"]
+        source_id = patient.get("id")
+        birth_date = normalize_date(patient.get("birthDate"))
+        if not fhir_id(source_id) or not birth_date or len(birth_date) != 10 or source_id in patients:
+            raise ValueError(f"Invalid or repeated patient identity in {path.name}")
+        identifiers = objects(patient.get("identifier"))
+        if not any(value.get("system") == SYNTHEA_SOURCE_SYSTEM and value.get("value") == source_id
+                   for value in identifiers):
+            raise ValueError(f"Patient in {path.name} lacks its Synthea source identifier")
+        patients[source_id] = (anchor, entries)
+    return patients
+
+
+def concept(value):
+    return {"coding": codings(value)}
+
+
+def keep_concepts(fields, source, names):
+    for name in names:
+        if values := codings(source.get(name)):
+            fields[name] = {"coding": values}
+
+
+def authored_dosages(source):
+    instructions = []
+    for entry in objects(source):
+        dosage = {}
+        keep_concepts(dosage, entry, ("route",))
+        amounts = []
+        for dose in objects(entry.get("doseAndRate")):
+            quantity = dose.get("doseQuantity")
+            if safe_quantity(quantity, MEDICATION_UNITS, positive=True):
+                amounts.append({"doseQuantity": {key: quantity[key] for key in ("value", "code", "system")}})
+        if amounts:
+            dosage["doseAndRate"] = amounts
+        if dosage:
+            instructions.append(dosage)
+    return instructions
+
+
+def clinical_fields(resource):
+    """Keep interoperable coded fields and omit raw exports, narrative, and identifiers."""
+    kind = resource["resourceType"]
+    fields = {"resourceType": kind}
+    if date := normalize_date(resource.get(DATE_FIELD[kind])):
+        fields[DATE_FIELD[kind]] = date
+    if kind in MEDICATION_STATUSES:
+        status = resource.get("status")
+        medication = codings(resource.get("medicationCodeableConcept"))
+        if status not in MEDICATION_STATUSES[kind] or not medication:
+            return []
+        fields.update(status=status, medicationCodeableConcept={"coding": medication})
+        if kind == "MedicationRequest":
+            intent = resource.get("intent")
+            if intent not in MEDICATION_INTENTS:
+                return []
+            fields["intent"] = intent
+        dosage = "dosageInstruction" if kind == "MedicationRequest" else "dosage"
+        if instructions := authored_dosages(resource.get(dosage)):
+            fields[dosage] = instructions
+        return [("", fields)]
+    if kind != "Observation":
+        if not codings(resource.get("code")):
+            return []
+        fields["code"] = concept(resource["code"])
+        keep_concepts(fields, resource, ("clinicalStatus", "verificationStatus"))
+        if kind == "AllergyIntolerance":
+            entered_in_error = any(
+                code["system"] == ALLERGY_VERIFICATION and code["code"] == "entered-in-error"
+                for code in codings(fields.get("verificationStatus"))
+            )
+            if entered_in_error:
+                fields.pop("clinicalStatus", None)
+            elif "clinicalStatus" not in fields:
+                return []
+            if resource.get("criticality") in ("low", "high", "unable-to-assess"):
+                fields["criticality"] = resource["criticality"]
+        if kind == "Condition" and (onset := normalize_date(resource.get("onsetDateTime"))):
+            fields["onsetDateTime"] = onset
+        return [("", fields)]
+    observed = normalize_date(resource.get("effectiveDateTime"), day_allowed=False)
+    status = resource.get("status")
+    if not observed or status not in OBSERVATION_STATUSES:
+        return []
+    parts = []
+    # Split supported quantity components, such as systolic/diastolic pressure,
+    # into separate local evidence while retaining the parent resource lineage.
+    for index, sample in enumerate([resource, *objects(resource.get("component"))]):
+        quantity = sample.get("valueQuantity")
+        if codings(sample.get("code")) and (value := safe_quantity(quantity, OBSERVATION_UNITS)):
+            parts.append((str(index), {
+                **fields, "status": status, "effectiveDateTime": observed,
+                "code": concept(sample["code"]),
+                "valueQuantity": {**value, "system": quantity["system"], "code": quantity["code"]},
+            }))
+    return parts
+
+
+def instant(value):
+    return datetime.fromisoformat(value if len(value) > 10 else value + "T00:00:00+00:00").astimezone(timezone.utc)
+
+
+def fragment(anchor, entries):
+    aliases = entry_aliases(anchor)
+    encounters = {}
+    for entry in entries:
+        encounter = entry["resource"]
+        if (encounter.get("resourceType") == "Encounter" and fhir_id(encounter.get("id"))
+                and reference(encounter.get("subject")) in aliases):
+            encounters.update({alias: encounter for alias in entry_aliases(entry)})
+
+    dated_encounters = [
+        instant(start) for encounter in encounters.values()
+        if isinstance(encounter.get("period"), dict) and (start := normalize_date(encounter["period"].get("start")))
+    ]
+    fallback = max(dated_encounters, default=instant(anchor["resource"]["birthDate"]))
+
+    ownership = defaultdict(dict)
+    assigned = set()
+    for entry in entries:
+        resource = entry["resource"]
+        kind = resource.get("resourceType")
+        if not isinstance(kind, str) or kind not in DATE_FIELD or not fhir_id(resource.get("id")):
+            continue
+        patient_field = "patient" if kind == "AllergyIntolerance" else "subject"
+        if reference(resource.get(patient_field)) not in aliases:
+            continue
+        if kind == "Observation":
+            encounter = encounters.get(reference(resource.get("encounter")), {})
+            code = encounter.get("class")
+            hip = 4 if isinstance(code, dict) and code.get("code") in ACUTE_ENCOUNTERS else 3
+        else:
+            hip = 2 if kind in MEDICATION_STATUSES else 1
+        for part, fields in clinical_fields(resource):
+            recorded = fields.get(DATE_FIELD[kind]) or fields.get("onsetDateTime")
+            event_time = instant(recorded) if recorded else fallback
+            key = (kind, resource["id"], part)
+            if key in assigned:
+                raise ValueError("Duplicate clinical resource ID in Synthea patient export")
+            assigned.add(key)
+            ownership[hip][key] = (event_time, fields, version(resource))
+
+    # Every registry identity has an anchor at the primary HIP. The other HIPs
+    # only own a document if they hold eligible evidence for that patient.
+    ownership.setdefault(1, {})
+    return fallback, ownership
+
+
+def build_document(anchor, hip, number, fallback, events, seed):
+    bundle_id = f"SYN-P{number}-HIP{hip}-OPConsultRecord-01"
+    source = anchor["resource"]
+    namespace = uuid5(NAMESPACE_URL, f"https://echias.example/synthea-r4/{MAPPING_VERSION}/{seed}/{source['id']}/{hip}")
+
+    def uid(key):
+        return str(uuid5(namespace, key))
+
+    def ref(resource_id):
+        return {"reference": f"urn:uuid:{resource_id}"}
+
+    def entry(resource):
+        return {"fullUrl": ref(resource["id"])["reference"], "resource": resource}
+
+    patient = {
+        "resourceType": "Patient", "id": uid("patient"),
+        "identifier": [{"system": PATIENT_ID_SYSTEM, "value": f"00-0000-0000-{number:04d}"}],
+        "name": [{"text": f"Synthea research patient P{number}"}], "birthDate": source["birthDate"],
+    }
+    if source.get("gender") in ("male", "female", "other", "unknown"):
+        patient["gender"] = source["gender"]
+    provider = {"resourceType": "Organization", "id": uid("organization"), "name": f"HIP-{hip} synthetic provider"}
+    clinical_entries, sections = [], []
+    newest = None
+    for kind in DATE_FIELD:
+        rows = [(when, source_id, part, fields, source_version)
+                for (resource_type, source_id, part), (when, fields, source_version) in events.items()
+                if resource_type == kind]
+        rows.sort(key=lambda row: row[:3], reverse=True)
+        refs = []
+        for when, source_id, part, fields, source_version in rows[:MAX_EVENTS_PER_TYPE]:
+            resource_id = uid(f"{kind}/{source_id}/{part}")
+            metadata = {"source": f"urn:echias:synthea:r4:{kind}:{source_id}"}
+            if source_version:
+                metadata["versionId"] = source_version
+            binding = "patient" if kind == "AllergyIntolerance" else "subject"
+            clinical_entries.append(entry({**fields, "id": resource_id, "meta": metadata, binding: ref(patient["id"])}))
+            refs.append(ref(resource_id))
+            newest = when if newest is None else max(when, newest)
+        if refs:
+            sections.append({"title": RESOURCE_LABELS[kind], "entry": refs})
+    timestamp = (newest or fallback).isoformat(timespec="seconds")
+    composition = {
+        "resourceType": "Composition", "id": uid("composition"), "status": "final",
+        "type": {"text": "Synthetic FHIR research extract"}, "title": "Scoped synthetic clinical document",
+        "date": timestamp, "subject": ref(patient["id"]), "author": [ref(provider["id"])],
+        "custodian": ref(provider["id"]),
+    }
+    if sections:
+        composition["section"] = sections
+    return {
+        "resourceType": "Bundle", "id": bundle_id, "type": "document", "timestamp": timestamp,
+        "identifier": {"system": "https://echias.example/bundles", "value": bundle_id},
+        "meta": {
+            "source": f"urn:echias:synthea-import:v{MAPPING_VERSION}",
+            "security": [{"system": "http://terminology.hl7.org/CodeSystem/v3-ActReason", "code": "HTEST"}],
+        },
+        "entry": [entry(composition), entry(patient), entry(provider), *clinical_entries],
+    }
+
+
+def import_population(export_directory: Path, *, seed: int, population: int):
+    """Return deterministic provider documents and the pseudonymous identity registry."""
+    if not 0 < population <= 9900:
+        raise ValueError("Population must fit the synthetic patient identifier range")
+    patients = load_patients(Path(export_directory))
+    if len(patients) < population:
+        raise ValueError(f"Synthea exported only {len(patients)} patient Bundles, expected {population}")
+    ranked = sorted(patients, key=lambda key: (sha256(f"{seed}:{key}".encode()).digest(), key))
+    records, registry = [], {}
+    for number, source_id in enumerate(ranked[:population], start=FIRST_PATIENT):
+        anchor, entries = patients[source_id]
+        registry[str(number)] = {"birth_date": anchor["resource"]["birthDate"]}
+        fallback, ownership = fragment(anchor, entries)
+        records.extend((hip, build_document(anchor, hip, number, fallback, events, seed))
+                       for hip, events in sorted(ownership.items()))
+    return records, registry

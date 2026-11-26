@@ -185,9 +185,10 @@ def get_json(url, timeout=3):
         return None, {"detail": str(exc)}
 
 
-def post(url, timeout=4):
+def post(url, timeout=4, *, token=None):
+    headers = {"Authorization": f"Bearer {token}"} if token else None
     try:
-        response = requests.post(url, timeout=timeout)
+        response = requests.post(url, timeout=timeout, headers=headers)
         try:
             body = response.json()
         except ValueError:
@@ -197,15 +198,15 @@ def post(url, timeout=4):
         return None, {"detail": str(exc)}
 
 
-def set_simulation(hip_url, outage=None, latency=None):
+def set_simulation(hip_url, outage=None, latency=None, *, token=None):
     results = []
     if outage is not None:
         results.append(
-            post(f"{hip_url}/simulation/outage/{str(outage).lower()}")
+            post(f"{hip_url}/simulation/outage/{str(outage).lower()}", token=token)
         )
     if latency is not None:
         results.append(
-            post(f"{hip_url}/simulation/latency/{int(latency)}")
+            post(f"{hip_url}/simulation/latency/{int(latency)}", token=token)
         )
     return results
 
@@ -288,6 +289,7 @@ st.markdown("""
 
 _, api_info = get_json(API + "/")
 raw_demo_active = isinstance(api_info, dict) and api_info.get("raw_demo_enabled") is True
+simulation_auth_required = isinstance(api_info, dict) and api_info.get("simulation_auth_required") is True
 
 with st.sidebar:
     st.markdown("## Demo controls")
@@ -306,6 +308,7 @@ with st.sidebar:
 
         st.divider()
     st.markdown("### Hospital simulation")
+    test_admin = st.text_input("Test-admin token", type="password").strip() if simulation_auth_required else None
 
     selected_hip = st.selectbox("Select provider", list(HIPS))
     outage_choice = st.selectbox(
@@ -319,20 +322,23 @@ with st.sidebar:
         format_func=lambda value: f"{value} ms",
     )
 
-    apply_sim = st.button("Apply simulation", use_container_width=True)
+    apply_sim = st.button("Apply simulation", use_container_width=True,
+                          disabled=simulation_auth_required and not test_admin)
 
     if apply_sim:
         url = HIPS[selected_hip]
 
         if outage_choice == "Simulate outage":
-            results = set_simulation(url, outage=True, latency=latency)
+            results = set_simulation(url, outage=True, latency=latency, token=test_admin)
         elif outage_choice == "Restore provider":
-            results = set_simulation(url, outage=False, latency=latency)
+            results = set_simulation(url, outage=False, latency=latency, token=test_admin)
         else:
-            results = set_simulation(url, latency=latency)
+            results = set_simulation(url, latency=latency, token=test_admin)
 
         if results and all(status == 200 for status, _ in results):
             st.success(f"{selected_hip} simulator updated.")
+        elif any(status == 401 for status, _ in results):
+            st.error("A valid test-admin token is required for this simulator.")
         else:
             st.error("Could not update provider. Check that it is running.")
 

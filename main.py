@@ -1,19 +1,25 @@
 import asyncio
 import json
 import os
+from contextlib import aclosing
 from pathlib import Path
+from threading import local
+from time import time
 from uuid import UUID
 from urllib.parse import quote
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi.responses import StreamingResponse
 
+from clinical_summary import clinical_summary
 from clinician_auth import Clinician, require_clinician
 from emergency_cases import consume_eot, finish_retrieval, router as emergency_router
-from emergency_evidence import source_evidence
-from emergency_tokens import public_jwks
+from emergency_evidence import validate_provider_evidence
+from emergency_tokens import public_jwks, sign_provider_token
+from federation_policy import CircuitBreaker, validate_provider_base_url
 from identity import router as identity_router
-from providers.config import HIP_SERVICES, ROOT
+from providers.config import HIP_SERVICES, ROOT, dataset_root
 
 app = FastAPI(
     title="ECHIAS Integration API",
@@ -25,6 +31,13 @@ app.include_router(identity_router)
 app.include_router(emergency_router)
 
 REQUEST_TIMEOUT = 5.0
+FEDERATION_DEADLINE = 5.0
+PROVIDER_ATTEMPT_BUDGET = 4.0
+MAX_PROVIDER_CONCURRENCY = 4
+MAX_PROVIDER_BYTES = 256 * 1024
+RETRY_DELAY = 0.05
+provider_breaker = CircuitBreaker()
+provider_limits = local()
 CARE_CONTEXT_FILE = ROOT / "care_contexts.json"
 
 
@@ -65,6 +78,7 @@ async def home():
         "status": "running",
         "hip_services": HIP_SERVICES,
         "raw_demo_enabled": raw_demo_enabled(),
+        "simulation_auth_required": dataset_root() != ROOT,
         "prototype": True,
     }
 
@@ -228,11 +242,13 @@ async def raw_demo_records(patient_key: str):
     return await federated_patient_records(patient_key)
 
 
-async def federated_patient_records(patient_key: str):
+async def discover_routes(patient_key: str):
     key = patient_key.strip().upper()
     empty_result = {"patient_key": patient_key, "sources": [], "clinical_absence_inferred": False}
     try:
-        routes = await asyncio.to_thread(load_care_contexts, CARE_CONTEXT_FILE)
+        root = dataset_root()
+        directory = CARE_CONTEXT_FILE if root == ROOT else root / "care_contexts.json"
+        routes = await asyncio.to_thread(load_care_contexts, directory)
     except (OSError, ValueError) as exc:
         raise HTTPException(503, detail={
             **empty_result, "status": "discovery_unavailable",
@@ -244,6 +260,11 @@ async def federated_patient_records(patient_key: str):
             "message": "No care context was found for this patient key.",
         })
 
+    return key, routes[key]
+
+
+async def federated_patient_records(patient_key: str):
+    key, routes = await discover_routes(patient_key)
     async with httpx.AsyncClient(
         timeout=REQUEST_TIMEOUT
     ) as client:
@@ -256,7 +277,7 @@ async def federated_patient_records(patient_key: str):
                     key,
                     document_id,
                 )
-                for hip_id, document_id in routes[key].items()
+                for hip_id, document_id in routes.items()
             ]
         )
 
@@ -290,6 +311,171 @@ async def federated_patient_records(patient_key: str):
         "prototype": True,
     }
 
+
+def source_failure(hip_id, categories, status):
+    return {"hip_id": hip_id, "status": status, "source_file": None,
+            "evidence": {category: [] for category in categories}}
+
+
+def provider_limit():
+    loop = asyncio.get_running_loop()
+    if getattr(provider_limits, "loop", None) is not loop:
+        provider_limits.loop = loop
+        provider_limits.semaphore = asyncio.Semaphore(MAX_PROVIDER_CONCURRENCY)
+    return provider_limits.semaphore
+
+
+async def retrieve_scoped_from_hip(client, hip_id, document_id, grant, categories):
+    base_url = validate_provider_base_url(HIP_SERVICES[hip_id])
+    document = quote(document_id, safe="")
+    url = f"{base_url}/emergency-records/{document}"
+    headers = {"Authorization": f"Bearer {grant}"}
+
+    for attempt in range(2):
+        try:
+            async with client.stream("GET", url, headers=headers) as response:
+                if response.status_code == 200:
+                    body = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        if len(body) + len(chunk) > MAX_PROVIDER_BYTES:
+                            raise ValueError("Provider response exceeded the evidence size limit")
+                        body.extend(chunk)
+                    return validate_provider_evidence(json.loads(body), hip_id, document_id, categories)
+                status = {
+                    401: "provider_authorization_failed", 403: "provider_authorization_failed",
+                    404: "document_not_found", 422: "invalid_response", 503: "unavailable",
+                }.get(response.status_code, "provider_error")
+                break
+        except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+            # Only retry failed connections. A read failure may follow consumption of the grant.
+            if attempt == 0:
+                await asyncio.sleep(RETRY_DELAY)
+                continue
+            status = "timeout" if isinstance(exc, httpx.ConnectTimeout) else "connection_error"
+        except httpx.TimeoutException:
+            status = "timeout"
+            break
+        except (ValueError, httpx.DecodingError):
+            status = "invalid_response"
+            break
+        except httpx.RequestError:
+            status = "connection_error"
+            break
+    return source_failure(hip_id, categories, status)
+
+
+async def fetch_provider(client, case, hip_id, document_id, expires_at):
+    categories = case["categories"]
+    try:
+        base_url = validate_provider_base_url(HIP_SERVICES[hip_id])
+    except ValueError:
+        return source_failure(hip_id, categories, "provider_configuration_error")
+
+    async with provider_limit():
+        lease = provider_breaker.permit((hip_id, base_url))
+        if lease is None:
+            return source_failure(hip_id, categories, "circuit_open")
+        try:
+            grant = await asyncio.to_thread(sign_provider_token, case, hip_id, document_id, expires_at)
+            result = await asyncio.wait_for(
+                retrieve_scoped_from_hip(client, hip_id, document_id, grant, categories),
+                timeout=PROVIDER_ATTEMPT_BUDGET,
+            )
+        except asyncio.TimeoutError:
+            result = source_failure(hip_id, categories, "timeout")
+        except HTTPException:
+            provider_breaker.abandon(lease)
+            return source_failure(hip_id, categories, "grant_unavailable")
+        except (asyncio.CancelledError, Exception):
+            provider_breaker.abandon(lease)
+            raise
+        provider_breaker.record(lease, result["status"])
+        return result
+
+
+def retrieval_snapshot(results, routes, started, first_evidence_ms, provider_requests, *, terminal=False):
+    sources = [results[hip_id] for hip_id in routes if hip_id in results]
+    successful = sum(source["status"] == "success" for source in sources)
+    if terminal:
+        status = "complete" if successful == len(routes) else "partial" if successful else "unavailable"
+    else:
+        status = "in_progress"
+    return {
+        "status": status, "sources": sources,
+        "successful_sources": successful, "completed_sources": len(sources), "total_sources": len(routes),
+        "elapsed_ms": round((asyncio.get_running_loop().time() - started) * 1000, 2),
+        "first_evidence_ms": first_evidence_ms, "provider_requests": provider_requests,
+    }
+
+
+async def progressive_evidence(case, expires_at):
+    loop = asyncio.get_running_loop()
+    started = loop.time()
+    deadline = started + min(FEDERATION_DEADLINE, max(0, expires_at - time()))
+    def remaining():
+        return max(0, deadline - loop.time())
+    try:
+        _, routes = await asyncio.wait_for(discover_routes(case["patient_key"]), timeout=remaining())
+    except asyncio.TimeoutError as exc:
+        raise HTTPException(503, detail={"status": "discovery_timeout", "sources": []}) from exc
+
+    results = {}
+    first_evidence_ms = None
+    provider_requests = 0
+
+    async def count_request(request):
+        nonlocal provider_requests
+        provider_requests += 1
+
+    yield False, retrieval_snapshot(results, routes, started, first_evidence_ms, provider_requests)
+
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, trust_env=False, follow_redirects=False,
+                                 event_hooks={"request": [count_request]}) as client:
+        async def fetch(hip_id, document_id):
+            result = await fetch_provider(client, case, hip_id, document_id, expires_at)
+            return result, loop.time()
+
+        pending = {asyncio.create_task(fetch(hip_id, document_id)): hip_id for hip_id, document_id in routes.items()}
+        try:
+            while pending:
+                done = {task for task in pending if task.done()}
+                if not done and remaining():
+                    done, _ = await asyncio.wait(pending, timeout=remaining(), return_when=asyncio.FIRST_COMPLETED)
+                if not done:
+                    break
+                completed = []
+                for task in done:
+                    hip_id = pending.pop(task)
+                    result, finished = task.result()
+                    completed.append((finished, hip_id, result))
+                for finished, hip_id, result in sorted(completed):
+                    if finished > deadline:
+                        results[hip_id] = source_failure(hip_id, case["categories"], "timeout")
+                        continue
+                    results[hip_id] = result
+                    if first_evidence_ms is None and any(result["evidence"].values()):
+                        first_evidence_ms = round((finished - started) * 1000, 2)
+                    if len(results) < len(routes):
+                        yield False, retrieval_snapshot(results, routes, started, first_evidence_ms, provider_requests)
+        finally:
+            for task in pending:
+                task.cancel()
+            await asyncio.gather(*pending, return_exceptions=True)
+
+    for hip_id in pending.values():
+        results[hip_id] = source_failure(hip_id, case["categories"], "timeout")
+    yield True, retrieval_snapshot(results, routes, started, first_evidence_ms, provider_requests, terminal=True)
+
+
+async def retrieve_emergency_evidence(case, expires_at):
+    async with aclosing(progressive_evidence(case, expires_at)) as updates:
+        async for terminal, result in updates:
+            if terminal:
+                if result["status"] == "unavailable":
+                    raise HTTPException(503, detail=result)
+                return result
+
+
 @app.get("/.well-known/jwks.json")
 def jwks():
     return public_jwks()
@@ -304,26 +490,81 @@ async def emergency_records(
 ):
     if not eot:
         raise HTTPException(401, detail="Emergency token required")
-    case, token_id = await asyncio.to_thread(consume_eot, case_id, eot, clinician)
+    case, token_id, expires_at = await asyncio.to_thread(consume_eot, case_id, eot, clinician)
     try:
-        result = await federated_patient_records(case["patient_key"])
+        result = await retrieve_emergency_evidence(case, expires_at)
         status_code = 200
     except HTTPException as exc:
-        result = exc.detail
+        result = exc.detail if isinstance(exc.detail, dict) else {"status": "retrieval_failed", "sources": []}
         status_code = exc.status_code
 
-    sources = [source_evidence(source, case["categories"]) for source in result["sources"]]
+    sources = result["sources"]
     status = result.get("status", "unavailable")
     await asyncio.to_thread(finish_retrieval, case, clinician, token_id, [
         {"hip_id": source["hip_id"], "status": source["status"]} for source in sources
     ], status)
-    payload = {
-        "case_id": str(case_id), "patient_key": case["patient_key"], "status": status,
-        "categories": case["categories"], "clinical_absence_inferred": False,
-        "successful_sources": sum(source["status"] == "success" for source in sources),
-        "total_sources": len(sources), "sources": sources,
-    }
+    payload = emergency_payload(case, result)
     if status_code != 200:
         raise HTTPException(status_code, detail=payload, headers={"Cache-Control": "no-store"})
     response.headers["Cache-Control"] = "no-store"
     return payload
+
+def emergency_payload(case, result):
+    sources = result["sources"]
+    total = result.get("total_sources", len(sources))
+    return {
+        "case_id": case["case_id"], "patient_key": case["patient_key"],
+        "status": result.get("status", "unavailable"), "categories": case["categories"],
+        "clinical_absence_inferred": False,
+        "successful_sources": result.get("successful_sources", sum(s["status"] == "success" for s in sources)),
+        "completed_sources": result.get("completed_sources", len(sources)),
+        "total_sources": total,
+        "elapsed_ms": result.get("elapsed_ms"), "first_evidence_ms": result.get("first_evidence_ms"),
+        "provider_requests": result.get("provider_requests", 0),
+        "sources": sources,
+        "clinical_summary": clinical_summary(sources, case["categories"], total),
+    }
+
+
+def stream_event(event, data):
+    return json.dumps({"event": event, "data": data}, ensure_ascii=False) + "\n"
+
+
+async def audited_stream(case, clinician, token_id, expires_at):
+    disclosed = set()
+    try:
+        async with aclosing(progressive_evidence(case, expires_at)) as updates:
+            async for terminal, result in updates:
+                # Persist a disclosure check before emitting any evidence. Only newly
+                # published sources enter the progress audit; the final event lists all.
+                sources = [{"hip_id": source["hip_id"], "status": source["status"]}
+                           for source in result["sources"] if terminal or source["hip_id"] not in disclosed]
+                if sources or terminal:
+                    await asyncio.to_thread(finish_retrieval, case, clinician, token_id, sources, result["status"],
+                                            progress=not terminal)
+                disclosed.update(source["hip_id"] for source in sources)
+                yield stream_event("complete" if terminal else "progress", emergency_payload(case, result))
+    except HTTPException as exc:
+        if isinstance(exc.detail, dict) and "sources" in exc.detail:
+            try:
+                await asyncio.to_thread(finish_retrieval, case, clinician, token_id, [], exc.detail["status"])
+            except HTTPException as blocked:
+                yield stream_event("error", {"detail": str(blocked.detail)})
+            else:
+                yield stream_event("complete", emergency_payload(case, exc.detail))
+        else:
+            yield stream_event("error", {"detail": str(exc.detail)})
+
+
+@app.get("/cases/{case_id}/critical/stream")
+async def stream_emergency_records(
+    case_id: UUID,
+    clinician: Clinician = Depends(require_clinician),
+    eot: str | None = Header(default=None, alias="X-ECHIAS-EOT"),
+):
+    if not eot:
+        raise HTTPException(401, detail="Emergency token required")
+    case, token_id, expires_at = await asyncio.to_thread(consume_eot, case_id, eot, clinician)
+    return StreamingResponse(audited_stream(case, clinician, token_id, expires_at),
+                             media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})

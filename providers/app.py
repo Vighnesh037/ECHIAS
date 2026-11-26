@@ -1,33 +1,49 @@
 """FastAPI application shared by the four independent HIP processes."""
 import asyncio
 import json
+import os
 from pathlib import Path
+from secrets import compare_digest
 from threading import Lock
+from time import time
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from .config import data_directory, document_ids
+from emergency_evidence import objects, source_evidence
+from emergency_tokens import verify_provider_token
+
+from .config import ROOT, data_directory, dataset_root, document_ids
+
+
+provider_bearer = HTTPBearer(auto_error=False)
+
+
+def require_raw_demo():
+    if os.getenv("ECHIAS_ENABLE_RAW_DEMO") != "1":
+        raise HTTPException(404, detail="Raw synthetic Bundle demo is disabled")
 
 
 def load_bundles(directory, documents):
     records = []
+    invalid_documents = set()
     for document_id in documents:
         path = directory / f"Bundle-{document_id}.json"
         try:
             bundle = json.loads(path.read_text(encoding="utf-8-sig"))
-        except (OSError, ValueError) as exc:
-            raise ValueError(f"Cannot parse {path.name}: {exc}") from exc
-        if bundle.get("resourceType") != "Bundle":
-            raise ValueError(f"{path.name} is not a FHIR Bundle")
-        if bundle.get("id") != document_id:
-            raise ValueError(f"{path.name}: Bundle ID does not match inventory")
-        resources = (entry.get("resource", {}) for entry in bundle.get("entry", []))
-        patient = next((r for r in resources if r.get("resourceType") == "Patient"), None)
-        if not patient:
-            raise ValueError(f"{path.name} has no Patient resource")
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError, RecursionError):
+            invalid_documents.add(document_id)
+            continue
+        if not isinstance(bundle, dict) or bundle.get("resourceType") != "Bundle" or bundle.get("id") != document_id:
+            invalid_documents.add(document_id)
+            continue
+        resources = [entry["resource"] for entry in objects(bundle.get("entry")) if isinstance(entry.get("resource"), dict)]
+        patient = next((r for r in resources if r.get("resourceType") == "Patient"), {})
         records.append((path.name, bundle, patient))
-    return records
+    return records, invalid_documents
 
 
 def patient_summary(hip_id, filename, bundle, patient):
@@ -46,16 +62,20 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
     hip_id = f"HIP-{number}"
     app = FastAPI(title=f"ECHIAS {hip_id} Prototype", version="0.2.0",
                   description="Synthetic FHIR Bundle API with localhost demo latency/outage controls.")
-    directory = directory if directory is not None else data_directory(number)
+    root = dataset_root()
+    directory = directory if directory is not None else data_directory(number, root)
+    simulation_auth_required = root != ROOT
     expected_count = None
     try:
         documents = document_ids(number, directory)
         expected_count = len(documents)
-        records = load_bundles(directory, documents)
+        records, invalid_documents = load_bundles(directory, documents)
         data_error = None
     except (OSError, ValueError, AttributeError, TypeError) as exc:
-        records, data_error = [], str(exc)
+        records, invalid_documents, data_error = [], set(), str(exc)
 
+    local_documents = {bundle["id"]: (filename, bundle) for filename, bundle, _ in records}
+    used_grants: dict[str, int] = {}
     simulation = {"latency_ms": 0, "outage_enabled": False}
     lock = Lock()
 
@@ -78,6 +98,15 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
         if data_error:
             raise HTTPException(500, detail=f"{hip_id} data loading failed: {data_error}")
 
+    def require_test_admin(credentials: HTTPAuthorizationCredentials | None = Depends(provider_bearer)):
+        if not simulation_auth_required:
+            return
+        token = os.getenv("ECHIAS_TEST_ADMIN_TOKEN", "").encode("utf-8")
+        supplied = credentials.credentials.encode("utf-8") if credentials else b""
+        if not token or not compare_digest(token, supplied):
+            raise HTTPException(401, detail="Valid test-admin credentials required",
+                                headers={"WWW-Authenticate": "Bearer"})
+
     def find_patient(key):
         require_data()
         key = key.strip().casefold()
@@ -99,14 +128,15 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
             settings = simulation.copy()
         return {"hip_id": hip_id, "status": "unhealthy" if data_error else "healthy",
                 "loaded_patient_bundles": len(records), "expected_patient_bundles": expected_count,
-                "data_error": data_error, "simulation": settings, "prototype": True}
+                "invalid_document_count": len(invalid_documents), "data_error": data_error,
+                "simulation": settings, "prototype": True}
 
-    @app.get("/simulation")
+    @app.get("/simulation", dependencies=[Depends(require_test_admin)])
     def simulation_status():
         with lock:
             return {"hip_id": hip_id, **simulation, "note": "Settings reset on restart."}
 
-    @app.post("/simulation/latency/{milliseconds}")
+    @app.post("/simulation/latency/{milliseconds}", dependencies=[Depends(require_test_admin)])
     def set_latency(milliseconds: int):
         if not 0 <= milliseconds <= 10000:
             raise HTTPException(400, detail="Latency must be 0..10000 milliseconds.")
@@ -114,30 +144,30 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
             simulation["latency_ms"] = milliseconds
         return {"hip_id": hip_id, "latency_ms": milliseconds, "message": "Delay applies to data endpoints."}
 
-    @app.post("/simulation/outage/{enabled}")
+    @app.post("/simulation/outage/{enabled}", dependencies=[Depends(require_test_admin)])
     def set_outage(enabled: bool):
         with lock:
             simulation["outage_enabled"] = enabled
         message = "Simulated outage enabled." if enabled else "Simulated outage disabled; service restored."
         return {"hip_id": hip_id, "outage_enabled": enabled, "message": message}
 
-    @app.get("/patients")
+    @app.get("/patients", dependencies=[Depends(require_raw_demo)])
     def patients():
         require_data()
         return {"hip_id": hip_id, "count": len(records),
                 "patients": [patient_summary(hip_id, *record) for record in records]}
 
-    @app.get("/patients/{patient_key}")
+    @app.get("/patients/{patient_key}", dependencies=[Depends(require_raw_demo)])
     def patient(patient_key: str):
         filename, _, resource = find_patient(patient_key)
         return {"hip_id": hip_id, "patient": resource, "source_file": filename}
 
-    @app.get("/patients/{patient_key}/records")
+    @app.get("/patients/{patient_key}/records", dependencies=[Depends(require_raw_demo)])
     def patient_records(patient_key: str):
         _, bundle, _ = find_patient(patient_key)
         return JSONResponse(content=bundle)
 
-    @app.get("/documents")
+    @app.get("/documents", dependencies=[Depends(require_raw_demo)])
     def documents():
         require_data()
         items = []
@@ -149,5 +179,46 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
                 "patient_identifier": summary["identifier"],
             })
         return {"hip_id": hip_id, "count": len(items), "documents": items}
+
+    @app.get("/emergency-records/{document_id}")
+    def emergency_records(
+        document_id: str,
+        credentials: HTTPAuthorizationCredentials | None = Depends(provider_bearer),
+    ):
+        if credentials is None:
+            raise HTTPException(401, detail="Provider grant required", headers={"WWW-Authenticate": "Bearer"})
+
+        claims = verify_provider_token(credentials.credentials, hip_id)
+        if claims["document_id"] != document_id:
+            raise HTTPException(403, detail="Provider grant does not authorize this document")
+        require_data()
+        if document_id in invalid_documents:
+            raise HTTPException(422, detail="Provider document failed scoped validation")
+        record = local_documents.get(document_id)
+        if record is None:
+            raise HTTPException(404, detail="Authorized document is unavailable at this provider")
+        filename, bundle = record
+        if claims["patient_key"] != filename.split("-")[2]:
+            raise HTTPException(403, detail="Provider grant does not authorize this patient")
+
+        with lock:
+            now = int(time())
+            for jti, expiration in list(used_grants.items()):
+                if expiration <= now:
+                    del used_grants[jti]
+            if claims["exp"] <= now:
+                raise HTTPException(401, detail="Provider grant expired")
+            if claims["jti"] in used_grants:
+                raise HTTPException(409, detail="Provider grant has already been used")
+            used_grants[claims["jti"]] = claims["exp"]
+
+        try:
+            scoped = source_evidence({
+                "hip_id": hip_id, "status": "success", "metadata_status": "verified",
+                "source_file": filename, "records": bundle,
+            }, claims["scope"], patient_key=claims["patient_key"])
+        except ValueError as exc:
+            raise HTTPException(422, detail="Provider document failed scoped validation") from exc
+        return JSONResponse(content=scoped, headers={"Cache-Control": "no-store"})
 
     return app

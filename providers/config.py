@@ -12,8 +12,15 @@ HIP_SERVICES = {
 }
 
 
+def dataset_root() -> Path:
+    """Return the configured synthetic dataset, or the built-in demo."""
+    selected = os.getenv("ECHIAS_DATASET_ROOT")
+    return Path(selected).resolve() if selected else ROOT
+
+
 def data_directory(number: int, root: Path = ROOT) -> Path:
     return root / "providers" / f"hip{number}" / "data"
+
 
 def document_ids(number: int, directory: Path) -> list[str]:
     """Load a HIP's own inventory. Older four-patient exports predate inventories."""

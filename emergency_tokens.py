@@ -3,7 +3,10 @@ import argparse
 import hashlib
 import os
 import re
+from pathlib import Path
 from tempfile import NamedTemporaryFile
+from time import time
+from uuid import uuid4
 
 import jwt
 from cryptography.hazmat.primitives import serialization
@@ -11,11 +14,14 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi import HTTPException
 from jwt.algorithms import RSAAlgorithm
 
+from emergency_evidence import CATEGORIES
 from emergency_store import state_directory
 
 ISSUER = "echias"
 AUDIENCE = "echias-emergency-retrieval"
 TOKEN_TYPE = "echias-eot+jwt"
+PROVIDER_TOKEN_TYPE = "echias-hip-access+jwt"
+PROVIDER_TOKEN_SECONDS = 30
 ALGORITHM = "RS256"
 TOKEN_SECONDS = 120
 APPROVAL_SECONDS = 900
@@ -59,32 +65,73 @@ def provision_key(*, rotate=False):
     return kid
 
 
-def sign_token(claims):
+def sign_token(claims, *, token_type=TOKEN_TYPE):
     try:
         key = serialization.load_pem_private_key((key_directory() / "active.pem").read_bytes(), password=None)
         if not isinstance(key, rsa.RSAPrivateKey) or key.key_size < 2048:
             raise ValueError("Invalid signing key")
         return jwt.encode(claims, key, algorithm=ALGORITHM,
-                          headers={"kid": key_id(key.public_key()), "typ": TOKEN_TYPE})
+                          headers={"kid": key_id(key.public_key()), "typ": token_type})
     except (OSError, ValueError, TypeError) as exc:
         raise HTTPException(503, detail="Emergency token signing key is unavailable") from exc
 
 
-def verify_token(token):
+def decode_token(token, audience, token_type, directory, required=REQUIRED):
     try:
         if len(token) > 4096:
             raise ValueError("Token is too long")
         header = jwt.get_unverified_header(token)
         kid = header.get("kid")
-        if not isinstance(kid, str) or not re.fullmatch(r"[a-f0-9]{64}", kid) or header.get("typ") != TOKEN_TYPE:
+        if not isinstance(kid, str) or not re.fullmatch(r"[a-f0-9]{64}", kid) or header.get("typ") != token_type:
             raise ValueError("Invalid emergency token header")
-        key = serialization.load_pem_public_key((key_directory() / f"{kid}.pub.pem").read_bytes())
+        key = serialization.load_pem_public_key((directory / f"{kid}.pub.pem").read_bytes())
         if not isinstance(key, rsa.RSAPublicKey) or key.key_size < 2048 or key_id(key) != kid:
             raise ValueError("Invalid emergency verification key")
-        return jwt.decode(token, key, algorithms=[ALGORITHM], issuer=ISSUER, audience=AUDIENCE,
-                          options={"require": REQUIRED, "strict_aud": True})
+        return jwt.decode(token, key, algorithms=[ALGORITHM], issuer=ISSUER, audience=audience,
+                          options={"require": required, "strict_aud": True})
     except (jwt.InvalidTokenError, OSError, ValueError, TypeError) as exc:
         raise HTTPException(401, detail="Invalid or expired emergency token") from exc
+
+
+def verify_token(token):
+    return decode_token(token, AUDIENCE, TOKEN_TYPE, key_directory())
+
+
+def provider_audience(hip_id):
+    return f"echias-hip:{hip_id}"
+
+
+def sign_provider_token(case, hip_id, document_id, deadline):
+    now = int(time())
+    expiry = min(deadline, now + PROVIDER_TOKEN_SECONDS)
+    if expiry <= now:
+        raise HTTPException(403, detail="Emergency token expired before provider retrieval")
+    claims = {
+        "iss": ISSUER, "aud": provider_audience(hip_id), "sub": case["requester_id"],
+        "jti": str(uuid4()), "iat": now, "nbf": now, "exp": expiry,
+        "case_id": case["case_id"], "patient_key": case["patient_key"], "document_id": document_id,
+        "facility_id": case["facility_id"], "purpose": case["purpose"], "scope": case["categories"],
+    }
+    return sign_token(claims, token_type=PROVIDER_TOKEN_TYPE)
+
+
+def verify_provider_token(token, hip_id):
+    configured = os.getenv("ECHIAS_PROVIDER_PUBLIC_KEYS_DIR")
+    directory = Path(configured) if configured else key_directory()
+    claims = decode_token(token, provider_audience(hip_id), PROVIDER_TOKEN_TYPE,
+                          directory, (*REQUIRED, "document_id"))
+    scope = claims["scope"]
+    if (claims["purpose"] != "emergency_care"
+            or not all(isinstance(claims[key], str) and claims[key] for key in
+                       ("sub", "jti", "case_id", "patient_key", "facility_id", "document_id"))
+            or not all(type(claims[key]) is int for key in ("iat", "nbf", "exp"))
+            or claims["iat"] != claims["nbf"]
+            or not 0 < claims["exp"] - claims["iat"] <= PROVIDER_TOKEN_SECONDS
+            or not isinstance(scope, list) or not scope
+            or not all(isinstance(category, str) and category in CATEGORIES for category in scope)
+            or len(set(scope)) != len(scope)):
+        raise HTTPException(401, detail="Invalid delegated provider token claims")
+    return claims
 
 
 def public_jwks():

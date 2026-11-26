@@ -7,7 +7,8 @@ from testbed_manifest import build_manifest
 
 
 @pytest.fixture(params=HIP_NUMBERS)
-def provider(request):
+def provider(request, monkeypatch):
+    monkeypatch.setenv("ECHIAS_ENABLE_RAW_DEMO", "1")
     return create_app(request.param)
 
 

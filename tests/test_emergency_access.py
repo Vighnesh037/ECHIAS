@@ -4,6 +4,7 @@ from time import time
 
 import httpx
 import jwt
+import pytest
 from fastapi.testclient import TestClient
 
 import main
@@ -38,12 +39,15 @@ def critical(client, path, token, requester="requester"):
 
 def test_signed_token_scoped_retrieval_replay_and_audit(client, monkeypatch):
     kid = provision_key()
+    monkeypatch.delenv("ECHIAS_PROVIDER_PUBLIC_KEYS_DIR", raising=False)
     calls = []
-    providers = {f"hip{n}.test": httpx.ASGITransport(app=create_app(n)) for n in HIP_NUMBERS}
+    apps = {f"hip{n}.test": create_app(n) for n in HIP_NUMBERS}
+    providers = {host: httpx.ASGITransport(app=app) for host, app in apps.items()}
     monkeypatch.setattr(main, "HIP_SERVICES", {f"HIP-{n}": f"http://hip{n}.test" for n in HIP_NUMBERS})
 
     async def route(request):
-        calls.append(request.url.host)
+        calls.append((request.url.host, request.url.path))
+        assert request.headers["Authorization"].startswith("Bearer ")
         return await providers[request.url.host].handle_async_request(request)
 
     monkeypatch.setattr(httpx, "AsyncClient", partial(httpx.AsyncClient, transport=httpx.MockTransport(route)))
@@ -71,11 +75,14 @@ def test_signed_token_scoped_retrieval_replay_and_audit(client, monkeypatch):
     assert result["status"] == "complete"
     assert result["clinical_absence_inferred"] is False
     assert {source["hip_id"] for source in result["sources"]} == {"HIP-1", "HIP-3"}
-    assert set(calls) == {"hip1.test", "hip3.test"}
+    assert set(calls) == {
+        ("hip1.test", "/emergency-records/SYN-P5-HIP1-OPConsultRecord-01"),
+        ("hip3.test", "/emergency-records/SYN-P5-HIP3-OPConsultRecord-01"),
+    }
     assert all(set(source["evidence"]) == {"allergies"} and "records" not in source for source in result["sources"])
-    assert len(calls) == 4
+    assert len(calls) == 2
     assert critical(client, path, token).status_code == 409
-    assert len(calls) == 4
+    assert len(calls) == 2
 
     # A new client reads the same approved case and audit trail from disk.
     with TestClient(main.app) as other_client:
@@ -86,6 +93,48 @@ def test_signed_token_scoped_retrieval_replay_and_audit(client, monkeypatch):
         "case_created", "case_approved", "token_issued", "retrieval_started", "retrieval_finished",
     ]
     assert token not in json.dumps(history) and CASE["identifier"] not in json.dumps(history)
+
+    with TestClient(apps["hip3.test"]) as hip:
+        assert hip.post("/simulation/outage/true").status_code == 200
+    partial_response = critical(client, path, issue(client, path))
+    assert partial_response.status_code == 200
+    assert partial_response.json()["status"] == "partial"
+    sources = {item["hip_id"]: item for item in partial_response.json()["sources"]}
+    assert sources["HIP-1"]["status"] == "success"
+    assert sources["HIP-3"]["status"] == "unavailable"
+    assert sources["HIP-3"]["evidence"] == {"allergies": []}
+
+
+@pytest.mark.parametrize("invalid_field", ["document_id", "extra_category"])
+def test_invalid_provider_payload_preserves_other_source(client, monkeypatch, invalid_field):
+    provision_key()
+    monkeypatch.delenv("ECHIAS_PROVIDER_PUBLIC_KEYS_DIR", raising=False)
+    providers = {f"hip{n}.test": httpx.ASGITransport(app=create_app(n)) for n in (1, 3)}
+    monkeypatch.setattr(main, "HIP_SERVICES", {f"HIP-{n}": f"http://hip{n}.test" for n in HIP_NUMBERS})
+
+    async def route(request):
+        response = await providers[request.url.host].handle_async_request(request)
+        if request.url.host == "hip3.test":
+            return response
+        await response.aread()
+        payload = response.json()
+        await response.aclose()
+        if invalid_field == "document_id":
+            payload["document_id"] = "unrelated-document"
+        else:
+            payload["evidence"]["active_medications"] = []
+        return httpx.Response(200, json=payload)
+
+    monkeypatch.setattr(httpx, "AsyncClient", partial(httpx.AsyncClient, transport=httpx.MockTransport(route)))
+    path = new_case(client)
+    response = critical(client, path, issue(client, path))
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "partial"
+    sources = {source["hip_id"]: source for source in body["sources"]}
+    assert sources["HIP-1"]["status"] == "invalid_response"
+    assert sources["HIP-1"]["evidence"] == {"allergies": []}
+    assert sources["HIP-3"]["status"] == "success"
 
 
 def test_token_revocation_reissue_expiry_and_rotation(client):
@@ -119,7 +168,7 @@ def test_revocation_during_retrieval_blocks_disclosure(client, monkeypatch):
     path = new_case(client)
     token = issue(client, path)
 
-    async def revoke_while_fetching(patient_key):
+    async def revoke_while_fetching(case, expires_at):
         from uuid import UUID
 
         from clinician_auth import CLINICIANS
@@ -128,7 +177,7 @@ def test_revocation_during_retrieval_blocks_disclosure(client, monkeypatch):
         revoke_case(UUID(path.rsplit("/", 1)[1]), RevocationRequest(reason="Emergency request canceled"), approver)
         return {"status": "complete", "sources": []}
 
-    monkeypatch.setattr(main, "federated_patient_records", revoke_while_fetching)
+    monkeypatch.setattr(main, "retrieve_emergency_evidence", revoke_while_fetching)
     assert critical(client, path, token).status_code == 403
     history = client.get(path + "/audit-history", headers=auth("requester")).json()
     assert history["events"][-1]["event"] == "disclosure_blocked"

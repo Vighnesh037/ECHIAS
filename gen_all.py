@@ -44,11 +44,13 @@ def write_json(path, obj, *, newline=True):
         temporary.unlink(missing_ok=True)
 
 
-def generate(root: Path):
+def generate(root: Path, records=None):
     paths = []
     patients = {}
     inventories = {number: [] for number in HIP_NUMBERS}
-    for hospital, bundle in bundles():
+    if records is None:
+        records = bundles()
+    for hospital, bundle in records:
         document_id = bundle["id"]
         key = document_id.split("-")[1]
         contexts = patients.setdefault(key, [])

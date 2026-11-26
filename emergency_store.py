@@ -9,9 +9,15 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-ROOT = Path(__file__).resolve().parent
+from providers.config import dataset_root
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS scope_requests (
+    parent_id TEXT NOT NULL REFERENCES cases(id), fingerprint TEXT NOT NULL,
+    child_id TEXT NOT NULL UNIQUE REFERENCES cases(id),
+    PRIMARY KEY (parent_id, fingerprint)
+);
 CREATE TABLE IF NOT EXISTS tokens (
     id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES cases(id),
     expires INTEGER NOT NULL, state TEXT NOT NULL
@@ -26,7 +32,7 @@ CREATE INDEX IF NOT EXISTS audit_by_case ON audit(case_id, id);
 
 
 def state_directory():
-    return Path(os.getenv("ECHIAS_STATE_DIR", str(ROOT / ".echias_state")))
+    return Path(os.getenv("ECHIAS_STATE_DIR", str(dataset_root() / ".echias_state")))
 
 
 def timestamp():
