@@ -13,11 +13,12 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Response
 from fastapi.responses import StreamingResponse
 
 from clinical_summary import clinical_summary
-from clinician_auth import Clinician, require_clinician
+from clinician_auth import Clinician, auth_mode, require_clinician
 from emergency_cases import consume_eot, finish_retrieval, router as emergency_router
 from emergency_evidence import validate_provider_evidence
 from emergency_tokens import public_jwks, sign_provider_token
 from federation_policy import CircuitBreaker, validate_provider_base_url
+from fingerprint_api import router as fingerprint_router
 from identity import router as identity_router
 from providers.config import HIP_SERVICES, ROOT, dataset_root
 
@@ -28,6 +29,7 @@ app = FastAPI(
 )
 
 app.include_router(identity_router)
+app.include_router(fingerprint_router)
 app.include_router(emergency_router)
 
 REQUEST_TIMEOUT = 5.0
@@ -78,6 +80,7 @@ async def home():
         "status": "running",
         "hip_services": HIP_SERVICES,
         "raw_demo_enabled": raw_demo_enabled(),
+        "auth_mode": auth_mode(),
         "simulation_auth_required": dataset_root() != ROOT,
         "prototype": True,
     }

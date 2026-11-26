@@ -11,6 +11,8 @@ emergency_store.py     SQLite storage and audit history
 emergency_tokens.py    Token signing, verification and key rotation
 care_contexts.json     Generated patient, provider and document links
 dashboard.py           Streamlit dashboard
+oidc_login.py          Browser sign-in with OIDC authorization code and PKCE
+oidc/echias-realm.json Optional Keycloak setup for the synthetic demo
 providers/
   app.py               Shared HIP API and simulation controls
   config.py            Provider URLs and data paths
@@ -114,17 +116,20 @@ With a demo clinician bearer token, POST to `/identity/candidates` with `{"ident
 
 ### Synthetic fingerprint lab
 
-Run `python fingerprint_lab.py --seed 42 --trials 100` to reproduce the
-offline experiment. The lab uses generated 16-value feature vectors for five
-synthetic identities. It exercises 1:N candidate search and 1:1 verification
-and reports identification and verification error rates on the generated probes.
+Run `python fingerprint_lab.py --seed 42 --trials 100 --gallery-sizes 5 100 500 1000`.
+The generated identities used for tuning and testing are disjoint. The
+report includes open-set identification errors and candidate ranks,
+one-to-one verification errors, and capture failure and ambiguity checks.
+Add `--no-timing` for reproducible JSON.
 
-The matcher abstains when scores are too close, the sample fails its quality
-check, or the probe has a simulated tamper flag. The thresholds are fixed lab
-parameters and the tamper flag is an injected test input. Accuracy on these
-vectors only describes the simulation. The lab runs locally and only returns
-candidate evidence. Scanner capture integration is pending.
-
+The requester tab also has a **Synthetic fingerprint research** panel. It
+can generate a predefined capture, search the selected dataset's synthetic
+gallery, and verify a single candidate with an optional independent birth
+date check. Ambiguous candidates stay unresolved. The capture expires
+after 90 seconds and is bound to the requester and dataset. Rate limits
+and temporary capture storage apply per API worker. The API accepts
+generated scenarios, so the experiment requires no scanner or real prints.
+Case creation still uses the identifier and birth-date workflow.
 
 ### Demo clinician authentication
 
@@ -141,8 +146,54 @@ Send the configured value in the `Authorization: Bearer <token>` header.
 An optional `ECHIAS_CLINICIAN_2_TOKEN` configures a second clinician at a
 second facility. Use a distinct token per clinician.
 
-These are preconfigured synthetic demo credentials for the identity routes.
-OIDC and MFA are pending.
+These are preconfigured credentials for the synthetic demo. The same API and
+dashboard can use issuer-authenticated clinicians by selecting OIDC mode.
+
+### OIDC and MFA
+
+Use an OIDC issuer that issues signed access tokens and performs MFA. Configure
+a public authorization-code client with PKCE S256 and exact redirect URI
+`http://127.0.0.1:8765/callback`. The access token must include the ECHIAS API
+audience, authorized client ID, the MFA `acr`, and `auth_time`. For Keycloak,
+configure an authentication level that requires an OTP or passkey after the
+first factor, a client audience mapper for `echias-api`, and the built-in
+`acr` and basic token claims. Disable direct access grants for that client.
+
+For a local Keycloak instance, copy `oidc/echias-realm.json` into the Keycloak
+installation's `data/import` directory and start it with `--import-realm`.
+The template provisions the client and password-plus-OTP flow. Create two
+separate users in that realm, set their passwords, and have each enroll OTP
+through Keycloak. Start a fresh sign-in after enrollment to test both factors.
+
+Set these values in the API terminal. This is an example for a local Keycloak
+realm named `echias` where level 2 requires MFA.
+
+```powershell
+$env:ECHIAS_AUTH_MODE = "oidc"
+$env:ECHIAS_OIDC_ISSUER = "http://127.0.0.1:8180/realms/echias"
+$env:ECHIAS_OIDC_JWKS_URL = "$env:ECHIAS_OIDC_ISSUER/protocol/openid-connect/certs"
+$env:ECHIAS_OIDC_AUDIENCE = "echias-api"
+$env:ECHIAS_OIDC_CLIENT_ID = "echias-client"
+$env:ECHIAS_OIDC_MFA_ACR = "2"
+$env:ECHIAS_OIDC_TOKEN_PROFILE = "keycloak"
+python oidc_login.py
+```
+
+Open the URL printed by the helper and complete MFA in your browser. The
+helper prints the account's stable subject and the short-lived access token.
+Set `ECHIAS_OIDC_CLINICIAN_1_SUB` and `ECHIAS_OIDC_APPROVER_1_SUB` to the subjects
+for two distinct accounts before starting the API. The optional
+`ECHIAS_OIDC_CLINICIAN_2_SUB` maps to the second synthetic facility. Paste the
+access tokens into the corresponding dashboard fields. The API accepts
+an MFA authentication up to 15 minutes old and uses the issuer's token expiry.
+
+For an issuer that produces RFC 9068 access tokens, use
+`ECHIAS_OIDC_TOKEN_PROFILE=rfc9068`. OIDC mode uses the configured issuer and
+JWKS, RS256 signatures, audience and client checks, and the local clinician
+and facility registry. Demo credentials only apply in demo mode.
+
+[Keycloak authentication flow setup](https://www.keycloak.org/docs/latest/server_admin/#_step_up_authentication)
+? [OAuth 2.0 step-up authentication](https://www.rfc-editor.org/rfc/rfc9470.html)
 
 ## Emergency access in the dashboard
 
@@ -156,7 +207,7 @@ python emergency_tokens.py
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-Use the clinician and approver tokens from that terminal in their respective
+Use the configured demo tokens or the issuer access tokens in their respective
 dashboard tabs. Both accounts belong to the first synthetic facility.
 Provision the signing key once per state directory. `python emergency_tokens.py
 --rotate` replaces the signing key and retains previous public verification keys.

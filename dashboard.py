@@ -369,7 +369,7 @@ for col, (name, url) in zip(
     )
 
 
-emergency_dashboard(API)
+emergency_dashboard(API, auth_mode=api_info.get("auth_mode", "demo") if isinstance(api_info, dict) else "demo")
 
 if raw_demo_active and retrieve:
     started = time.perf_counter()

@@ -1,6 +1,7 @@
 """Dashboard controls for requesting and reviewing synthetic emergency access."""
 import json
 from datetime import date
+from time import monotonic
 from uuid import UUID
 
 import requests
@@ -194,11 +195,112 @@ def request_additional_categories(api, base, credential, case):
             st.error(result)
 
 
-def dashboard(api):
+
+FINGERPRINT_SCENARIOS = {
+    "enrolled": "Enrolled synthetic patient",
+    "unknown": "Unenrolled sample",
+    "ambiguous": "Ambiguous sample",
+    "low_quality": "Low-quality capture",
+    "tamper": "Suspected tampering",
+    "missing": "Missing capture",
+}
+FINGERPRINT_MESSAGES = {
+    "candidate_found": "One candidate found. Use independent evidence to corroborate the identity.",
+    "match_ambiguous": "Multiple candidates were close. Use identifier and birth date to check the identity.",
+    "no_match": "The synthetic sample did not support a match.",
+    "capture_failed": "No usable sample was captured. Continue with identifier and birth date.",
+    "spoof_or_tamper_suspected": "The capture was flagged for suspected tampering.",
+    "no_reference": "The selected patient has no reference in this synthetic gallery.",
+    "demographic_mismatch": "The birth date did not corroborate the selected candidate.",
+}
+
+
+def reset_fingerprint_panel():
+    st.session_state.pop("fingerprint_search", None)
+
+
+def fingerprint_panel(api, credential):
+    with st.expander("Synthetic fingerprint research"):
+        st.caption("Generate a synthetic sample to look for patient candidates. Record access requires the emergency case workflow.")
+        if not credential.strip():
+            st.info("Enter your clinician credential to use fingerprint research.")
+            return
+
+        scenario = st.selectbox("Sample scenario", list(FINGERPRINT_SCENARIOS), format_func=FINGERPRINT_SCENARIOS.__getitem__)
+        patient_key = st.text_input("Synthetic sample patient key", placeholder="P5", max_chars=5) if scenario == "enrolled" else ""
+        path = "/identity/fingerprint"
+        if st.button("Capture and search"):
+            reset_fingerprint_panel()
+            payload = {"scenario": scenario}
+            if scenario == "enrolled":
+                if not patient_key.strip():
+                    st.error("Enter a synthetic patient key.")
+                    return
+                payload["patient_key"] = patient_key.strip().upper()
+            ok, capture = call(api, "POST", path + "/captures", credential, payload=payload)
+            if not ok:
+                st.error(capture)
+                return
+            expires = monotonic() + capture["expires_in"]
+            ok, result = call(api, "POST", path + "/candidates", credential, payload={"capture_id": capture["capture_id"]})
+            if not ok:
+                st.error(result)
+                return
+            st.session_state["fingerprint_search"] = {
+                "capture_id": capture["capture_id"], "expires": expires,
+                "result": result, "verification": None,
+            }
+
+        search = st.session_state.get("fingerprint_search")
+        if not search:
+            return
+        if search["expires"] <= monotonic():
+            reset_fingerprint_panel()
+            st.info("The sample expired. Capture a new sample to continue.")
+            return
+
+        result = search["result"]
+        status = result["status"]
+        message = FINGERPRINT_MESSAGES.get(status, "The search did not return a usable candidate.")
+        if status == "candidate_found":
+            st.info(message)
+        else:
+            st.warning(message)
+        candidates = [item["patient_key"] for item in result["candidates"]]
+        if candidates:
+            st.text("Candidate keys: " + ", ".join(candidates))
+        if status != "candidate_found" or len(candidates) != 1:
+            return
+
+        with st.form(f"fingerprint_verify_{search['capture_id']}"):
+            birth_date = st.date_input("Birth date for corroboration (optional)", value=None, min_value=date(1900, 1, 1))
+            if st.form_submit_button("Verify candidate"):
+                payload = {"capture_id": search["capture_id"], "patient_key": candidates[0]}
+                if birth_date is not None:
+                    payload["birth_date"] = birth_date.isoformat()
+                ok, verification = call(api, "POST", path + "/verify", credential, payload=payload)
+                if ok:
+                    search["verification"] = verification
+                else:
+                    search["verification"] = None
+                    st.error(verification)
+
+        if verification := search["verification"]:
+            if verification["status"] == "candidate_supported":
+                if verification["birth_date_corroborated"]:
+                    st.success("The synthetic sample and birth date support this candidate.")
+                else:
+                    st.info("The synthetic sample supports this candidate. Birth date corroboration is still needed.")
+            else:
+                st.warning(FINGERPRINT_MESSAGES.get(verification["status"], "The candidate could not be corroborated."))
+
+
+def dashboard(api, auth_mode="demo"):
     st.header("Emergency access")
     requester, approver = st.tabs(["Request and retrieve", "Review and approve"])
     with requester:
-        clinician = st.text_input("Clinician token", type="password", key="emergency_clinician")
+        clinician_label = "Clinician access token" if auth_mode == "oidc" else "Clinician token"
+        clinician = st.text_input(clinician_label, type="password", key="emergency_clinician", on_change=reset_fingerprint_panel)
         with st.form("new_emergency_case"):
             identifier = st.text_input("Synthetic patient identifier", placeholder="00-0000-0000-0005")
             birth_date = st.date_input("Birth date", value=None, min_value=date(1900, 1, 1))
@@ -223,10 +325,12 @@ def dashboard(api):
             st.code(case_id, language=None)
 
     with approver:
-        approval_token = st.text_input("Approver token", type="password", key="emergency_approver")
+        approver_label = "Approver access token" if auth_mode == "oidc" else "Approver token"
+        approval_token = st.text_input(approver_label, type="password", key="emergency_approver")
         review_case(api, approval_token, "approver")
 
     with requester:
+        fingerprint_panel(api, clinician)
         review_case(api, clinician, "requester")
 
 

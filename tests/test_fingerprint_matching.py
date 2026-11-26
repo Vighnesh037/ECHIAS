@@ -1,6 +1,6 @@
 import pytest
 
-from fingerprint_lab import evaluate
+from fingerprint_lab import build_gallery, evaluate, percentile_latency
 from fingerprint_matching import FEATURE_COUNT, Match, Matcher, Probe
 
 
@@ -47,3 +47,38 @@ def test_lab_is_reproducible():
     report = evaluate(seed=42, trials=100)
     assert report == evaluate(seed=42, trials=100)
     assert report["scenario_results"]["midpoint"] == "match_ambiguous"
+
+
+def test_lab_tuning_and_test_partitions_are_disjoint():
+    tuning = build_gallery(42, "TUNING", 100)
+    test = build_gallery(42, "TEST", 100)
+    assert tuning.keys().isdisjoint(test)
+    assert set(tuning.values()).isdisjoint(test.values())
+    assert test == build_gallery(42, "TEST", 100)
+    assert test != build_gallery(43, "TEST", 100)
+
+
+def test_lab_reports_open_set_recognition_and_control_failures():
+    report = evaluate(seed=42, trials=12, gallery_size=100)
+    assert report["partition_inventory"] == {
+        "tuning_enrolled": 100, "test_enrolled": 100, "shared_enrolled_identities": 0,
+    }
+    for fold in (report, report["tuning"]):
+        assert fold["search"]["thresholded_rank_1_recall"] <= fold["search"]["thresholded_rank_5_recall"] <= 1
+        assert fold["search"]["unique_false_identification_rate"] <= fold["search"]["false_positive_identification_rate"] <= 1
+        assert sum(row["trials"] for row in fold["capture_conditions"].values()) == 12
+    assert report["scenario_results"]["missing"] == "capture_failed"
+    assert report["scenario_results"]["suspected_tamper"] == "spoof_or_tamper_suspected"
+    assert report["controlled_failures"]["unsafe_unique_control_candidates"] == 0
+    assert report["controlled_failures"]["failure_to_acquire_rate"] == 2 / 5
+    assert report["controlled_failures"]["failure_to_enroll_rate"] == 2 / 102
+
+
+def test_lab_latency_uses_nearest_rank_percentiles():
+    assert percentile_latency([4_000_000, 2_000_000, 3_000_000, 1_000_000]) == {"p50_ms": 2, "p95_ms": 4}
+    assert "matcher_latency" not in evaluate(42, 2)
+    timed = evaluate(42, 2, measure_latency=True)
+    for fold in (timed, timed["tuning"]):
+        for kind in ("search", "verification"):
+            latency = fold["matcher_latency"][kind]
+            assert 0 <= latency["p50_ms"] <= latency["p95_ms"]
