@@ -1,0 +1,138 @@
+import json
+from functools import partial
+from time import time
+
+import httpx
+import jwt
+from fastapi.testclient import TestClient
+
+import main
+from emergency_cases import RevocationRequest, revoke_case
+from emergency_store import transaction
+from emergency_tokens import provision_key, sign_token
+from providers.app import create_app
+from providers.config import HIP_NUMBERS
+from tests.test_emergency_cases import CASE, DECISION, auth, client
+
+
+def new_case(client, *, decision="approved"):
+    response = client.post("/emergency-cases", json=CASE, headers=auth("requester"))
+    assert response.status_code == 201
+    path = f"/cases/{response.json()['case_id']}"
+    if decision:
+        response = client.post(path + "/approval", json={**DECISION, "decision": decision}, headers=auth("approver"))
+        assert response.status_code == 200
+    return path
+
+
+def issue(client, path):
+    response = client.post(path + "/eot", headers=auth("requester"))
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "no-store"
+    return response.json()["token"]
+
+
+def critical(client, path, token, requester="requester"):
+    return client.get(path + "/critical", headers={**auth(requester), "X-ECHIAS-EOT": token})
+
+
+def test_signed_token_scoped_retrieval_replay_and_audit(client, monkeypatch):
+    kid = provision_key()
+    calls = []
+    providers = {f"hip{n}.test": httpx.ASGITransport(app=create_app(n)) for n in HIP_NUMBERS}
+    monkeypatch.setattr(main, "HIP_SERVICES", {f"HIP-{n}": f"http://hip{n}.test" for n in HIP_NUMBERS})
+
+    async def route(request):
+        calls.append(request.url.host)
+        return await providers[request.url.host].handle_async_request(request)
+
+    monkeypatch.setattr(httpx, "AsyncClient", partial(httpx.AsyncClient, transport=httpx.MockTransport(route)))
+    monkeypatch.delenv("ECHIAS_ENABLE_RAW_DEMO", raising=False)
+    assert client.get("/federated/patients/P5/records").status_code == 404
+    path = new_case(client)
+    token = issue(client, path)
+    jwk = client.get("/.well-known/jwks.json").json()["keys"][0]
+    assert jwk["kid"] == kid and "d" not in jwk
+    claims = jwt.decode(token, jwt.PyJWK.from_dict(jwk).key, algorithms=["RS256"],
+                        issuer="echias", audience="echias-emergency-retrieval")
+    assert claims["scope"] == ["allergies"]
+    assert claims["patient_key"] == "P5"
+    assert claims["facility_id"] == "SYN-FACILITY-1"
+    assert claims["exp"] - claims["iat"] <= 120
+    assert critical(client, new_case(client), token).status_code == 403
+    assert critical(client, path, token, "approver").status_code == 403
+    assert critical(client, path, token, "outside").status_code == 404
+    assert not calls
+
+    response = critical(client, path, token)
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "no-store"
+    result = response.json()
+    assert result["status"] == "complete"
+    assert result["clinical_absence_inferred"] is False
+    assert {source["hip_id"] for source in result["sources"]} == {"HIP-1", "HIP-3"}
+    assert set(calls) == {"hip1.test", "hip3.test"}
+    assert all(set(source["evidence"]) == {"allergies"} and "records" not in source for source in result["sources"])
+    assert len(calls) == 4
+    assert critical(client, path, token).status_code == 409
+    assert len(calls) == 4
+
+    # A new client reads the same approved case and audit trail from disk.
+    with TestClient(main.app) as other_client:
+        assert other_client.get(path, headers=auth("requester")).json()["status"] == "approved"
+        history = other_client.get(path + "/audit-history", headers=auth("requester")).json()
+    assert history["chain_valid"]
+    assert [event["event"] for event in history["events"]] == [
+        "case_created", "case_approved", "token_issued", "retrieval_started", "retrieval_finished",
+    ]
+    assert token not in json.dumps(history) and CASE["identifier"] not in json.dumps(history)
+
+
+def test_token_revocation_reissue_expiry_and_rotation(client):
+    first_key = provision_key()
+    pending = new_case(client, decision=None)
+    denied = new_case(client, decision="denied")
+    for path in (pending, denied):
+        assert client.post(path + "/eot", headers=auth("requester")).status_code == 409
+
+    path = new_case(client)
+    first = issue(client, path)
+    second = issue(client, path)
+    assert critical(client, path, first).status_code == 409
+    second_key = provision_key(rotate=True)
+    assert {key["kid"] for key in client.get("/.well-known/jwks.json").json()["keys"]} == {first_key, second_key}
+    assert jwt.get_unverified_header(second)["kid"] == first_key
+    claims = jwt.decode(second, options={"verify_signature": False})
+    assert critical(client, path, sign_token({**claims, "exp": int(time()) - 1})).status_code == 401
+    assert critical(client, path, sign_token({**claims, "aud": "another-service"})).status_code == 401
+    head, payload, signature = second.split(".")
+    changed = ("A" if signature[0] != "A" else "B") + signature[1:]
+    assert critical(client, path, ".".join((head, payload, changed))).status_code == 401
+    assert client.post(path + "/revoke", headers=auth("approver"),
+                       json={"reason": "Access is no longer needed"}).status_code == 200
+    assert critical(client, path, second).status_code == 403
+    assert client.post(path + "/eot", headers=auth("requester")).status_code == 409
+
+
+def test_revocation_during_retrieval_blocks_disclosure(client, monkeypatch):
+    provision_key()
+    path = new_case(client)
+    token = issue(client, path)
+
+    async def revoke_while_fetching(patient_key):
+        from uuid import UUID
+
+        from clinician_auth import CLINICIANS
+
+        approver = next(person for person in CLINICIANS if person.can_approve)
+        revoke_case(UUID(path.rsplit("/", 1)[1]), RevocationRequest(reason="Emergency request canceled"), approver)
+        return {"status": "complete", "sources": []}
+
+    monkeypatch.setattr(main, "federated_patient_records", revoke_while_fetching)
+    assert critical(client, path, token).status_code == 403
+    history = client.get(path + "/audit-history", headers=auth("requester")).json()
+    assert history["events"][-1]["event"] == "disclosure_blocked"
+
+    with transaction(write=True) as db:
+        db.execute("UPDATE audit SET digest = 'altered' WHERE id = (SELECT MAX(id) FROM audit)")
+    assert client.get(path + "/audit-history", headers=auth("requester")).json()["chain_valid"] is False

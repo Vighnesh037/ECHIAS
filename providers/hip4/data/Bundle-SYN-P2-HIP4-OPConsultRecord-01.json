@@ -1,0 +1,110 @@
+{
+  "resourceType": "Bundle",
+  "type": "document",
+  "id": "SYN-P2-HIP4-OPConsultRecord-01",
+  "identifier": {
+    "system": "https://echias.example/bundles",
+    "value": "SYN-P2-HIP4-OPConsultRecord-01"
+  },
+  "timestamp": "2026-10-06T10:00:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:57d4ffa2-5834-5468-afe5-8f0de61ec4f1",
+      "resource": {
+        "resourceType": "Composition",
+        "status": "final",
+        "type": {
+          "text": "Synthetic outpatient consultation"
+        },
+        "title": "Synthetic outpatient consultation",
+        "date": "2026-10-06T10:00:00+05:30",
+        "subject": {
+          "reference": "urn:uuid:aede948b-9d31-58be-8183-e1ae452a0393"
+        },
+        "author": [
+          {
+            "reference": "urn:uuid:017d007f-cb2c-5f3e-8ec5-6b71cf83184e"
+          }
+        ],
+        "custodian": {
+          "reference": "urn:uuid:017d007f-cb2c-5f3e-8ec5-6b71cf83184e"
+        },
+        "section": [
+          {
+            "title": "Vital signs",
+            "entry": [
+              {
+                "reference": "urn:uuid:db5d8fcf-b9f6-521a-81a7-6cefbe02f0de"
+              }
+            ]
+          }
+        ],
+        "id": "57d4ffa2-5834-5468-afe5-8f0de61ec4f1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:aede948b-9d31-58be-8183-e1ae452a0393",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Meena Nair (Synthetic P2)"
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0002"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1965-08-02",
+        "id": "aede948b-9d31-58be-8183-e1ae452a0393"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:017d007f-cb2c-5f3e-8ec5-6b71cf83184e",
+      "resource": {
+        "resourceType": "Organization",
+        "name": "HIP4 Synthetic Hospital",
+        "id": "017d007f-cb2c-5f3e-8ec5-6b71cf83184e"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:db5d8fcf-b9f6-521a-81a7-6cefbe02f0de",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:aede948b-9d31-58be-8183-e1ae452a0393"
+        },
+        "effectiveDateTime": "2026-10-06T10:00:00+05:30",
+        "valueQuantity": {
+          "value": 36.2,
+          "unit": "degrees Celsius",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "id": "db5d8fcf-b9f6-521a-81a7-6cefbe02f0de"
+      }
+    }
+  ]
+}

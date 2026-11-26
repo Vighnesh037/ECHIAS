@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "patients": {
+    "P1": [
+      {
+        "hip_id": "HIP-1",
+        "document_id": "SYN-P1-HIP1-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-2",
+        "document_id": "SYN-P1-HIP2-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-3",
+        "document_id": "SYN-P1-HIP3-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-4",
+        "document_id": "SYN-P1-HIP4-OPConsultRecord-01"
+      }
+    ],
+    "P2": [
+      {
+        "hip_id": "HIP-1",
+        "document_id": "SYN-P2-HIP1-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-2",
+        "document_id": "SYN-P2-HIP2-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-3",
+        "document_id": "SYN-P2-HIP3-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-4",
+        "document_id": "SYN-P2-HIP4-OPConsultRecord-01"
+      }
+    ],
+    "P3": [
+      {
+        "hip_id": "HIP-1",
+        "document_id": "SYN-P3-HIP1-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-2",
+        "document_id": "SYN-P3-HIP2-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-3",
+        "document_id": "SYN-P3-HIP3-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-4",
+        "document_id": "SYN-P3-HIP4-OPConsultRecord-01"
+      }
+    ],
+    "P4": [
+      {
+        "hip_id": "HIP-1",
+        "document_id": "SYN-P4-HIP1-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-2",
+        "document_id": "SYN-P4-HIP2-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-3",
+        "document_id": "SYN-P4-HIP3-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-4",
+        "document_id": "SYN-P4-HIP4-OPConsultRecord-01"
+      }
+    ],
+    "P5": [
+      {
+        "hip_id": "HIP-1",
+        "document_id": "SYN-P5-HIP1-OPConsultRecord-01"
+      },
+      {
+        "hip_id": "HIP-3",
+        "document_id": "SYN-P5-HIP3-OPConsultRecord-01"
+      }
+    ]
+  }
+}

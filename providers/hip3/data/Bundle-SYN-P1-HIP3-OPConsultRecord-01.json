@@ -1,0 +1,110 @@
+{
+  "resourceType": "Bundle",
+  "type": "document",
+  "id": "SYN-P1-HIP3-OPConsultRecord-01",
+  "identifier": {
+    "system": "https://echias.example/bundles",
+    "value": "SYN-P1-HIP3-OPConsultRecord-01"
+  },
+  "timestamp": "2026-10-04T10:00:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:7cb54a7c-364f-5a0e-a4f6-61c8d8c719d4",
+      "resource": {
+        "resourceType": "Composition",
+        "status": "final",
+        "type": {
+          "text": "Synthetic outpatient consultation"
+        },
+        "title": "Synthetic outpatient consultation",
+        "date": "2026-10-04T10:00:00+05:30",
+        "subject": {
+          "reference": "urn:uuid:61440a27-b0ab-551b-9034-c0d5af03c0fc"
+        },
+        "author": [
+          {
+            "reference": "urn:uuid:1ce63f36-f944-5897-82e9-60547db9d03c"
+          }
+        ],
+        "custodian": {
+          "reference": "urn:uuid:1ce63f36-f944-5897-82e9-60547db9d03c"
+        },
+        "section": [
+          {
+            "title": "Vital signs",
+            "entry": [
+              {
+                "reference": "urn:uuid:83b1979c-108f-51f9-a4c9-f3cd658a6dcb"
+              }
+            ]
+          }
+        ],
+        "id": "7cb54a7c-364f-5a0e-a4f6-61c8d8c719d4"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:61440a27-b0ab-551b-9034-c0d5af03c0fc",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Suresh Pillai (Synthetic P1)"
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0001"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1974-03-15",
+        "id": "61440a27-b0ab-551b-9034-c0d5af03c0fc"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1ce63f36-f944-5897-82e9-60547db9d03c",
+      "resource": {
+        "resourceType": "Organization",
+        "name": "HIP3 Synthetic Hospital",
+        "id": "1ce63f36-f944-5897-82e9-60547db9d03c"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:83b1979c-108f-51f9-a4c9-f3cd658a6dcb",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:61440a27-b0ab-551b-9034-c0d5af03c0fc"
+        },
+        "effectiveDateTime": "2026-10-04T10:00:00+05:30",
+        "valueQuantity": {
+          "value": 71,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "id": "83b1979c-108f-51f9-a4c9-f3cd658a6dcb"
+      }
+    }
+  ]
+}

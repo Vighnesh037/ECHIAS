@@ -1,0 +1,110 @@
+{
+  "resourceType": "Bundle",
+  "type": "document",
+  "id": "SYN-P3-HIP4-OPConsultRecord-01",
+  "identifier": {
+    "system": "https://echias.example/bundles",
+    "value": "SYN-P3-HIP4-OPConsultRecord-01"
+  },
+  "timestamp": "2026-10-07T10:00:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:6957bf23-d42f-5d44-93e0-01665c1192d7",
+      "resource": {
+        "resourceType": "Composition",
+        "status": "final",
+        "type": {
+          "text": "Synthetic outpatient consultation"
+        },
+        "title": "Synthetic outpatient consultation",
+        "date": "2026-10-07T10:00:00+05:30",
+        "subject": {
+          "reference": "urn:uuid:d0e80085-219d-588a-a56e-3e4b66264d62"
+        },
+        "author": [
+          {
+            "reference": "urn:uuid:83dd8d3f-f458-57d2-b93d-81cafd2cee9c"
+          }
+        ],
+        "custodian": {
+          "reference": "urn:uuid:83dd8d3f-f458-57d2-b93d-81cafd2cee9c"
+        },
+        "section": [
+          {
+            "title": "Vital signs",
+            "entry": [
+              {
+                "reference": "urn:uuid:1f439d0d-a5ee-58e6-bcac-e1c55101518e"
+              }
+            ]
+          }
+        ],
+        "id": "6957bf23-d42f-5d44-93e0-01665c1192d7"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d0e80085-219d-588a-a56e-3e4b66264d62",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Aarav Menon (Synthetic P3)"
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0003"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "2018-11-20",
+        "id": "d0e80085-219d-588a-a56e-3e4b66264d62"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:83dd8d3f-f458-57d2-b93d-81cafd2cee9c",
+      "resource": {
+        "resourceType": "Organization",
+        "name": "HIP4 Synthetic Hospital",
+        "id": "83dd8d3f-f458-57d2-b93d-81cafd2cee9c"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1f439d0d-a5ee-58e6-bcac-e1c55101518e",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:d0e80085-219d-588a-a56e-3e4b66264d62"
+        },
+        "effectiveDateTime": "2026-10-07T10:00:00+05:30",
+        "valueQuantity": {
+          "value": 36.3,
+          "unit": "degrees Celsius",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "id": "1f439d0d-a5ee-58e6-bcac-e1c55101518e"
+      }
+    }
+  ]
+}

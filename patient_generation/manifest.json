@@ -1,0 +1,167 @@
+{
+  "generated_with": "gen_all.py",
+  "ig": "ndhm.in#7.0.0",
+  "fhir": "R4 4.0.1",
+  "bundles": [
+    {
+      "file": "Bundle-SYN-P1-HIP1-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P1-HIP1-OPConsultRecord-01",
+      "patient": "P1",
+      "hip": "HIP1",
+      "record_type": "OPConsultRecord",
+      "resources": 11,
+      "case": "anchor: penicillin allergy + T2DM",
+      "hl7_validated": "yes: validator 7.0.1, 0 errors, 1 warning (lang tag, since fixed in generator); re-run to confirm",
+      "snomed_codes_not_in_official_examples": [
+        "126485001",
+        "28442001",
+        "84229001",
+        "91936005"
+      ],
+      "expected_evidence": {
+        "allergy_code": "91936005"
+      }
+    },
+    {
+      "file": "Bundle-SYN-P1-HIP2-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P1-HIP2-OPConsultRecord-01",
+      "patient": "P1",
+      "hip": "HIP2",
+      "record_type": "OPConsultRecord",
+      "resources": 9,
+      "case": "DUPLICATE allergy (different code/wording/criticality) + CONFLICT (amoxicillin vs penicillin allergy)",
+      "hl7_validated": "not yet",
+      "snomed_codes_not_in_official_examples": [
+        "162397003",
+        "372687004",
+        "405737000",
+        "764146007"
+      ],
+      "expected_evidence": {
+        "allergy_code": "764146007",
+        "medication_code": "372687004"
+      }
+    },
+    {
+      "file": "Bundle-SYN-P2-HIP1-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P2-HIP1-OPConsultRecord-01",
+      "patient": "P2",
+      "hip": "HIP1",
+      "record_type": "OPConsultRecord",
+      "resources": 10,
+      "case": "baseline: hypertension + amlodipine 5 mg",
+      "hl7_validated": "not yet",
+      "snomed_codes_not_in_official_examples": [
+        "25064002",
+        "38341003",
+        "386864001",
+        "404640003"
+      ],
+      "expected_evidence": {
+        "medication_code": "386864001",
+        "dose_prefix": "5 mg orally"
+      }
+    },
+    {
+      "file": "Bundle-SYN-P2-HIP2-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P2-HIP2-OPConsultRecord-01",
+      "patient": "P2",
+      "hip": "HIP2",
+      "record_type": "OPConsultRecord",
+      "resources": 9,
+      "case": "DUPLICATE condition (different SNOMED code, same disease) + DOSE CONFLICT (10 mg vs 5 mg); no allergy section",
+      "hl7_validated": "not yet",
+      "snomed_codes_not_in_official_examples": [
+        "25064002",
+        "386864001",
+        "59621000"
+      ],
+      "expected_evidence": {
+        "medication_code": "386864001",
+        "dose_prefix": "10 mg orally"
+      }
+    },
+    {
+      "file": "Bundle-SYN-P3-HIP1-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P3-HIP1-OPConsultRecord-01",
+      "patient": "P3",
+      "hip": "HIP1",
+      "record_type": "OPConsultRecord",
+      "resources": 11,
+      "case": "negative control: asthma + peanut allergy",
+      "hl7_validated": "not yet",
+      "snomed_codes_not_in_official_examples": [
+        "126485001",
+        "195967001",
+        "372897005",
+        "49727002",
+        "56018004",
+        "91935009"
+      ],
+      "expected_evidence": {
+        "medication_code": "372897005",
+        "dose_prefix": "2 puffs inhaled",
+        "route_code": "26643006"
+      }
+    },
+    {
+      "file": "Bundle-SYN-P3-HIP2-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P3-HIP2-OPConsultRecord-01",
+      "patient": "P3",
+      "hip": "HIP2",
+      "record_type": "OPConsultRecord",
+      "resources": 10,
+      "case": "negative control: identical clinical content (no duplicate, no conflict)",
+      "hl7_validated": "not yet",
+      "snomed_codes_not_in_official_examples": [
+        "126485001",
+        "195967001",
+        "372897005",
+        "49727002",
+        "91935009"
+      ],
+      "expected_evidence": {
+        "medication_code": "372897005",
+        "dose_prefix": "2 puffs inhaled",
+        "route_code": "26643006"
+      }
+    },
+    {
+      "file": "Bundle-SYN-P4-HIP1-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P4-HIP1-OPConsultRecord-01",
+      "patient": "P4",
+      "hip": "HIP1",
+      "record_type": "OPConsultRecord",
+      "resources": 10,
+      "case": "baseline: pregnancy, 'No known allergy'",
+      "hl7_validated": "not yet",
+      "snomed_codes_not_in_official_examples": [
+        "422587007",
+        "63718003",
+        "84229001"
+      ],
+      "expected_evidence": {
+        "allergy_code": "716186003"
+      }
+    },
+    {
+      "file": "Bundle-SYN-P4-HIP2-OPConsultRecord-01.json",
+      "bundle_id": "SYN-P4-HIP2-OPConsultRecord-01",
+      "patient": "P4",
+      "hip": "HIP2",
+      "record_type": "OPConsultRecord",
+      "resources": 10,
+      "case": "ALLERGY-STATUS CONFLICT: latex allergy vs HIP1 'No known allergy'",
+      "hl7_validated": "not yet",
+      "snomed_codes_not_in_official_examples": [
+        "126485001",
+        "300916003",
+        "63718003",
+        "84229001"
+      ],
+      "expected_evidence": {
+        "allergy_code": "300916003"
+      }
+    }
+  ]
+}

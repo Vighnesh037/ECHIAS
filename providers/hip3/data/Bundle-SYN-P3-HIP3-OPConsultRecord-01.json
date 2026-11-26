@@ -1,0 +1,110 @@
+{
+  "resourceType": "Bundle",
+  "type": "document",
+  "id": "SYN-P3-HIP3-OPConsultRecord-01",
+  "identifier": {
+    "system": "https://echias.example/bundles",
+    "value": "SYN-P3-HIP3-OPConsultRecord-01"
+  },
+  "timestamp": "2026-10-06T10:00:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:e18bebeb-dbbf-5186-85f2-cc06ec58a2ed",
+      "resource": {
+        "resourceType": "Composition",
+        "status": "final",
+        "type": {
+          "text": "Synthetic outpatient consultation"
+        },
+        "title": "Synthetic outpatient consultation",
+        "date": "2026-10-06T10:00:00+05:30",
+        "subject": {
+          "reference": "urn:uuid:496b7b5c-4865-5794-a92a-3e822808cd5c"
+        },
+        "author": [
+          {
+            "reference": "urn:uuid:286a3c04-0619-5f25-b56c-4467cb54cb69"
+          }
+        ],
+        "custodian": {
+          "reference": "urn:uuid:286a3c04-0619-5f25-b56c-4467cb54cb69"
+        },
+        "section": [
+          {
+            "title": "Vital signs",
+            "entry": [
+              {
+                "reference": "urn:uuid:05496fca-70c9-5a10-acf8-7940fe5c1043"
+              }
+            ]
+          }
+        ],
+        "id": "e18bebeb-dbbf-5186-85f2-cc06ec58a2ed"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:496b7b5c-4865-5794-a92a-3e822808cd5c",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Aarav Menon (Synthetic P3)"
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0003"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "2018-11-20",
+        "id": "496b7b5c-4865-5794-a92a-3e822808cd5c"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:286a3c04-0619-5f25-b56c-4467cb54cb69",
+      "resource": {
+        "resourceType": "Organization",
+        "name": "HIP3 Synthetic Hospital",
+        "id": "286a3c04-0619-5f25-b56c-4467cb54cb69"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:05496fca-70c9-5a10-acf8-7940fe5c1043",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:496b7b5c-4865-5794-a92a-3e822808cd5c"
+        },
+        "effectiveDateTime": "2026-10-06T10:00:00+05:30",
+        "valueQuantity": {
+          "value": 73,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "id": "05496fca-70c9-5a10-acf8-7940fe5c1043"
+      }
+    }
+  ]
+}

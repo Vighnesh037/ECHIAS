@@ -1,9 +1,13 @@
 
 import time
 from datetime import datetime
+from html import escape
 
 import requests
 import streamlit as st
+
+from dashboard_emergency import dashboard as emergency_dashboard
+from providers.config import HIP_SERVICES as HIPS
 
 st.set_page_config(
     page_title="ECHIAS | Emergency Clinical Access",
@@ -13,10 +17,7 @@ st.set_page_config(
 )
 
 API = "http://127.0.0.1:8000"
-HIPS = {
-    "HIP-1": "http://127.0.0.1:8001",
-    "HIP-2": "http://127.0.0.1:8002",
-}
+
 
 st.markdown("""
 <style>
@@ -285,24 +286,28 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+_, api_info = get_json(API + "/")
+raw_demo_active = isinstance(api_info, dict) and api_info.get("raw_demo_enabled") is True
+
 with st.sidebar:
     st.markdown("## Demo controls")
     st.caption("Synthetic patient records only")
 
-    patient_key = st.selectbox(
-        "Patient lookup key",
-        ["P1", "P2", "P3", "P4", "UNKNOWN"],
-    )
-    retrieve = st.button(
-        "Retrieve clinical records",
-        type="primary",
-        use_container_width=True,
-    )
+    if raw_demo_active:
+        patient_key = st.selectbox(
+            "Patient lookup key",
+            ["P1", "P2", "P3", "P4", "P5", "UNKNOWN"],
+        )
+        retrieve = st.button(
+            "Retrieve raw demo Bundles",
+            type="primary",
+            use_container_width=True,
+        )
 
-    st.divider()
+        st.divider()
     st.markdown("### Hospital simulation")
 
-    selected_hip = st.selectbox("Select provider", ["HIP-1", "HIP-2"])
+    selected_hip = st.selectbox("Select provider", list(HIPS))
     outage_choice = st.selectbox(
         "Provider state",
         ["Keep current state", "Simulate outage", "Restore provider"],
@@ -332,7 +337,7 @@ with st.sidebar:
             st.error("Could not update provider. Check that it is running.")
 
     st.divider()
-    st.caption("Keep the ECHIAS API and both HIP services running.")
+    st.caption("Keep the ECHIAS API and the HIP services running.")
 
 
 st.markdown(
@@ -340,14 +345,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-health_cols = st.columns(3)
+health_cols = st.columns(1 + len(HIPS))
 
 for col, (name, url) in zip(
     health_cols,
     [
         ("ECHIAS API", API),
-        ("HIP-1", HIPS["HIP-1"]),
-        ("HIP-2", HIPS["HIP-2"]),
+        *HIPS.items(),
     ],
 ):
     status, _ = get_json(f"{url}/health")
@@ -359,13 +363,9 @@ for col, (name, url) in zip(
     )
 
 
-st.markdown(
-    '<div class="section-label">Emergency record lookup</div>',
-    unsafe_allow_html=True,
-)
-st.write("Retrieve available records from both independent providers.")
+emergency_dashboard(API)
 
-if retrieve:
+if raw_demo_active and retrieve:
     started = time.perf_counter()
 
     with st.spinner(f"Retrieving records for {patient_key}..."):
@@ -385,25 +385,19 @@ if retrieve:
     }
 
 
-result_box = st.session_state.get("last_result")
+result_box = st.session_state.get("last_result") if raw_demo_active else None
 
 if result_box:
     body = result_box["body"]
-    status_label = (
-        body.get("status", "request_error")
-        if isinstance(body, dict)
-        else "request_error"
-    )
-    sources = body.get("sources", []) if isinstance(body, dict) else []
-    source_map = {
-        source.get("hip_id"): source for source in sources
-    }
+    source_body = body.get("detail", body) if isinstance(body, dict) else {}
+    if not isinstance(source_body, dict):
+        source_body = {}
+    sources = source_body.get("sources", [])
+    status_label = source_body.get("status")
 
-    # Use the actual name returned in either successful HIP Bundle.
     patient_display_name = None
 
-    for hip_id in ("HIP-1", "HIP-2"):
-        source = source_map.get(hip_id, {})
+    for source in sources:
         records = source.get("records")
 
         if source.get("status") == "success" and isinstance(records, dict):
@@ -415,19 +409,19 @@ if result_box:
 
     heading_name = (
         patient_display_name
-        or f"Patient {result_box['patient_key']}"
+        or result_box["patient_key"]
     )
 
     st.markdown(
         f"""
         <div class="patient-banner">
           <div class="section-label" style="margin-top:0">
-            Retrieved patient
+            Lookup result
           </div>
-          <div class="patient-name">{heading_name}</div>
+          <div class="patient-name">{escape(heading_name)}</div>
           <div class="patient-sub">
             Lookup key: {result_box['patient_key']}
-            · Retrieved at {result_box['timestamp']}
+            · Completed at {result_box['timestamp']}
             · {result_box['elapsed']:.2f}s
           </div>
         </div>
@@ -436,24 +430,25 @@ if result_box:
     )
 
     if status_label == "complete":
-        st.success("Both providers returned records.")
+        st.success(f"Retrieved records from all {len(sources)} linked providers.")
     elif status_label == "partial":
         st.warning(
-            "Partial retrieval: one provider returned records "
-            "while another did not."
+            f"Retrieved records from {body['successful_sources']} of {body['total_sources']} linked providers."
         )
-    elif result_box["http_status"] == 503:
+    elif result_box["http_status"] == 404 and status_label == "unknown_patient":
+        st.info("No care context was found for this lookup key. No provider record requests were sent.")
+    elif result_box["http_status"] == 503 and sources:
         st.error(
-            "No records were retrieved. This does not prove that "
-            "the patient has no clinical history."
+            f"Retrieved records from 0 of {len(sources)} linked providers. "
+            "The patient’s clinical history remains unknown."
         )
     else:
-        st.info("Review the provider results below.")
+        st.error("Record lookup failed. See the raw integration response for details.")
 
-    hip_cols = st.columns(2, gap="large")
-
-    for col, hip_id in zip(hip_cols, ["HIP-1", "HIP-2"]):
-        source = source_map.get(hip_id, {})
+    hip_cols = st.columns(min(2, len(sources)), gap="large") if sources else []
+    for index, source in enumerate(sources):
+        col = hip_cols[index % len(hip_cols)]
+        hip_id = source["hip_id"]
         source_status = source.get("status", "no_response")
         records = source.get("records")
 
@@ -469,18 +464,18 @@ if result_box:
                 f"""
                 <div class="hip-card">
                   <div class="hip-top">
-                    <div class="hip-title">{hip_id} — Records</div>
+                    <div class="hip-title">{escape(hip_id)} — Records</div>
                     <span class="pill {status_class(source_status)}">
-                      {label}
+                      {escape(label)}
                     </span>
                   </div>
                   <div class="detail-label">Source file</div>
                   <div class="detail-value">
-                    {source.get('source_file') or 'Not verified'}
+                    {escape(str(source.get('source_file') or 'Not verified'))}
                   </div>
                   <div class="detail-label">Provenance status</div>
                   <div class="detail-value">
-                    {source.get('metadata_status', 'Not available')}
+                    {escape(str(source.get('metadata_status', 'Not available')))}
                   </div>
                   <div class="detail-label">FHIR resources returned</div>
                   <div class="detail-value">

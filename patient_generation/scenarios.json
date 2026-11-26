@@ -1,0 +1,430 @@
+{
+  "patients": {
+    "1": {
+      "name": "Suresh Pillai (Synthetic P1)",
+      "gender": "male",
+      "birth_date": "1974-03-15",
+      "observation_providers": [
+        3,
+        4
+      ]
+    },
+    "2": {
+      "name": "Meena Nair (Synthetic P2)",
+      "gender": "female",
+      "birth_date": "1965-08-02",
+      "observation_providers": [
+        3,
+        4
+      ]
+    },
+    "3": {
+      "name": "Aarav Menon (Synthetic P3)",
+      "gender": "male",
+      "birth_date": "2018-11-20",
+      "observation_providers": [
+        3,
+        4
+      ]
+    },
+    "4": {
+      "name": "Fathima Beevi (Synthetic P4)",
+      "gender": "female",
+      "birth_date": "1997-05-09",
+      "observation_providers": [
+        3,
+        4
+      ]
+    },
+    "5": {
+      "name": "Nila (Synthetic P5)",
+      "gender": "female",
+      "birth_date": "1988-01-15",
+      "observation_providers": [
+        3
+      ]
+    }
+  },
+  "hips": {
+    "1": {
+      "facility_name": "HIP1 Synthetic Hospital",
+      "facility_id": "HIP1-0001",
+      "clinician_name": "Dr. Synthetic Physician One",
+      "clinician_id": "00-0000-0000-1001"
+    },
+    "2": {
+      "facility_name": "HIP2 Synthetic Clinic",
+      "facility_id": "HIP2-0001",
+      "clinician_name": "Dr. Synthetic Physician Two",
+      "clinician_id": "00-0000-0000-2001"
+    }
+  },
+  "records": [
+    {
+      "patient_number": 1,
+      "provider_number": 1,
+      "date": "2026-09-14",
+      "chief_complaints": [
+        [
+          "28442001",
+          "Polyuria"
+        ],
+        [
+          "84229001",
+          "Fatigue"
+        ]
+      ],
+      "allergies": [
+        {
+          "code": "91936005",
+          "display": "Allergy to penicillin",
+          "text": "Penicillin allergy",
+          "criticality": "high",
+          "verification": "confirmed",
+          "reaction": [
+            "126485001",
+            "Urticaria"
+          ],
+          "note": "Patient reports hives after amoxicillin/penicillin course (synthetic)."
+        }
+      ],
+      "medical_history": [
+        [
+          "44054006",
+          "Type 2 diabetes mellitus",
+          "2019-06-01"
+        ]
+      ],
+      "medication_statements": [
+        [
+          "765507008",
+          "Metformin hydrochloride 500 mg prolonged-release oral tablet",
+          "2019-06-01"
+        ]
+      ],
+      "prescriptions": [
+        {
+          "code": "765507008",
+          "display": "Metformin hydrochloride 500 mg prolonged-release oral tablet",
+          "text": "500 mg orally once daily after dinner",
+          "history_index": 0,
+          "label": "continued"
+        }
+      ]
+    },
+    {
+      "patient_number": 1,
+      "provider_number": 2,
+      "date": "2026-09-28",
+      "name": "S. Pillai (Synthetic P1)",
+      "chief_complaints": [
+        [
+          "162397003",
+          "Pain in throat"
+        ]
+      ],
+      "allergies": [
+        {
+          "code": "764146007",
+          "display": "Penicillin",
+          "text": "Penicillin G allergy (recorded at HIP2)",
+          "criticality": "low",
+          "verification": "unconfirmed",
+          "reaction": null,
+          "note": "DUPLICATE of HIP1 penicillin allergy: different code, wording, criticality and verification (synthetic)."
+        }
+      ],
+      "medical_history": [
+        [
+          "405737000",
+          "Pharyngitis",
+          "2026-09-26"
+        ]
+      ],
+      "medication_statements": [],
+      "prescriptions": [
+        {
+          "code": "372687004",
+          "display": "Amoxicillin (substance)",
+          "text": "500 mg orally three times daily for 5 days  [CONFLICT: patient has penicillin allergy at HIP1]",
+          "history_index": 0
+        }
+      ]
+    },
+    {
+      "patient_number": 2,
+      "provider_number": 1,
+      "date": "2026-09-15",
+      "chief_complaints": [
+        [
+          "25064002",
+          "Headache"
+        ],
+        [
+          "404640003",
+          "Dizziness"
+        ]
+      ],
+      "allergies": [],
+      "medical_history": [
+        [
+          "38341003",
+          "Hypertensive disorder",
+          "2015-02-10"
+        ]
+      ],
+      "medication_statements": [
+        [
+          "386864001",
+          "Amlodipine (substance)",
+          "2015-02-10"
+        ]
+      ],
+      "prescriptions": [
+        {
+          "code": "386864001",
+          "display": "Amlodipine (substance)",
+          "text": "5 mg orally once daily in the morning",
+          "history_index": 0
+        }
+      ]
+    },
+    {
+      "patient_number": 2,
+      "provider_number": 2,
+      "date": "2026-09-29",
+      "name": "Meena K. Nair (Synthetic P2)",
+      "chief_complaints": [
+        [
+          "25064002",
+          "Headache"
+        ]
+      ],
+      "allergies": [],
+      "medical_history": [
+        [
+          "59621000",
+          "Essential hypertension",
+          "2015-02-10"
+        ]
+      ],
+      "medication_statements": [
+        [
+          "386864001",
+          "Amlodipine (substance)",
+          "2015-02-10"
+        ]
+      ],
+      "prescriptions": [
+        {
+          "code": "386864001",
+          "display": "Amlodipine (substance)",
+          "text": "10 mg orally once daily in the morning  [DOSE DIFFERS from HIP1: 5 mg]",
+          "history_index": 0
+        }
+      ]
+    },
+    {
+      "patient_number": 3,
+      "provider_number": 1,
+      "date": "2026-09-16",
+      "chief_complaints": [
+        [
+          "56018004",
+          "Wheezing"
+        ],
+        [
+          "49727002",
+          "Cough"
+        ]
+      ],
+      "allergies": [
+        {
+          "code": "91935009",
+          "display": "Allergy to peanut",
+          "text": "Peanut allergy",
+          "criticality": "high",
+          "verification": "confirmed",
+          "reaction": [
+            "126485001",
+            "Urticaria"
+          ],
+          "note": "Synthetic."
+        }
+      ],
+      "medical_history": [
+        [
+          "195967001",
+          "Asthma",
+          "2022-04-01"
+        ]
+      ],
+      "medication_statements": [
+        [
+          "372897005",
+          "Albuterol (substance)",
+          "2022-04-01"
+        ]
+      ],
+      "prescriptions": [
+        {
+          "code": "372897005",
+          "display": "Albuterol (substance)",
+          "text": "2 puffs inhaled when wheezing, up to every 6 hours",
+          "history_index": 0
+        }
+      ]
+    },
+    {
+      "patient_number": 3,
+      "provider_number": 2,
+      "date": "2026-09-30",
+      "chief_complaints": [
+        [
+          "49727002",
+          "Cough"
+        ]
+      ],
+      "allergies": [
+        {
+          "code": "91935009",
+          "display": "Allergy to peanut",
+          "text": "Peanut allergy",
+          "criticality": "high",
+          "verification": "confirmed",
+          "reaction": [
+            "126485001",
+            "Urticaria"
+          ],
+          "note": "Synthetic."
+        }
+      ],
+      "medical_history": [
+        [
+          "195967001",
+          "Asthma",
+          "2022-04-01"
+        ]
+      ],
+      "medication_statements": [
+        [
+          "372897005",
+          "Albuterol (substance)",
+          "2022-04-01"
+        ]
+      ],
+      "prescriptions": [
+        {
+          "code": "372897005",
+          "display": "Albuterol (substance)",
+          "text": "2 puffs inhaled when wheezing, up to every 6 hours",
+          "history_index": 0
+        }
+      ]
+    },
+    {
+      "patient_number": 4,
+      "provider_number": 1,
+      "date": "2026-09-17",
+      "chief_complaints": [
+        [
+          "422587007",
+          "Nausea"
+        ],
+        [
+          "84229001",
+          "Fatigue"
+        ]
+      ],
+      "allergies": [
+        {
+          "code": "716186003",
+          "display": "No known allergy",
+          "text": "No known allergy",
+          "criticality": null,
+          "verification": "confirmed",
+          "reaction": null,
+          "note": "Synthetic."
+        }
+      ],
+      "medical_history": [
+        [
+          "77386006",
+          "Pregnant",
+          "2026-07-01"
+        ]
+      ],
+      "medication_statements": [],
+      "prescriptions": [
+        {
+          "code": "63718003",
+          "display": "Folic acid (substance)",
+          "text": "5 mg orally once daily",
+          "history_index": 0
+        }
+      ]
+    },
+    {
+      "patient_number": 4,
+      "provider_number": 2,
+      "date": "2026-10-01",
+      "chief_complaints": [
+        [
+          "84229001",
+          "Fatigue"
+        ]
+      ],
+      "allergies": [
+        {
+          "code": "300916003",
+          "display": "Latex allergy",
+          "text": "Latex allergy (recorded at HIP2)",
+          "criticality": "high",
+          "verification": "confirmed",
+          "reaction": [
+            "126485001",
+            "Urticaria"
+          ],
+          "note": "CONFLICTS with HIP1 'No known allergy' (synthetic)."
+        }
+      ],
+      "medical_history": [
+        [
+          "77386006",
+          "Pregnant",
+          "2026-07-01"
+        ]
+      ],
+      "medication_statements": [
+        [
+          "63718003",
+          "Folic acid (substance)",
+          "2026-09-17"
+        ]
+      ],
+      "prescriptions": [
+        {
+          "code": "63718003",
+          "display": "Folic acid (substance)",
+          "text": "5 mg orally once daily",
+          "history_index": 0
+        }
+      ]
+    },
+    {
+      "patient_number": 5,
+      "provider_number": 1,
+      "date": "2026-09-19",
+      "chief_complaints": [
+        [
+          "84229001",
+          "Fatigue"
+        ]
+      ],
+      "allergies": [],
+      "medical_history": [],
+      "medication_statements": [],
+      "prescriptions": []
+    }
+  ]
+}

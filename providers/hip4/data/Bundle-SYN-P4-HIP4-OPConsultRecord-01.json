@@ -1,0 +1,110 @@
+{
+  "resourceType": "Bundle",
+  "type": "document",
+  "id": "SYN-P4-HIP4-OPConsultRecord-01",
+  "identifier": {
+    "system": "https://echias.example/bundles",
+    "value": "SYN-P4-HIP4-OPConsultRecord-01"
+  },
+  "timestamp": "2026-10-08T10:00:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:80f7e231-bf28-5163-a77e-9525d116e128",
+      "resource": {
+        "resourceType": "Composition",
+        "status": "final",
+        "type": {
+          "text": "Synthetic outpatient consultation"
+        },
+        "title": "Synthetic outpatient consultation",
+        "date": "2026-10-08T10:00:00+05:30",
+        "subject": {
+          "reference": "urn:uuid:f8681496-9ac4-58bd-88fb-ceda60dc43cc"
+        },
+        "author": [
+          {
+            "reference": "urn:uuid:47bbdff7-e8fd-5705-9044-7a874f726828"
+          }
+        ],
+        "custodian": {
+          "reference": "urn:uuid:47bbdff7-e8fd-5705-9044-7a874f726828"
+        },
+        "section": [
+          {
+            "title": "Vital signs",
+            "entry": [
+              {
+                "reference": "urn:uuid:459c31cd-e60c-556e-8d08-11b9d09720c8"
+              }
+            ]
+          }
+        ],
+        "id": "80f7e231-bf28-5163-a77e-9525d116e128"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f8681496-9ac4-58bd-88fb-ceda60dc43cc",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Fathima Beevi (Synthetic P4)"
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0004"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1997-05-09",
+        "id": "f8681496-9ac4-58bd-88fb-ceda60dc43cc"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:47bbdff7-e8fd-5705-9044-7a874f726828",
+      "resource": {
+        "resourceType": "Organization",
+        "name": "HIP4 Synthetic Hospital",
+        "id": "47bbdff7-e8fd-5705-9044-7a874f726828"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:459c31cd-e60c-556e-8d08-11b9d09720c8",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:f8681496-9ac4-58bd-88fb-ceda60dc43cc"
+        },
+        "effectiveDateTime": "2026-10-08T10:00:00+05:30",
+        "valueQuantity": {
+          "value": 36.4,
+          "unit": "degrees Celsius",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "id": "459c31cd-e60c-556e-8d08-11b9d09720c8"
+      }
+    }
+  ]
+}

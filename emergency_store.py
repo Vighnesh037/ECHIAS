@@ -1,0 +1,93 @@
+"""Persistent state for the synthetic emergency workflow."""
+import hashlib
+import json
+import os
+import sqlite3
+from contextlib import closing, contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+from fastapi import HTTPException
+
+ROOT = Path(__file__).resolve().parent
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS tokens (
+    id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES cases(id),
+    expires INTEGER NOT NULL, state TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS tokens_by_case ON tokens(case_id);
+CREATE TABLE IF NOT EXISTS audit (
+    id INTEGER PRIMARY KEY, case_id TEXT NOT NULL REFERENCES cases(id),
+    body TEXT NOT NULL, previous TEXT NOT NULL, digest TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS audit_by_case ON audit(case_id, id);
+"""
+
+
+def state_directory():
+    return Path(os.getenv("ECHIAS_STATE_DIR", str(ROOT / ".echias_state")))
+
+
+def timestamp():
+    return datetime.now(timezone.utc).isoformat()
+
+
+@contextmanager
+def transaction(*, write=False):
+    try:
+        directory = state_directory()
+        directory.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(directory / "emergency.sqlite3", timeout=5)) as connection:
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA foreign_keys = ON")
+            connection.executescript(SCHEMA)
+            with connection:
+                connection.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                yield connection
+    except (OSError, sqlite3.Error) as exc:
+        raise HTTPException(503, detail="Emergency case storage is unavailable") from exc
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def load_case(db, case_id):
+    row = db.execute("SELECT body FROM cases WHERE id = ?", (str(case_id),)).fetchone()
+    return json.loads(row["body"]) if row else None
+
+
+def save_case(db, case):
+    db.execute(
+        "INSERT INTO cases VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET body = excluded.body",
+        (case["case_id"], canonical(case)),
+    )
+
+
+def audit_digest(previous, body):
+    return hashlib.sha256((previous + ":" + body).encode("utf-8")).hexdigest()
+
+
+def record_event(db, case_id, actor_id, event, **details):
+    row = db.execute("SELECT digest FROM audit WHERE case_id = ? ORDER BY id DESC LIMIT 1", (case_id,)).fetchone()
+    previous = row["digest"] if row else ""
+    body = canonical({
+        "case_id": case_id, "actor_id": actor_id, "event": event,
+        "timestamp": timestamp(), "details": details,
+    })
+    db.execute("INSERT INTO audit(case_id, body, previous, digest) VALUES (?, ?, ?, ?)",
+               (case_id, body, previous, audit_digest(previous, body)))
+
+
+def case_history(db, case_id):
+    previous = ""
+    events = []
+    valid = True
+    for row in db.execute("SELECT * FROM audit WHERE case_id = ? ORDER BY id", (case_id,)):
+        event = json.loads(row["body"])
+        if row["previous"] != previous or row["digest"] != audit_digest(previous, row["body"]) or event["case_id"] != case_id:
+            valid = False
+        events.append({"event_id": row["id"], **event, "digest": row["digest"]})
+        previous = row["digest"]
+    return {"case_id": case_id, "chain_valid": bool(events) and valid, "events": events}
