@@ -16,6 +16,7 @@ from jwt.algorithms import RSAAlgorithm
 
 from emergency_evidence import CATEGORIES
 from emergency_store import state_directory
+from fallback_policy import FALLBACK_CATEGORIES, FALLBACK_SECONDS
 
 ISSUER = "echias"
 AUDIENCE = "echias-emergency-retrieval"
@@ -89,12 +90,35 @@ def decode_token(token, audience, token_type, directory, required=REQUIRED):
             raise ValueError("Invalid emergency verification key")
         return jwt.decode(token, key, algorithms=[ALGORITHM], issuer=ISSUER, audience=audience,
                           options={"require": required, "strict_aud": True})
-    except (jwt.InvalidTokenError, OSError, ValueError, TypeError) as exc:
+    except (jwt.InvalidTokenError, OSError, ValueError, TypeError, OverflowError) as exc:
         raise HTTPException(401, detail="Invalid or expired emergency token") from exc
 
 
 def verify_token(token):
-    return decode_token(token, AUDIENCE, TOKEN_TYPE, key_directory())
+    claims = decode_token(token, AUDIENCE, TOKEN_TYPE, key_directory())
+    validate_access_claims(claims, TOKEN_SECONDS)
+    return claims
+
+
+def validate_access_claims(claims, max_seconds):
+    # Independently approved grants issued before approval_mode was added may
+    # still be in flight. The API also checks the mode against its saved case.
+    mode = claims.get("approval_mode", "independent")
+    scope = claims["scope"]
+    if (mode not in ("independent", "fallback")
+            or claims["purpose"] != "emergency_care"
+            or not all(isinstance(claims[key], str) and claims[key] for key in
+                       ("sub", "jti", "case_id", "patient_key", "facility_id"))
+            or not all(type(claims[key]) is int for key in ("iat", "nbf", "exp"))
+            or claims["iat"] != claims["nbf"]
+            or not 0 < claims["exp"] - claims["iat"] <= max_seconds
+            or not isinstance(scope, list) or not scope
+            or not all(isinstance(category, str) and category in CATEGORIES for category in scope)
+            or len(set(scope)) != len(scope)):
+        raise HTTPException(401, detail="Invalid emergency access claims")
+    if mode == "fallback" and (len(scope) != 1 or scope[0] not in FALLBACK_CATEGORIES
+                               or claims["exp"] - claims["iat"] > FALLBACK_SECONDS):
+        raise HTTPException(401, detail="Invalid fallback grant bounds")
 
 
 def provider_audience(hip_id):
@@ -111,6 +135,7 @@ def sign_provider_token(case, hip_id, document_id, deadline):
         "jti": str(uuid4()), "iat": now, "nbf": now, "exp": expiry,
         "case_id": case["case_id"], "patient_key": case["patient_key"], "document_id": document_id,
         "facility_id": case["facility_id"], "purpose": case["purpose"], "scope": case["categories"],
+        "approval_mode": case.get("approval_mode", "independent"),
     }
     return sign_token(claims, token_type=PROVIDER_TOKEN_TYPE)
 
@@ -120,16 +145,8 @@ def verify_provider_token(token, hip_id):
     directory = Path(configured) if configured else key_directory()
     claims = decode_token(token, provider_audience(hip_id), PROVIDER_TOKEN_TYPE,
                           directory, (*REQUIRED, "document_id"))
-    scope = claims["scope"]
-    if (claims["purpose"] != "emergency_care"
-            or not all(isinstance(claims[key], str) and claims[key] for key in
-                       ("sub", "jti", "case_id", "patient_key", "facility_id", "document_id"))
-            or not all(type(claims[key]) is int for key in ("iat", "nbf", "exp"))
-            or claims["iat"] != claims["nbf"]
-            or not 0 < claims["exp"] - claims["iat"] <= PROVIDER_TOKEN_SECONDS
-            or not isinstance(scope, list) or not scope
-            or not all(isinstance(category, str) and category in CATEGORIES for category in scope)
-            or len(set(scope)) != len(scope)):
+    validate_access_claims(claims, PROVIDER_TOKEN_SECONDS)
+    if not isinstance(claims["document_id"], str) or not claims["document_id"]:
         raise HTTPException(401, detail="Invalid delegated provider token claims")
     return claims
 

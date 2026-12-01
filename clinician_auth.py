@@ -27,6 +27,8 @@ CLINICIANS = (
               oidc_subject_variable="ECHIAS_OIDC_CLINICIAN_2_SUB"),
     Clinician("SYN-APPROVER-1", "SYN-FACILITY-1", "ECHIAS_APPROVER_1_TOKEN", can_approve=True,
               oidc_subject_variable="ECHIAS_OIDC_APPROVER_1_SUB"),
+    Clinician("SYN-APPROVER-2", "SYN-FACILITY-2", "ECHIAS_APPROVER_2_TOKEN", can_approve=True,
+              oidc_subject_variable="ECHIAS_OIDC_APPROVER_2_SUB"),
 )
 FACILITY_ACTIVE = {"SYN-FACILITY-1": True, "SYN-FACILITY-2": True}
 bearer = HTTPBearer(auto_error=False)

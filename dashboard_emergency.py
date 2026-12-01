@@ -1,17 +1,23 @@
 """Dashboard controls for requesting and reviewing synthetic emergency access."""
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 from time import monotonic
 from uuid import UUID
 
 import requests
 import streamlit as st
 
+from fallback_policy import FALLBACK_CATEGORIES, FALLBACK_SECONDS, URGENCY_CRITERIA
+
 CATEGORIES = {
     "allergies": "Allergies",
     "active_medications": "Active medications",
     "critical_conditions": "Critical conditions",
     "recent_findings": "Recent findings",
+}
+REVIEW_DECISIONS = {
+    "justified": "Justified",
+    "needs_follow_up": "Needs follow-up",
 }
 CATEGORY_STATES = {
     "pending": "Waiting for linked providers.",
@@ -166,11 +172,91 @@ def show_case(case):
     st.code(case["case_id"], language=None)
     st.write(f"Patient {case['patient_key']} · {case['status'].replace('_', ' ')}")
     st.write(case["reason"])
-    st.caption(", ".join(CATEGORIES[category] for category in case["categories"]))
+    categories = ", ".join(CATEGORIES[category] for category in case["categories"])
+    if fallback := case.get("fallback"):
+        requested = ", ".join(CATEGORIES[category] for category in case["requested_categories"])
+        st.caption(f"Originally requested · {requested}")
+        st.caption(f"Emergency fallback scope · {categories}")
+        deadline = datetime.fromtimestamp(fallback["expires_at"], timezone.utc)
+        st.caption(f"Fallback access deadline · {deadline:%Y-%m-%d %H:%M:%S UTC}")
+        st.write(fallback["criterion"].replace("_", " ").capitalize())
+        st.text(f"Reason for fallback · {fallback['reason']}")
+        st.text(f"Recorded approver outage · {fallback['unavailability_reason']}")
+        if fallback["review_status"] == "pending":
+            st.warning("High-priority independent review is pending.")
+        elif review := fallback.get("review"):
+            st.write(f"Reviewed by {review['actor_id']} · {REVIEW_DECISIONS[review['decision']]}")
+            st.text(review["reason"])
+    else:
+        st.caption(categories)
     if parent_case_id := case.get("parent_case_id"):
         st.caption(f"Expanded scope request for case {parent_case_id}")
         if additional := case.get("additional_categories"):
             st.caption("Additional categories · " + ", ".join(CATEGORIES[category] for category in additional))
+
+
+def request_fallback(api, base, credential, case):
+    available = [category for category in case["categories"] if category in FALLBACK_CATEGORIES]
+    if case.get("parent_case_id") or len(case["categories"]) < 2 or not available:
+        return
+    with st.expander("Time-critical fallback"):
+        st.caption("Fallback requires a recorded facility approver outage. It grants one requested category "
+                   f"for up to {FALLBACK_SECONDS} seconds and alerts an independent reviewer.")
+        with st.form("fallback_" + case["case_id"]):
+            criterion = st.selectbox("Time-critical criterion", URGENCY_CRITERIA, index=None,
+                                     format_func=lambda value: value.replace("_", " ").capitalize())
+            category = st.selectbox("Fallback category", available, index=None, format_func=CATEGORIES.__getitem__)
+            reason = st.text_area("Why would waiting for approval cause harm?", max_chars=500)
+            if not st.form_submit_button("Activate emergency fallback"):
+                return
+        if not criterion or not category or len(reason.strip()) < 8:
+            st.error("Select a criterion and category, and enter at least 8 characters of justification.")
+            return
+        ok, result = call(api, "POST", base + "/fallback", credential,
+                          payload={"criterion": criterion, "category": category, "reason": reason.strip()})
+        if ok:
+            st.rerun()
+        st.error(result)
+
+
+def show_review_queue(api, credential):
+    if not credential.strip():
+        return
+    st.subheader("Fallback reviews")
+    st.button("Refresh review queue")
+    ok, result = call(api, "GET", "/fallback-reviews", credential)
+    if not ok:
+        st.error(result)
+        return
+    reviews = result["reviews"]
+    if not reviews:
+        st.caption("No fallback reviews are pending at your facility.")
+        return
+    st.warning(f"High-priority fallback reviews pending · {len(reviews)}")
+    options = {item["case_id"]: f"{item['case_id']} · {item['activated_at']}" for item in reviews}
+    case_id = st.selectbox("Pending fallback case", list(options), format_func=options.__getitem__)
+    if st.button("Open for review"):
+        st.session_state["emergency_approver_case_id"] = case_id
+
+
+def review_fallback(api, base, credential, case):
+    count = case["fallback"]["requester_fallbacks_24h"]
+    st.caption(f"Fallback activations by {case['requester_id']} in the 24 hours ending with this case · {count}")
+    with st.form("review_fallback_" + case["case_id"]):
+        st.caption("Recording the review closes any remaining fallback access.")
+        decision = st.selectbox("Fallback review outcome", list(REVIEW_DECISIONS), index=None,
+                                format_func=REVIEW_DECISIONS.__getitem__)
+        reason = st.text_area("Review findings", max_chars=500)
+        if not st.form_submit_button("Complete independent review"):
+            return
+    if not decision or len(reason.strip()) < 8:
+        st.error("Select a review outcome and enter at least 8 characters of findings.")
+        return
+    ok, result = call(api, "POST", base + "/fallback-review", credential,
+                      payload={"decision": decision, "reason": reason.strip()})
+    if ok:
+        st.rerun()
+    st.error(result)
 
 
 def request_additional_categories(api, base, credential, case):
@@ -327,6 +413,7 @@ def dashboard(api, auth_mode="demo"):
     with approver:
         approver_label = "Approver access token" if auth_mode == "oidc" else "Approver token"
         approval_token = st.text_input(approver_label, type="password", key="emergency_approver")
+        show_review_queue(api, approval_token)
         review_case(api, approval_token, "approver")
 
     with requester:
@@ -352,6 +439,10 @@ def review_case(api, credential, role):
         st.error(case)
         return
     show_case(case)
+    if role == "requester" and case["status"] == "pending_approval":
+        request_fallback(api, base, credential, case)
+    if role == "approver" and case.get("fallback", {}).get("review_status") == "pending":
+        review_fallback(api, base, credential, case)
     if role == "approver" and case["status"] == "pending_approval":
         with st.form(key + "_approval"):
             decision = st.selectbox("Decision", ("approved", "denied"), format_func=str.capitalize)
@@ -362,16 +453,18 @@ def review_case(api, credential, role):
                 if ok:
                     st.rerun()
                 st.error(result)
-    if role == "requester" and case["status"] == "approved":
-        if st.button("Retrieve approved evidence", key=key + "_retrieve"):
+    if role == "requester" and case["status"] in ("approved", "fallback_active"):
+        label = "Retrieve fallback evidence" if case["status"] == "fallback_active" else "Retrieve approved evidence"
+        if st.button(label, key=key + "_retrieve"):
             with st.spinner("Requesting an emergency token…"):
                 ok, token = call(api, "POST", base + "/eot", credential)
             if ok:
                 render_retrieval_stream(api, base, credential, token["token"])
             else:
                 st.error(token)
-        request_additional_categories(api, base, credential, case)
-    if case["status"] in ("pending_approval", "approved"):
+        if case["status"] == "approved":
+            request_additional_categories(api, base, credential, case)
+    if case["status"] in ("pending_approval", "approved", "fallback_active"):
         with st.expander("Revoke case access"):
             with st.form(key + "_revoke"):
                 reason = st.text_area("Revocation reason", max_chars=500)

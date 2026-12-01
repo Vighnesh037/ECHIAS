@@ -9,6 +9,7 @@ main.py                Federation API
 emergency_cases.py     Case creation, approval and emergency access
 emergency_store.py     SQLite storage and audit history
 emergency_tokens.py    Token signing, verification and key rotation
+fallback_policy.py     Local operator controls for temporary approver outages
 care_contexts.json     Generated patient, provider and document links
 dashboard.py           Streamlit dashboard
 oidc_login.py          Browser sign-in with OIDC authorization code and PKCE
@@ -143,8 +144,9 @@ $env:ECHIAS_CLINICIAN_1_TOKEN = python -c "import secrets; print(secrets.token_u
 Send the configured value in the `Authorization: Bearer <token>` header.
 `GET /identity/clinician` returns the authenticated clinician and facility IDs.
 `POST /identity/candidates` requires that both registry entries be active.
-An optional `ECHIAS_CLINICIAN_2_TOKEN` configures a second clinician at a
-second facility. Use a distinct token per clinician.
+Use `ECHIAS_CLINICIAN_2_TOKEN` and `ECHIAS_APPROVER_2_TOKEN` to configure the
+optional requester and independent reviewer at the second synthetic facility.
+Use a distinct token per account.
 
 These are preconfigured credentials for the synthetic demo. The same API and
 dashboard can use issuer-authenticated clinicians by selecting OIDC mode.
@@ -183,7 +185,8 @@ Open the URL printed by the helper and complete MFA in your browser. The
 helper prints the account's stable subject and the short-lived access token.
 Set `ECHIAS_OIDC_CLINICIAN_1_SUB` and `ECHIAS_OIDC_APPROVER_1_SUB` to the subjects
 for two distinct accounts before starting the API. The optional
-`ECHIAS_OIDC_CLINICIAN_2_SUB` maps to the second synthetic facility. Paste the
+`ECHIAS_OIDC_CLINICIAN_2_SUB` and `ECHIAS_OIDC_APPROVER_2_SUB` map a distinct
+requester and reviewer to the second synthetic facility. Paste the
 access tokens into the corresponding dashboard fields. The API accepts
 an MFA authentication up to 15 minutes old and uses the issuer's token expiry.
 
@@ -211,9 +214,12 @@ Use the configured demo tokens or the issuer access tokens in their respective
 dashboard tabs. Both accounts belong to the first synthetic facility.
 Provision the signing key once per state directory. `python emergency_tokens.py
 --rotate` replaces the signing key and retains previous public verification keys.
-Public keys are available at `/.well-known/jwks.json`. The database and key files
-live under `.echias_state/` by default. Set `ECHIAS_STATE_DIR` before provisioning
-and starting the API to use a different directory.
+Public keys are available at `/.well-known/jwks.json`. The API creates
+`.echias_state/emergency.sqlite3` on first use. SQLite needs no separate server
+or credentials. It holds case decisions, grant state, review alerts and audit
+events. Each HIP keeps its clinical Bundles in its own data directory. Signing
+keys live in `.echias_state/keys/`. Set `ECHIAS_STATE_DIR` before provisioning
+and starting the services to use a different state directory.
 
 1. In **Request and retrieve**, open a case with a synthetic identifier,
    matching birth date, reason, and requested categories. P1 uses identifier
@@ -248,7 +254,55 @@ directory. To run a HIP with a separate public-key directory, set
 Conditions use a study allowlist and recent findings use a rolling 90-day
 window. Raw synthetic Bundle routes are disabled by default in the federation
 API and the HIPs. Set `ECHIAS_ENABLE_RAW_DEMO=1` in all five server terminals
-to enable the raw demo. Fallback authorization remains pending.
+to enable the raw demo.
+
+## Module 3 emergency fallback
+
+Independent approval is the default. For a synthetic coverage drill, a local
+operator with access to the API's state directory can record a confirmed
+facility approver outage for 1–60 minutes. Use the API's dataset and state
+directory settings in the operator terminal.
+
+```powershell
+python fallback_policy.py outage SYN-FACILITY-1 --minutes 10 --reason "On-call approver unavailable during the drill"
+```
+
+1. In **Request and retrieve**, open the original pending case. For a drill
+   where allergies and active medications were both requested, open
+   **Time-critical fallback**, choose one of those categories, select the
+   urgency criterion and document why waiting would cause harm.
+2. Select **Activate emergency fallback**, then **Retrieve fallback evidence**.
+   The API grants one originally requested category, either allergies or active
+   medications, strictly narrowing the case scope. A case requesting only one
+   category uses the independent approval path. Scope extensions also require
+   independent approval.
+3. In **Review and approve**, a separate approver at the same facility can
+   refresh **Fallback reviews**, open the high-priority alert and record a
+   finding of **Justified** or **Needs follow-up** with a reason. The alert
+   remains in the SQLite queue through expiry, revocation, and API restarts
+   until a reviewer records the outcome. The review shows how often the requester
+   used fallback in the preceding 24 hours. Alerts are delivered in the dashboard.
+
+The prototype caps fallback access at 60 seconds, half the normal token
+lifetime, and ends it earlier if the recorded coverage window expires. A new
+token cannot extend the original deadline. The API and each HIP verify the
+signed authorization mode and scope. Recording the review, revoking the case,
+or restoring facility coverage also closes access. To end a drill early, run
+
+```powershell
+python fallback_policy.py restore SYN-FACILITY-1
+```
+
+API clients activate fallback with `POST /cases/{case_id}/fallback`, read the
+facility queue with `GET /fallback-reviews` and complete review with
+`POST /cases/{case_id}/fallback-review`. Token issuance and evidence retrieval
+use the same endpoints as the independently approved workflow.
+
+Run `python benchmark_authorization.py --samples 5` to check the five labeled
+authorization scenarios in an isolated SQLite database. The report covers
+decision accuracy, unauthorized grants, fallback use, review completion and
+in-process decision and token issuance times. Each scenario has equal weight.
+Timings exclude human response time and provider retrieval.
 
 ## Module 4 progressive retrieval
 

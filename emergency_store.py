@@ -13,6 +13,15 @@ from providers.config import dataset_root
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS facility_coverage (
+    facility_id TEXT PRIMARY KEY, unavailable_until INTEGER NOT NULL, reason TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS fallback_reviews (
+    case_id TEXT PRIMARY KEY REFERENCES cases(id), facility_id TEXT NOT NULL,
+    requester_id TEXT NOT NULL, activated INTEGER NOT NULL, completed INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS fallback_queue ON fallback_reviews(facility_id, completed, activated);
+CREATE INDEX IF NOT EXISTS fallback_by_requester ON fallback_reviews(requester_id, activated);
 CREATE TABLE IF NOT EXISTS scope_requests (
     parent_id TEXT NOT NULL REFERENCES cases(id), fingerprint TEXT NOT NULL,
     child_id TEXT NOT NULL UNIQUE REFERENCES cases(id),

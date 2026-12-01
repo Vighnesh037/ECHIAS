@@ -491,8 +491,6 @@ async def emergency_records(
     clinician: Clinician = Depends(require_clinician),
     eot: str | None = Header(default=None, alias="X-ECHIAS-EOT"),
 ):
-    if not eot:
-        raise HTTPException(401, detail="Emergency token required")
     case, token_id, expires_at = await asyncio.to_thread(consume_eot, case_id, eot, clinician)
     try:
         result = await retrieve_emergency_evidence(case, expires_at)
@@ -517,6 +515,7 @@ def emergency_payload(case, result):
     total = result.get("total_sources", len(sources))
     return {
         "case_id": case["case_id"], "patient_key": case["patient_key"],
+        "approval_mode": case.get("approval_mode", "independent"),
         "status": result.get("status", "unavailable"), "categories": case["categories"],
         "clinical_absence_inferred": False,
         "successful_sources": result.get("successful_sources", sum(s["status"] == "success" for s in sources)),
@@ -565,8 +564,6 @@ async def stream_emergency_records(
     clinician: Clinician = Depends(require_clinician),
     eot: str | None = Header(default=None, alias="X-ECHIAS-EOT"),
 ):
-    if not eot:
-        raise HTTPException(401, detail="Emergency token required")
     case, token_id, expires_at = await asyncio.to_thread(consume_eot, case_id, eot, clinician)
     return StreamingResponse(audited_stream(case, clinician, token_id, expires_at),
                              media_type="application/x-ndjson",

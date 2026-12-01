@@ -90,8 +90,11 @@ def test_signed_token_scoped_retrieval_replay_and_audit(client, monkeypatch):
         history = other_client.get(path + "/audit-history", headers=auth("requester")).json()
     assert history["chain_valid"]
     assert [event["event"] for event in history["events"]] == [
-        "case_created", "case_approved", "token_issued", "retrieval_started", "retrieval_finished",
+        "case_created", "case_approved", "token_issued", "token_use_denied",
+        "retrieval_started", "retrieval_finished", "token_use_denied",
     ]
+    refusals = [event["details"] for event in history["events"] if event["event"] == "token_use_denied"]
+    assert refusals == [{"reason": "wrong_actor", "priority": "high"}, {"reason": "replay", "priority": "high"}]
     assert token not in json.dumps(history) and CASE["identifier"] not in json.dumps(history)
 
     with TestClient(apps["hip3.test"]) as hip:
@@ -161,6 +164,29 @@ def test_token_revocation_reissue_expiry_and_rotation(client):
                        json={"reason": "Access is no longer needed"}).status_code == 200
     assert critical(client, path, second).status_code == 403
     assert client.post(path + "/eot", headers=auth("requester")).status_code == 409
+
+
+def test_legacy_independent_token_and_case_survive_upgrade(client, monkeypatch):
+    from emergency_store import load_case, save_case
+
+    provision_key()
+    path = new_case(client)
+    case_id = path.rsplit("/", 1)[-1]
+    claims = jwt.decode(issue(client, path), options={"verify_signature": False})
+    del claims["approval_mode"]
+    legacy_token = sign_token(claims)
+    assert critical(client, path, legacy_token).status_code == 403
+    with transaction(write=True) as db:
+        case = load_case(db, case_id)
+        del case["approval_mode"]
+        save_case(db, case)
+
+    async def empty_retrieval(case, expires_at):
+        return {"sources": [], "status": "complete"}
+
+    monkeypatch.setattr(main, "retrieve_emergency_evidence", empty_retrieval)
+    assert critical(client, path, legacy_token).status_code == 200
+    assert critical(client, path, legacy_token).status_code == 409
 
 
 def test_revocation_during_retrieval_blocks_disclosure(client, monkeypatch):

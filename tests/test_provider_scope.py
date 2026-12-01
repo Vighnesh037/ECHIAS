@@ -109,6 +109,16 @@ def test_hip_rejects_invalid_scope(hip, emergency_case, scope):
     assert hip.get(ROUTE, headers=bearer(token)).status_code == 401
 
 
+@pytest.mark.parametrize(("mode", "scope"), [
+    ("fallback", ["allergies", "active_medications"]),
+    ("fallback", ["recent_findings"]),
+    ("unrecognized", ["allergies"]),
+])
+def test_hip_enforces_fallback_policy_on_signed_grants(hip, emergency_case, mode, scope):
+    token = grant({**emergency_case, "approval_mode": mode, "categories": scope})
+    assert hip.get(ROUTE, headers=bearer(token)).status_code == 401
+
+
 def test_hip_rejects_wrong_issuer_and_expired_grants(hip, emergency_case):
     token = grant(emergency_case, lifetime=10)
     claims = jwt.decode(token, options={"verify_signature": False})
