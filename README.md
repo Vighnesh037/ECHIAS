@@ -8,6 +8,7 @@ ECHIAS is a local synthetic testbed for retrieving emergency records across four
 main.py                Federation API
 emergency_cases.py     Case creation, approval and emergency access
 emergency_store.py     SQLite storage and audit history
+audit_checkpoint.py    Operator signing and verification of external audit checkpoints
 emergency_tokens.py    Token signing, verification and key rotation
 fallback_policy.py     Local operator controls for temporary approver outages
 care_contexts.json     Generated patient, provider and document links
@@ -236,8 +237,8 @@ credential and the signed token in `X-ECHIAS-EOT`. Approvals last 15 minutes.
 Tokens last up to two minutes, are consumed when retrieval starts, and can
 be reissued while approval is active. Revoking the case blocks further use.
 The case endpoints persist state and record a per-case hash-chained history.
-The audit can verify the stored links and digests. Signed external checkpoints
-and patient-facing notification remain pending.
+The dashboard checks local audit links and digests. An operator can verify
+history against signed external checkpoints using the Module 6 workflow below.
 
 Each emergency lookup delegates one signed grant to each linked HIP. The grants
 are valid for at most 30 seconds and bind the requester, case, facility, patient,
@@ -426,3 +427,52 @@ reference fixtures included. Both passed the official [FHIR R4 JSON Schema
 checks](https://hl7.org/fhir/R4/downloads.html#downloads). The intentionally
 wrong-patient reference in the fault dataset was quarantined by the live
 projection checks.
+
+## Module 6 audit checkpoints
+
+SQLite guards keep ordinary event writes append-only. A database administrator
+can change those guards and recompute the local hashes. The checkpoint operator
+signs a digest of the ordered audit events with a dedicated Ed25519 key and
+keeps the signed files outside the API state directory. Verification detects
+changes to the anchored events, including deletion of an entire case, a
+shortened history, or a change in order across cases. Checkpoints contain
+digests, sequence numbers, event counts and timestamps.
+
+Open a synthetic case first so the selected dataset has an audit database.
+Use the same dataset and state directory settings as the API. The following
+PowerShell example uses a separate local directory for the operator.
+
+```powershell
+$auditRoot = Join-Path $env:LOCALAPPDATA "ECHIAS-audit-demo"
+$auditPrivate = Join-Path $auditRoot "signer\private.pem"
+$auditPublic = Join-Path $auditRoot "trust\public.pem"
+$auditArchive = Join-Path $auditRoot "archive"
+python audit_checkpoint.py init-keys --private-key $auditPrivate --public-key $auditPublic
+python audit_checkpoint.py create --archive $auditArchive --private-key $auditPrivate --public-key $auditPublic
+python audit_checkpoint.py verify --archive $auditArchive --public-key $auditPublic --min-sequence 1
+```
+
+Keep one archive and key pair per dataset. Give the signer exclusive control
+of its private key, protect the archive independently of the API, and give the
+verifier a trusted copy of the public key. The local demo relies on the
+operator's filesystem permissions for this separation.
+
+The report's `event_count` is the number of signed events. `live_event_count`
+also includes valid events appended since the checkpoint. A matching report
+covers the history up to the signed count. Retain the latest sequence in a
+separately protected operator record and supply it as `--min-sequence` on
+subsequent runs. This detects removal of the newest checkpoint files even
+when an older signed prefix still verifies.
+
+For periodic signing, start the operator in its own terminal. Set the minimum
+sequence to the value you last retained. The example starts after sequence 1.
+
+```powershell
+python audit_checkpoint.py watch --interval-seconds 60 --archive $auditArchive --private-key $auditPrivate --public-key $auditPublic --min-sequence 1
+```
+
+Each pass verifies prior checkpoints and signs newly appended events. The
+operator exits with an error on an integrity failure. Ctrl+C stops it. Events
+changed before their first external checkpoint fall outside the signed
+coverage. Patient access history, notifications and concern review are
+planned separately.

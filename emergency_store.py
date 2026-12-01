@@ -37,6 +37,20 @@ CREATE TABLE IF NOT EXISTS audit (
     body TEXT NOT NULL, previous TEXT NOT NULL, digest TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS audit_by_case ON audit(case_id, id);
+CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit BEGIN
+    SELECT RAISE(ABORT, 'Audit events are append-only');
+END;
+CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit BEGIN
+    SELECT RAISE(ABORT, 'Audit events are append-only');
+END;
+CREATE TRIGGER IF NOT EXISTS audit_no_replace BEFORE INSERT ON audit
+WHEN EXISTS (SELECT 1 FROM audit WHERE id = NEW.id) BEGIN
+    SELECT RAISE(ABORT, 'Audit events are append-only');
+END;
+CREATE TRIGGER IF NOT EXISTS audit_append_in_order AFTER INSERT ON audit
+WHEN NEW.id <= 0 OR NEW.id < (SELECT MAX(id) FROM audit) BEGIN
+    SELECT RAISE(ABORT, 'Audit events must follow existing history');
+END;
 """
 
 
@@ -65,7 +79,7 @@ def transaction(*, write=False):
 
 
 def canonical(value):
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
 def load_case(db, case_id):
@@ -84,6 +98,26 @@ def audit_digest(previous, body):
     return hashlib.sha256((previous + ":" + body).encode("utf-8")).hexdigest()
 
 
+def validated_audit_event(row, previous):
+    """Return a canonical event only if it belongs to this case and follows its predecessor."""
+    body = row["body"]
+    if not isinstance(body, str) or row["previous"] != previous:
+        return None
+    if row["digest"] != audit_digest(previous, body):
+        return None
+    try:
+        event = json.loads(body)
+        if not isinstance(event, dict) or set(event) != {"case_id", "actor_id", "event", "timestamp", "details"}:
+            return None
+        if (event["case_id"] != row["case_id"] or not isinstance(event["details"], dict)
+                or not all(isinstance(event[k], str) and event[k] for k in ("case_id", "actor_id", "event", "timestamp"))
+                or canonical(event) != body):
+            return None
+        return event
+    except (ValueError, RecursionError):
+        return None
+
+
 def record_event(db, case_id, actor_id, event, **details):
     row = db.execute("SELECT digest FROM audit WHERE case_id = ? ORDER BY id DESC LIMIT 1", (case_id,)).fetchone()
     previous = row["digest"] if row else ""
@@ -98,11 +132,10 @@ def record_event(db, case_id, actor_id, event, **details):
 def case_history(db, case_id):
     previous = ""
     events = []
-    valid = True
     for row in db.execute("SELECT * FROM audit WHERE case_id = ? ORDER BY id", (case_id,)):
-        event = json.loads(row["body"])
-        if row["previous"] != previous or row["digest"] != audit_digest(previous, row["body"]) or event["case_id"] != case_id:
-            valid = False
+        event = validated_audit_event(row, previous)
+        if event is None:
+            return {"case_id": case_id, "chain_valid": False, "invalid_event_id": row["id"], "events": []}
         events.append({"event_id": row["id"], **event, "digest": row["digest"]})
         previous = row["digest"]
-    return {"case_id": case_id, "chain_valid": bool(events) and valid, "events": events}
+    return {"case_id": case_id, "chain_valid": bool(events), "events": events}

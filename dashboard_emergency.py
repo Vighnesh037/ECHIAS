@@ -477,8 +477,10 @@ def review_case(api, credential, role):
         ok, history = call(api, "GET", base + "/audit-history", credential)
         if ok:
             if not history["chain_valid"]:
-                st.error("Audit chain verification failed.")
-            st.dataframe([{"Time": item["timestamp"], "Actor": item["actor_id"], "Event": item["event"]}
-                          for item in history["events"]], hide_index=True)
+                st.error("Case audit integrity check failed. Refer this case to the audit operator for checkpoint verification.")
+            else:
+                st.caption("Local case hash chain verified.")
+                st.dataframe([{"Time": item["timestamp"], "Actor": item["actor_id"], "Event": item["event"]}
+                              for item in history["events"]], hide_index=True)
         else:
             st.error(history)

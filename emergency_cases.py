@@ -375,9 +375,10 @@ def revoke_case(case_id: UUID, request: RevocationRequest, clinician: Clinician 
 
 
 @router.get("/cases/{case_id}/audit-history")
-def audit_history(case_id: UUID, clinician: Clinician = Depends(require_clinician)):
+def audit_history(case_id: UUID, response: Response, clinician: Clinician = Depends(require_clinician)):
     with transaction() as db:
         visible_case(db, case_id, clinician)
+        response.headers["Cache-Control"] = "no-store"
         return case_history(db, str(case_id))
 
 

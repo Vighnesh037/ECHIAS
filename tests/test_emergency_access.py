@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 import main
 from emergency_cases import RevocationRequest, revoke_case
-from emergency_store import transaction
+from emergency_store import audit_digest, transaction
 from emergency_tokens import provision_key, sign_token
 from providers.app import create_app
 from providers.config import HIP_NUMBERS
@@ -209,5 +209,21 @@ def test_revocation_during_retrieval_blocks_disclosure(client, monkeypatch):
     assert history["events"][-1]["event"] == "disclosure_blocked"
 
     with transaction(write=True) as db:
+        # A database owner can disable application-level append-only guards.
+        db.execute("DROP TRIGGER audit_no_update")
         db.execute("UPDATE audit SET digest = 'altered' WHERE id = (SELECT MAX(id) FROM audit)")
-    assert client.get(path + "/audit-history", headers=auth("requester")).json()["chain_valid"] is False
+    damaged = client.get(path + "/audit-history", headers=auth("requester")).json()
+    assert damaged["chain_valid"] is False and damaged["events"] == []
+
+
+def test_malformed_audit_body_returns_integrity_failure(client):
+    path = new_case(client, decision=None)
+    case_id = path.rsplit("/", 1)[-1]
+    with transaction(write=True) as db:
+        db.execute("DROP TRIGGER audit_no_update")
+        db.execute("UPDATE audit SET body = ?, digest = ? WHERE case_id = ?",
+                   ("[]", audit_digest("", "[]"), case_id))
+    response = client.get(path + "/audit-history", headers=auth("approver"))
+    assert response.status_code == 200 and response.headers["Cache-Control"] == "no-store"
+    history = response.json()
+    assert history["chain_valid"] is False and history["invalid_event_id"] > 0 and history["events"] == []
