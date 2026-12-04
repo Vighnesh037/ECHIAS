@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 import clinician_auth
 from clinician_auth import Clinician, require_clinician
 from emergency_evidence import Category
-from emergency_store import canonical, case_history, load_case, record_event, save_case, timestamp, transaction
+from emergency_store import canonical, case_binding, case_history, load_case, record_event, save_case, timestamp, transaction
 from emergency_tokens import APPROVAL_SECONDS, AUDIENCE, ISSUER, TOKEN_SECONDS, sign_token, verify_token
 from fallback_policy import FALLBACK_CATEGORIES, FALLBACK_SECONDS, URGENCY_CRITERIA, coverage_outage
 from identity import CandidateQuery, find_candidates
@@ -118,7 +118,8 @@ def create_case(request: CaseRequest, clinician: Clinician = Depends(require_cli
     }
     with transaction(write=True) as db:
         save_case(db, case)
-        record_event(db, case["case_id"], clinician.clinician_id, "case_created", categories=case["categories"])
+        record_event(db, case["case_id"], clinician.clinician_id, "case_created",
+                     categories=case["categories"], case_binding=case_binding(case))
     return case
 
 
@@ -161,7 +162,8 @@ def request_scope(case_id: UUID, request: ScopeRequest, clinician: Clinician = D
         record_event(db, parent["case_id"], clinician.clinician_id, "scope_requested",
                      child_case_id=child["case_id"], additional_categories=additional)
         record_event(db, child["case_id"], clinician.clinician_id, "case_created",
-                     parent_case_id=parent["case_id"], categories=child["categories"], additional_categories=additional)
+                     parent_case_id=parent["case_id"], categories=child["categories"], additional_categories=additional,
+                     case_binding=case_binding(child))
         return child
 
 
@@ -379,7 +381,11 @@ def audit_history(case_id: UUID, response: Response, clinician: Clinician = Depe
     with transaction() as db:
         visible_case(db, case_id, clinician)
         response.headers["Cache-Control"] = "no-store"
-        return case_history(db, str(case_id))
+        history = case_history(db, str(case_id))
+        # Validate the entire chain before projecting the clinician's timeline.
+        history["events"] = [event for event in history["events"] if not
+                             event["event"].startswith(("patient_notification_", "patient_concern_"))]
+        return history
 
 
 TOKEN_DENIALS = {

@@ -20,6 +20,8 @@ from emergency_tokens import public_jwks, sign_provider_token
 from federation_policy import CircuitBreaker, validate_provider_base_url
 from fingerprint_api import router as fingerprint_router
 from identity import router as identity_router
+from patient_concerns import router as patient_concerns_router
+from patient_history import router as patient_history_router
 from providers.config import HIP_SERVICES, ROOT, dataset_root
 
 app = FastAPI(
@@ -31,6 +33,8 @@ app = FastAPI(
 app.include_router(identity_router)
 app.include_router(fingerprint_router)
 app.include_router(emergency_router)
+app.include_router(patient_history_router)
+app.include_router(patient_concerns_router)
 
 REQUEST_TIMEOUT = 5.0
 FEDERATION_DEADLINE = 5.0

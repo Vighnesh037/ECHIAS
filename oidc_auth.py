@@ -1,4 +1,4 @@
-"""Verify clinician access tokens and signed MFA claims from a configured OIDC issuer."""
+"""Verify access tokens and signed MFA claims from the configured OIDC issuer."""
 import json
 import os
 import re
@@ -49,12 +49,12 @@ def config():
     profile = os.getenv("ECHIAS_OIDC_TOKEN_PROFILE", "rfc9068")
     if (not trusted_url(issuer) or not trusted_url(jwks_url) or not audience or not client_id
             or profile not in ("rfc9068", "keycloak") or not ACR_VALUE.fullmatch(mfa_acr)):
-        raise HTTPException(503, detail="Clinician OIDC configuration is incomplete or invalid")
+        raise HTTPException(503, detail="OIDC configuration is incomplete or invalid")
     return OIDCConfig(issuer, jwks_url, audience, client_id, mfa_acr, profile)
 
 
 def unauthorized():
-    return HTTPException(401, detail="Valid clinician access token required",
+    return HTTPException(401, detail="Valid access token required",
                          headers={"WWW-Authenticate": 'Bearer error="invalid_token"'})
 
 
@@ -89,7 +89,7 @@ def fetch_jwks(url):
             raise ValueError("No supported signing keys")
         return keys
     except (httpx.HTTPError, ValueError, TypeError, KeyError, jwt.PyJWTError) as exc:
-        raise HTTPException(503, detail="Clinician signing keys are unavailable") from exc
+        raise HTTPException(503, detail="Issuer signing keys are unavailable") from exc
 
 
 class SigningKeys:
@@ -113,7 +113,7 @@ class SigningKeys:
                 self.keys = fetch_jwks(url)
                 self.fetched_at = monotonic()
             if monotonic() - self.fetched_at >= JWKS_TTL:
-                raise HTTPException(503, detail="Clinician signing keys are unavailable")
+                raise HTTPException(503, detail="Issuer signing keys are unavailable")
             if kid not in self.keys:
                 raise unauthorized()
             return self.keys[kid]
@@ -151,7 +151,7 @@ def verify_access_token(token):
             or authenticated_at > min(claims["iat"] + CLOCK_SKEW, now + CLOCK_SKEW)
             or now - authenticated_at > MAX_AUTH_AGE):
         raise HTTPException(
-            401, detail="Recent clinician MFA is required",
+            401, detail="Recent MFA is required",
             headers={"WWW-Authenticate": f'Bearer error="insufficient_user_authentication", acr_values="{settings.mfa_acr}", max_age="{MAX_AUTH_AGE}"'},
         )
     return claims["sub"]

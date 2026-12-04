@@ -7,6 +7,7 @@ import requests
 import streamlit as st
 
 from dashboard_emergency import dashboard as emergency_dashboard
+from dashboard_accountability import accountability_portal
 from providers.config import HIP_SERVICES as HIPS
 
 st.set_page_config(
@@ -17,6 +18,18 @@ st.set_page_config(
 )
 
 API = "http://127.0.0.1:8000"
+
+
+view = st.query_params.get("view", "clinician")
+if st.session_state.get("_echias_view") != view:
+    st.session_state.clear()
+    st.session_state["_echias_view"] = view
+if view in ("patient", "reviewer"):
+    accountability_portal(API, view)
+    st.stop()
+if view != "clinician":
+    st.error("Unknown dashboard view.")
+    st.stop()
 
 
 st.markdown("""
@@ -292,6 +305,8 @@ raw_demo_active = isinstance(api_info, dict) and api_info.get("raw_demo_enabled"
 simulation_auth_required = isinstance(api_info, dict) and api_info.get("simulation_auth_required") is True
 
 with st.sidebar:
+    st.link_button("Patient portal", "?view=patient")
+    st.link_button("Institutional review", "?view=reviewer")
     st.markdown("## Demo controls")
     st.caption("Synthetic patient records only")
 

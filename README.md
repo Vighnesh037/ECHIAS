@@ -9,6 +9,8 @@ main.py                Federation API
 emergency_cases.py     Case creation, approval and emergency access
 emergency_store.py     SQLite storage and audit history
 audit_checkpoint.py    Operator signing and verification of external audit checkpoints
+patient_history.py     Patient access notices and facility safety decisions
+patient_concerns.py    Patient concerns and institutional review
 emergency_tokens.py    Token signing, verification and key rotation
 fallback_policy.py     Local operator controls for temporary approver outages
 care_contexts.json     Generated patient, provider and document links
@@ -146,7 +148,7 @@ Send the configured value in the `Authorization: Bearer <token>` header.
 `GET /identity/clinician` returns the authenticated clinician and facility IDs.
 `POST /identity/candidates` requires that both registry entries be active.
 Use `ECHIAS_CLINICIAN_2_TOKEN` and `ECHIAS_APPROVER_2_TOKEN` to configure the
-optional requester and independent reviewer at the second synthetic facility.
+optional requester and emergency approver at the second synthetic facility.
 Use a distinct token per account.
 
 These are preconfigured credentials for the synthetic demo. The same API and
@@ -187,7 +189,7 @@ helper prints the account's stable subject and the short-lived access token.
 Set `ECHIAS_OIDC_CLINICIAN_1_SUB` and `ECHIAS_OIDC_APPROVER_1_SUB` to the subjects
 for two distinct accounts before starting the API. The optional
 `ECHIAS_OIDC_CLINICIAN_2_SUB` and `ECHIAS_OIDC_APPROVER_2_SUB` map a distinct
-requester and reviewer to the second synthetic facility. Paste the
+requester and emergency approver to the second synthetic facility. Paste the
 access tokens into the corresponding dashboard fields. The API accepts
 an MFA authentication up to 15 minutes old and uses the issuer's token expiry.
 
@@ -474,5 +476,53 @@ python audit_checkpoint.py watch --interval-seconds 60 --archive $auditArchive -
 Each pass verifies prior checkpoints and signs newly appended events. The
 operator exits with an error on an integrity failure. Ctrl+C stops it. Events
 changed before their first external checkpoint fall outside the signed
-coverage. Patient access history, notifications and concern review are
-planned separately.
+coverage.
+
+## Module 6 patient portal and institutional review
+
+The patient portal shows which facility obtained an authorized provider
+response, when it happened, and which categories were in scope for emergency
+care. A source returning an empty category still counts as a response. A
+denied or entirely unsuccessful retrieval creates no notice. The audit records
+the server's disclosure check before it sends a response. Human viewing and
+receipt by a disconnected client cannot be inferred from that record.
+
+For a local demo with synthetic patient P1 and the first facility, set these
+two additional, distinct credentials in the API terminal before starting
+Uvicorn. Keep the requester and emergency approver credentials from the
+emergency access setup above.
+
+```powershell
+$env:ECHIAS_PATIENT_1_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(32))"
+$env:ECHIAS_REVIEWER_1_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+1. Run `python -m streamlit run dashboard.py`. Retrieve approved evidence
+   for P1 as the requester. Use **Revoke access** when the emergency ends,
+   or allow the authorization to expire.
+2. In the [institutional review view](http://localhost:8501/?view=reviewer),
+   sign in with the facility reviewer credential and open **Patient notices**.
+   Check the access summary and the recipient. Document why portal contact
+   is safe and release the notice, or defer it and record why. Deferred
+   notices stay in the review queue. Release requires ended case authority.
+3. In the [patient view](http://localhost:8501/?view=patient), sign in with
+   P1's credential. Open the released notice, mark it as read, or send a
+   concern about that access. Notifications are delivered inside this portal.
+4. Under **Patient concerns**, the facility reviewer can inspect the concern
+   alongside the access summary and record an outcome with private findings.
+   The patient sees the outcome. A concern or referral does not change the
+   clinician's credentials or establish misconduct.
+
+In demo mode, `ECHIAS_PATIENT_<number>_TOKEN` binds a credential to that
+patient in the selected dataset. `ECHIAS_REVIEWER_2_TOKEN` configures an
+institutional reviewer for the second facility. In OIDC mode, set
+`ECHIAS_OIDC_PATIENT_<number>_SUB` and `ECHIAS_OIDC_REVIEWER_<facility number>_SUB`
+to distinct issuer subjects. These accounts use the same MFA checks as staff.
+The API derives the patient and facility from the verified account.
+
+The existing SQLite database stores notices, acknowledgments and reviews.
+Case audit events bind the private decision records to the audit chain.
+Older case histories can also be reviewed. For cases created before the
+patient portal, the original creation event lacks the new recipient binding,
+so the reviewer verifies the stored recipient before release. A released
+notice binds that recipient and the patient-visible access summary.

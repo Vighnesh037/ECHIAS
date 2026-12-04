@@ -1,4 +1,4 @@
-"""Obtain a clinician access token through a local OIDC PKCE browser flow."""
+"""Obtain an ECHIAS account access token through a local OIDC PKCE browser flow."""
 import base64
 import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -83,7 +83,7 @@ def capture_code(url, state):
         while not answer and monotonic() < deadline:
             server.handle_request()
     if "code" not in answer:
-        raise ValueError("Clinician sign-in was declined or timed out")
+        raise ValueError("Sign-in was declined or timed out")
     return answer["code"]
 
 
@@ -100,7 +100,7 @@ def login():
         response.raise_for_status()
         token = response.json()["access_token"]
         subject = verify_access_token(token)
-    print(f"Clinician subject: {subject}")
+    print(f"Account subject: {subject}")
     print("Copy this short-lived access token into the matching ECHIAS dashboard field:")
     print(token)
 

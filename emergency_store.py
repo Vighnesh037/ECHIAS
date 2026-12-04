@@ -13,6 +13,16 @@ from providers.config import dataset_root
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS patient_notifications (
+    case_id TEXT PRIMARY KEY REFERENCES cases(id), released_at TEXT, released_by TEXT, release_reason TEXT,
+    read_at TEXT, deferred_at TEXT, deferred_by TEXT, defer_reason TEXT
+);
+CREATE TABLE IF NOT EXISTS patient_concerns (
+    id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES cases(id), patient_key TEXT NOT NULL,
+    facility_id TEXT NOT NULL, category TEXT NOT NULL, message TEXT NOT NULL, submitted_at TEXT NOT NULL,
+    reviewer_id TEXT, outcome TEXT, review_reason TEXT, reviewed_at TEXT,
+    UNIQUE(case_id, patient_key, category, message)
+);
 CREATE TABLE IF NOT EXISTS facility_coverage (
     facility_id TEXT PRIMARY KEY, unavailable_until INTEGER NOT NULL, reason TEXT NOT NULL
 );
@@ -80,6 +90,11 @@ def transaction(*, write=False):
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def case_binding(case):
+    fields = [case[key] for key in ("case_id", "patient_key", "facility_id", "requester_id")]
+    return hashlib.sha256(canonical(fields).encode("utf-8")).hexdigest()
 
 
 def load_case(db, case_id):
