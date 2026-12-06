@@ -6,7 +6,7 @@ from math import ceil
 from random import Random
 from time import perf_counter_ns
 
-from fingerprint_matching import (
+from fingerprints.matching import (
     FEATURE_COUNT,
     MAX_DISTANCE,
     MIN_MARGIN,

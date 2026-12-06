@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 import clinician_auth
 from clinician_auth import Clinician, require_clinician
-from emergency_evidence import Category
+from clinical.evidence import Category
 from emergency_store import canonical, case_binding, case_history, load_case, record_event, save_case, timestamp, transaction
 from emergency_tokens import APPROVAL_SECONDS, AUDIENCE, ISSUER, TOKEN_SECONDS, sign_token, verify_token
 from fallback_policy import FALLBACK_CATEGORIES, FALLBACK_SECONDS, URGENCY_CRITERIA, coverage_outage

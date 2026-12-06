@@ -9,12 +9,15 @@ main.py                Federation API
 emergency_cases.py     Case creation, approval and emergency access
 emergency_store.py     SQLite storage and audit history
 audit_checkpoint.py    Operator signing and verification of external audit checkpoints
-patient_history.py     Patient access notices and facility safety decisions
-patient_concerns.py    Patient concerns and institutional review
 emergency_tokens.py    Token signing, verification and key rotation
 fallback_policy.py     Local operator controls for temporary approver outages
 care_contexts.json     Generated patient, provider and document links
 dashboard.py           Streamlit dashboard
+fingerprint_lab.py     Run the synthetic fingerprint matching benchmark
+clinical/              Scoped evidence extraction and clinical summaries
+fingerprints/          Synthetic fingerprint matching and case-bound API routes
+patients/              Patient registry, access notices and concern review
+ui/                    Dashboard views for emergency access and accountability
 oidc_login.py          Browser sign-in with OIDC authorization code and PKCE
 oidc/echias-realm.json Optional Keycloak setup for the synthetic demo
 providers/

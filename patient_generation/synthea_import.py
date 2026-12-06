@@ -6,7 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
-from emergency_evidence import (
+from clinical.evidence import (
     MEDICATION_UNITS, OBSERVATION_UNITS, PATIENT_ID_SYSTEM, codings, fhir_id,
     normalize_date, objects, reference, safe_quantity, version,
 )

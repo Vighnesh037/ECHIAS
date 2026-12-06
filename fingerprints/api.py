@@ -17,8 +17,8 @@ from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from clinician_auth import Clinician, require_clinician
-from fingerprint_matching import FEATURE_COUNT, Match, Matcher, Probe, distance
-from identity import load_patients
+from fingerprints.matching import FEATURE_COUNT, Match, Matcher, Probe, distance
+from patients.registry import load_patients
 from providers.config import dataset_root
 
 CAPTURE_SECONDS = 90

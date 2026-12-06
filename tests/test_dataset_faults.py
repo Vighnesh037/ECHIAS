@@ -2,8 +2,8 @@ import json
 from copy import deepcopy
 from datetime import datetime, timezone
 
-from clinical_summary import clinical_summary
-from emergency_evidence import source_evidence
+from clinical.summary import clinical_summary
+from clinical.evidence import source_evidence
 from gen_all import bundles
 from patient_generation.faults import INVALID_DOCUMENT, STALE_DOCUMENT, apply_faults
 

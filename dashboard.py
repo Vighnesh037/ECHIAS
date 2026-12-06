@@ -6,8 +6,8 @@ from html import escape
 import requests
 import streamlit as st
 
-from dashboard_emergency import dashboard as emergency_dashboard
-from dashboard_accountability import accountability_portal
+from ui.emergency import dashboard as emergency_dashboard
+from ui.accountability import accountability_portal
 from providers.config import HIP_SERVICES as HIPS
 
 st.set_page_config(

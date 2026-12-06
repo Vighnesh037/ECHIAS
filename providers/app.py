@@ -11,7 +11,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from emergency_evidence import objects, source_evidence
+from clinical.evidence import objects, source_evidence
 from emergency_tokens import verify_provider_token
 
 from .config import ROOT, data_directory, dataset_root, document_ids

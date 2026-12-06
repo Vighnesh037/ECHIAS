@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict
 from clinician_auth import Patient, Reviewer, require_patient, require_reviewer
 from emergency_cases import CaseReason
 from emergency_store import canonical, case_history, record_event, timestamp, transaction
-from patient_history import accountability_case, released_access
+from patients.history import accountability_case, released_access
 
 router = APIRouter(tags=["patient concerns"])
 SUBMITTED = "patient_concern_submitted"

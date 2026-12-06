@@ -3,7 +3,7 @@ from pathlib import Path
 import requests
 from streamlit.testing.v1 import AppTest
 
-import dashboard_accountability
+from ui import accountability as dashboard_accountability
 from tests.test_emergency_access import critical, issue
 from tests.test_emergency_cases import CASE, DECISION, auth, client
 from tests.test_progressive_federation import federation

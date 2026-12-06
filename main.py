@@ -12,16 +12,16 @@ import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
 from fastapi.responses import StreamingResponse
 
-from clinical_summary import clinical_summary
+from clinical.summary import clinical_summary
 from clinician_auth import Clinician, auth_mode, require_clinician
 from emergency_cases import consume_eot, finish_retrieval, router as emergency_router
-from emergency_evidence import validate_provider_evidence
+from clinical.evidence import validate_provider_evidence
 from emergency_tokens import public_jwks, sign_provider_token
 from federation_policy import CircuitBreaker, validate_provider_base_url
-from fingerprint_api import router as fingerprint_router
+from fingerprints.api import router as fingerprint_router
 from identity import router as identity_router
-from patient_concerns import router as patient_concerns_router
-from patient_history import router as patient_history_router
+from patients.concerns import router as patient_concerns_router
+from patients.history import router as patient_history_router
 from providers.config import HIP_SERVICES, ROOT, dataset_root
 
 app = FastAPI(

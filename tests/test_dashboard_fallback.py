@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 from streamlit.testing.v1 import AppTest
 
-import dashboard_emergency
+from ui import emergency as dashboard_emergency
 from fallback_policy import record_outage
 from main import app
 
@@ -29,7 +29,7 @@ def test_requester_and_independent_reviewer_use_fallback_dashboard(monkeypatch, 
             "categories": ["active_medications", "critical_conditions"],
         })
         assert ok
-        script = "from dashboard_emergency import dashboard\ndashboard('http://testserver')"
+        script = "from ui.emergency import dashboard\ndashboard('http://testserver')"
         requester = AppTest.from_string(script).run()
         requester.text_input(key="emergency_clinician").input("dashboard-requester")
         requester.text_input(key="emergency_requester_case_id").input(case["case_id"]).run()

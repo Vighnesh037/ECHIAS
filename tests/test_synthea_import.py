@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from emergency_evidence import source_evidence
+from clinical.evidence import source_evidence
 from patient_generation.synthea_import import SYNTHEA_SOURCE_SYSTEM, import_population
 
 SNOMED = "http://snomed.info/sct"

@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from emergency_evidence import SNOMED
+from clinical.evidence import SNOMED
 
 PENICILLIN = (SNOMED, "91936005")
 NO_KNOWN_ALLERGY = (SNOMED, "716186003")

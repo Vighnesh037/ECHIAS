@@ -4,7 +4,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-import fingerprint_api as fingerprint
+from fingerprints import api as fingerprint
 
 API = "/identity/fingerprint"
 FIRST = {"Authorization": "Bearer test-fingerprint-requester-1"}

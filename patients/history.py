@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict
 
 from clinician_auth import Patient, Reviewer, require_patient, require_reviewer
 from emergency_cases import CaseReason, access_deadline
-from emergency_evidence import CATEGORIES
+from clinical.evidence import CATEGORIES
 from emergency_store import canonical, case_binding, case_history, load_case, record_event, timestamp, transaction
 
 router = APIRouter(tags=["patient accountability"])

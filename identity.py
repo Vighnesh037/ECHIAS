@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from clinician_auth import Clinician, require_clinician
-from patient_registry import load_patients
+from patients.registry import load_patients
 
 router = APIRouter(prefix="/identity", tags=["synthetic identity"])
 

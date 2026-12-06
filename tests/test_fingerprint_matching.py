@@ -1,7 +1,7 @@
 import pytest
 
 from fingerprint_lab import build_gallery, evaluate, percentile_latency
-from fingerprint_matching import FEATURE_COUNT, Match, Matcher, Probe
+from fingerprints.matching import FEATURE_COUNT, Match, Matcher, Probe
 
 
 def vector(value):

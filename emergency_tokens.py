@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi import HTTPException
 from jwt.algorithms import RSAAlgorithm
 
-from emergency_evidence import CATEGORIES
+from clinical.evidence import CATEGORIES
 from emergency_store import state_directory
 from fallback_policy import FALLBACK_CATEGORIES, FALLBACK_SECONDS
 

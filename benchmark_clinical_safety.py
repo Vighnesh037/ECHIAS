@@ -3,8 +3,8 @@ import json
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from clinical_summary import clinical_summary
-from emergency_evidence import source_evidence
+from clinical.summary import clinical_summary
+from clinical.evidence import source_evidence
 from gen_all import bundles
 
 AS_OF = datetime(2026, 11, 26, tzinfo=timezone.utc)

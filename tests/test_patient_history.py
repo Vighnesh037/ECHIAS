@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import main
-import patient_history
+from patients import history as patient_history
 from emergency_store import case_binding, case_history, load_case, record_event, save_case, transaction
 from tests.test_emergency_access import critical, issue, new_case
 from tests.test_emergency_cases import CASE, auth, client

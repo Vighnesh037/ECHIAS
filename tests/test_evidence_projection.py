@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from emergency_evidence import source_evidence, validate_provider_evidence
+from clinical.evidence import source_evidence, validate_provider_evidence
 from emergency_tokens import provision_key, sign_provider_token
 from providers.app import create_app
 from providers.config import data_directory

@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import streamlit as st
 
-from dashboard_emergency import CATEGORIES, call
+from ui.emergency import CATEGORIES, call
 
 
 CONCERNS = {

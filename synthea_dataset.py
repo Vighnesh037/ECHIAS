@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from emergency_evidence import CATEGORIES, source_evidence
+from clinical.evidence import CATEGORIES, source_evidence
 from gen_all import DATASET, bundles, generate, write_json
 from patient_generation.faults import apply_faults
 from patient_generation.synthea_import import MAPPING_VERSION, import_population

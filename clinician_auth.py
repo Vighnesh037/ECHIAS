@@ -9,7 +9,7 @@ from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from oidc_auth import verify_access_token
-from patient_registry import load_patients
+from patients.registry import load_patients
 
 
 @dataclass(frozen=True)
