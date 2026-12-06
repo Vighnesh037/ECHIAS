@@ -9,6 +9,7 @@ main.py                Federation API
 emergency_cases.py     Case creation, approval and emergency access
 emergency_store.py     SQLite storage and audit history
 audit_checkpoint.py    Operator signing and verification of external audit checkpoints
+audit/                 Encrypted outage journal and operator recovery commands
 emergency_tokens.py    Token signing, verification and key rotation
 fallback_policy.py     Local operator controls for temporary approver outages
 care_contexts.json     Generated patient, provider and document links
@@ -480,6 +481,54 @@ Each pass verifies prior checkpoints and signs newly appended events. The
 operator exits with an error on an integrity failure. Ctrl+C stops it. Events
 changed before their first external checkpoint fall outside the signed
 coverage.
+
+## Module 6 audit outage recovery
+
+By default the API records each disclosure in the emergency SQLite database.
+To enable a second recording path, provision a journal for the same dataset.
+Use these environment settings in the API and journal operator terminals.
+Keep both settings and the original key available after each restart.
+
+```powershell
+$env:ECHIAS_AUDIT_JOURNAL_DIR = Join-Path $env:LOCALAPPDATA "ECHIAS-audit-demo\journal"
+$env:ECHIAS_AUDIT_JOURNAL_KEY = Join-Path $env:LOCALAPPDATA "ECHIAS-audit-demo\keys\outage.key"
+python -m audit.journal init --capacity 256
+python -m audit.journal status
+```
+
+The API still checks the live case, approval and token. If an audit insert
+hits a recoverable storage error, the API encrypts its original event and
+commits it together with the case or token change. Subsequent events join
+the queue in order until an operator reconciles it. This uses on-disk SQLite
+rollback journals and FULL or stronger synchronous writes in both databases.
+[SQLite multi-database transactions](https://www.sqlite.org/lang_attach.html)
+
+During recovery, run the following commands against the same dataset.
+
+```powershell
+python -m audit.journal status
+python -m audit.journal reconcile
+```
+
+`status` reports the queue depth in `pending` and the age of the first
+waiting event in `oldest_pending_seconds`. `reconciled` and `tail` are the last replayed
+and last queued sequence numbers. Reconciliation verifies the encrypted
+queue and the affected case histories, then appends the original events
+in one transaction. A retry after success leaves the counts unchanged.
+Case audit history, patient access notices and checkpoint creation wait
+for the pending events.
+
+The journal holds 1–1,024 events with a maximum of 16 KiB per event. If
+the authority database is unavailable, or an event cannot be recorded in
+either permitted location, the API returns HTTP 503 or a terminal stream
+error before sending the affected evidence. Reconcile a full journal
+before retrying. This is the fail-safe policy for the synthetic testbed.
+
+Use a journal directory outside the emergency state directory and keep the
+32-byte key outside both. Restrict the directory and key with filesystem
+permissions and retain the key for recovery. Restore the two databases
+from a consistent backup. Separately retained signed checkpoints cover
+previously anchored history if local state is rolled back.
 
 ## Module 6 patient portal and institutional review
 

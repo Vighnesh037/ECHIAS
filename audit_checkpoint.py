@@ -3,17 +3,16 @@ import argparse
 import base64
 import hashlib
 import json
-import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from time import sleep
 
 from cryptography.exceptions import InvalidSignature, UnsupportedAlgorithm
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
+from audit.files import publish_new
 from emergency_store import canonical, state_directory, timestamp, validated_audit_event
 
 FORMAT = "echias-audit-checkpoint-v1"
@@ -32,20 +31,6 @@ def outside_state(path):
     if path.is_relative_to(state_directory().resolve()):
         raise CheckpointError("Keep the checkpoint archive and keys outside the API state directory.")
     return path
-
-
-def publish_new(path, data):
-    """Expose a complete file atomically and leave existing files untouched."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    staged = NamedTemporaryFile(dir=path.parent, delete=False)
-    try:
-        with staged:
-            staged.write(data)
-            staged.flush()
-            os.fsync(staged.fileno())
-        os.link(staged.name, path)
-    finally:
-        Path(staged.name).unlink(missing_ok=True)
 
 
 def init_keys(private_key, public_key):
@@ -131,6 +116,11 @@ def audit_snapshot(prefixes):
         with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
             db.row_factory = sqlite3.Row
             db.execute("BEGIN")
+            # Older datasets predate the optional outage journal. Verification
+            # still uses only the public key and a read-only canonical snapshot.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='audit_journal_state'").fetchone():
+                if db.execute("SELECT 1 FROM audit_journal_state WHERE tail != reconciled").fetchone():
+                    raise CheckpointError("Reconcile pending audit events before checkpointing this history.")
             heads = {}
             for row in db.execute("SELECT id, case_id, body, previous, digest FROM audit ORDER BY id"):
                 case_id = row["case_id"]

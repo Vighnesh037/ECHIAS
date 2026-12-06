@@ -9,6 +9,7 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
+from audit.spool import persist_event, require_reconciled
 from providers.config import dataset_root
 
 SCHEMA = """
@@ -47,6 +48,10 @@ CREATE TABLE IF NOT EXISTS audit (
     body TEXT NOT NULL, previous TEXT NOT NULL, digest TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS audit_by_case ON audit(case_id, id);
+CREATE TABLE IF NOT EXISTS audit_journal_state (
+    singleton INTEGER PRIMARY KEY CHECK(singleton=1), journal_id TEXT NOT NULL, capacity INTEGER NOT NULL,
+    reconciled INTEGER NOT NULL, tail INTEGER NOT NULL, digest BLOB NOT NULL, signature BLOB NOT NULL
+);
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit BEGIN
     SELECT RAISE(ABORT, 'Audit events are append-only');
 END;
@@ -73,11 +78,14 @@ def timestamp():
 
 
 @contextmanager
-def transaction(*, write=False):
+def transaction(*, write=False, existing=False):
     try:
         directory = state_directory()
-        directory.mkdir(parents=True, exist_ok=True)
-        with closing(sqlite3.connect(directory / "emergency.sqlite3", timeout=5)) as connection:
+        if not existing:
+            directory.mkdir(parents=True, exist_ok=True)
+        path = (directory / "emergency.sqlite3").resolve()
+        uri = path.as_uri() + ("?mode=rw" if existing else "")
+        with closing(sqlite3.connect(uri, uri=True, timeout=5)) as connection:
             connection.row_factory = sqlite3.Row
             connection.execute("PRAGMA foreign_keys = ON")
             connection.executescript(SCHEMA)
@@ -113,18 +121,12 @@ def audit_digest(previous, body):
     return hashlib.sha256((previous + ":" + body).encode("utf-8")).hexdigest()
 
 
-def validated_audit_event(row, previous):
-    """Return a canonical event only if it belongs to this case and follows its predecessor."""
-    body = row["body"]
-    if not isinstance(body, str) or row["previous"] != previous:
-        return None
-    if row["digest"] != audit_digest(previous, body):
-        return None
+def parse_audit_body(body):
     try:
         event = json.loads(body)
         if not isinstance(event, dict) or set(event) != {"case_id", "actor_id", "event", "timestamp", "details"}:
             return None
-        if (event["case_id"] != row["case_id"] or not isinstance(event["details"], dict)
+        if (not isinstance(event["details"], dict)
                 or not all(isinstance(event[k], str) and event[k] for k in ("case_id", "actor_id", "event", "timestamp"))
                 or canonical(event) != body):
             return None
@@ -133,18 +135,33 @@ def validated_audit_event(row, previous):
         return None
 
 
-def record_event(db, case_id, actor_id, event, **details):
+def validated_audit_event(row, previous):
+    """Return a canonical event only if it belongs to this case and follows its predecessor."""
+    body = row["body"]
+    if not isinstance(body, str) or row["previous"] != previous or row["digest"] != audit_digest(previous, body):
+        return None
+    event = parse_audit_body(body)
+    return event if event and event["case_id"] == row["case_id"] else None
+
+
+def append_audit_body(db, case_id, body):
+    """Append an original canonical event, including its original timestamp."""
     row = db.execute("SELECT digest FROM audit WHERE case_id = ? ORDER BY id DESC LIMIT 1", (case_id,)).fetchone()
     previous = row["digest"] if row else ""
-    body = canonical({
-        "case_id": case_id, "actor_id": actor_id, "event": event,
-        "timestamp": timestamp(), "details": details,
-    })
     db.execute("INSERT INTO audit(case_id, body, previous, digest) VALUES (?, ?, ?, ?)",
                (case_id, body, previous, audit_digest(previous, body)))
 
 
+def record_event(db, case_id, actor_id, event, **details):
+    body = canonical({
+        "case_id": case_id, "actor_id": actor_id, "event": event,
+        "timestamp": timestamp(), "details": details,
+    })
+    persist_event(db, case_id, body, append_audit_body)
+
+
 def case_history(db, case_id):
+    require_reconciled(db)
     previous = ""
     events = []
     for row in db.execute("SELECT * FROM audit WHERE case_id = ? ORDER BY id", (case_id,)):
