@@ -9,7 +9,7 @@ main.py                Federation API
 emergency_cases.py     Case creation, approval and emergency access
 emergency_store.py     SQLite storage and audit history
 audit_checkpoint.py    Operator signing and verification of external audit checkpoints
-audit/                 Encrypted outage journal and operator recovery commands
+audit/                 Outage journal, recovery commands and FHIR audit export
 emergency_tokens.py    Token signing, verification and key rotation
 fallback_policy.py     Local operator controls for temporary approver outages
 care_contexts.json     Generated patient, provider and document links
@@ -529,6 +529,24 @@ Use a journal directory outside the emergency state directory and keep the
 permissions and retain the key for recovery. Restore the two databases
 from a consistent backup. Separately retained signed checkpoints cover
 previously anchored history if local state is rolled back.
+
+## Module 6 FHIR audit export
+
+Open **Emergency access** in the dashboard, enter a case ID with a requester
+or approver credential that can view it, and select **Prepare FHIR audit export**.
+Choose **Download FHIR audit JSON** to save the verified clinician timeline.
+The same collection is available from `GET /cases/{case_id}/audit-history/fhir`
+with the clinician's bearer credential.
+
+Each visible event becomes an `AuditEvent` with the recorded time, actor,
+case and event kind. Its paired `Provenance` links that representation to the
+SHA-256 digest of its canonical source and records when the export was created.
+The API checks the full case chain before selecting visible events. The export
+omits free text, clinical data, patient notices and concern reviews.
+Before returning the file, it records the preparing clinician, visible event
+count and digest of the canonical JSON bundle in the case audit history.
+[FHIR R4 AuditEvent](https://hl7.org/fhir/R4/auditevent.html) and
+[FHIR R4 Provenance](https://hl7.org/fhir/R4/provenance.html)
 
 ## Module 6 patient portal and institutional review
 

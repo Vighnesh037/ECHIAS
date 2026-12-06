@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 import clinician_auth
+from audit.fhir import FHIRResponse, audit_bundle
 from clinician_auth import Clinician, require_clinician
 from clinical.evidence import Category
 from emergency_store import canonical, case_binding, case_history, load_case, record_event, save_case, timestamp, transaction
@@ -376,16 +377,31 @@ def revoke_case(case_id: UUID, request: RevocationRequest, clinician: Clinician 
         return case
 
 
+def clinician_history(db, case_id, clinician):
+    visible_case(db, case_id, clinician)
+    history = case_history(db, str(case_id))
+    # Both formats verify the entire chain before projecting the clinician's timeline.
+    history["events"] = [event for event in history["events"] if not
+                         event["event"].startswith(("patient_notification_", "patient_concern_"))]
+    return history
+
+
 @router.get("/cases/{case_id}/audit-history")
 def audit_history(case_id: UUID, response: Response, clinician: Clinician = Depends(require_clinician)):
+    response.headers["Cache-Control"] = "no-store"
     with transaction() as db:
-        visible_case(db, case_id, clinician)
-        response.headers["Cache-Control"] = "no-store"
-        history = case_history(db, str(case_id))
-        # Validate the entire chain before projecting the clinician's timeline.
-        history["events"] = [event for event in history["events"] if not
-                             event["event"].startswith(("patient_notification_", "patient_concern_"))]
-        return history
+        return clinician_history(db, case_id, clinician)
+
+
+@router.get("/cases/{case_id}/audit-history/fhir", response_class=FHIRResponse)
+def fhir_audit_history(case_id: UUID, response: Response, clinician: Clinician = Depends(require_clinician)):
+    response.headers["Cache-Control"] = "no-store"
+    with transaction(write=True) as db:
+        history = clinician_history(db, case_id, clinician)
+        bundle = audit_bundle(history)
+        record_event(db, str(case_id), clinician.clinician_id, "audit_export_prepared",
+                     visible_event_count=len(history["events"]), bundle_digest=sha256(canonical(bundle).encode()).hexdigest())
+    return bundle
 
 
 TOKEN_DENIALS = {

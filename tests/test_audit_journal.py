@@ -105,6 +105,7 @@ def test_outage_stream_replay_restart_and_reconcile_once(client, federation, jou
     offline_sink(False)
     with TestClient(main.app) as restarted:
         assert restarted.get(case + "/audit-history", headers=auth("requester")).status_code == 503
+        assert restarted.get(case + "/audit-history/fhir", headers=auth("requester")).status_code == 503
         assert restarted.get("/review/notifications", headers=auth("reviewer")).status_code == 503
         assert restarted.get("/patient/access-history", headers=auth("patient")).status_code == 503
         result = operator("reconcile")
@@ -122,6 +123,8 @@ def test_outage_stream_replay_restart_and_reconcile_once(client, federation, jou
         assert recovered[-1]["details"]["reason"] == "replay"
         assert recovered[0]["details"]["categories"] == ["allergies"]
         assert reconcile()["pending"] == 0 and stored_events(case) == resumed
+        bundle = restarted.get(case + "/audit-history/fhir", headers=auth("requester")).json()
+        assert len(bundle["entry"]) == 2 * len(history["events"])
         assert restarted.post(case + "/revoke", headers=auth("approver"),
                               json={"reason": "Synthetic emergency has ended"}).is_success
         assert restarted.post(f"/review/notifications/{case_id}/release", headers=auth("reviewer"),

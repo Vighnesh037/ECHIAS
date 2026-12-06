@@ -484,3 +484,11 @@ def review_case(api, credential, role):
                               for item in history["events"]], hide_index=True)
         else:
             st.error(history)
+    if st.button("Prepare FHIR audit export", key=key + "_fhir_export"):
+        ok, bundle = call(api, "GET", base + "/audit-history/fhir", credential)
+        if ok:
+            st.download_button("Download FHIR audit JSON", json.dumps(bundle, indent=2),
+                               file_name=f"audit-{case_id}.json", mime="application/fhir+json",
+                               key=key + "_fhir_download")
+        else:
+            st.error(bundle)
