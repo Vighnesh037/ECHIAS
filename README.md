@@ -19,6 +19,7 @@ clinical/              Scoped evidence extraction and clinical summaries
 fingerprints/          Synthetic fingerprint matching and case-bound API routes
 patients/              Patient registry, access notices and concern review
 ui/                    Dashboard views for emergency access and accountability
+risk/                  Facility review signals, decision history and labeled evaluation
 oidc_login.py          Browser sign-in with OIDC authorization code and PKCE
 oidc/echias-realm.json Optional Keycloak setup for the synthetic demo
 providers/
@@ -596,3 +597,36 @@ Older case histories can also be reviewed. For cases created before the
 patient portal, the original creation event lacks the new recipient binding,
 so the reviewer verifies the stored recipient before release. A released
 notice binds that recipient and the patient-visible access summary.
+
+## Module 7 risk monitoring and review
+
+Open **Institutional review**, sign in with a facility reviewer credential and
+select **Risk alerts**. The queue reads the facility's verified case histories.
+It shows the account, contributing case references and event times. The
+prototype uses three rolling thresholds per facility and account.
+
+| Signal | Synthetic threshold |
+| --- | --- |
+| Repeated emergency token denials | 3 denied uses within 10 minutes |
+| Repeated emergency fallback | 2 distinct cases activated within 24 hours |
+| High emergency case volume | 5 distinct original cases opened within 60 minutes |
+
+Linked scope requests are excluded from the case count. The first crossing
+opens an alert. Continued activity above the threshold keeps that alert's
+original evidence. A later crossing can produce a new alert after the count
+drops below the threshold. The queue includes existing case histories, so
+an operator can inspect alerts after a restart. Pending audit recovery
+pauses review until the canonical history is complete.
+
+A facility reviewer who took no part in the contributing clinical cases can
+validate an alert for follow-up or dismiss it with a reason. Validations can
+be overturned, and dismissed or overturned alerts can be validated on new
+information. Each decision retains its author and reason in the private
+review history. An audit receipt binds the decision to its source case.
+Clinical access continues to use the existing authorization policy.
+
+The reviewer API exposes `GET /review/risk-alerts`, `GET /review/risk-alerts/{id}`
+and `POST /review/risk-alerts/{id}/decisions`. A decision includes the
+current revision, outcome and reason. Run `python -m risk.evaluate` for
+episode-level precision, recall, alert burden and individual results on
+eight labeled synthetic scenarios, including justified surges and missed activity.

@@ -23,6 +23,7 @@ from identity import router as identity_router
 from patients.concerns import router as patient_concerns_router
 from patients.history import router as patient_history_router
 from providers.config import HIP_SERVICES, ROOT, dataset_root
+from risk.api import router as risk_router
 
 app = FastAPI(
     title="ECHIAS Integration API",
@@ -35,6 +36,7 @@ app.include_router(fingerprint_router)
 app.include_router(emergency_router)
 app.include_router(patient_history_router)
 app.include_router(patient_concerns_router)
+app.include_router(risk_router)
 
 REQUEST_TIMEOUT = 5.0
 FEDERATION_DEADLINE = 5.0

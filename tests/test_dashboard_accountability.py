@@ -22,6 +22,31 @@ def widget(widgets, label):
     return next(item for item in widgets if item.label == label)
 
 
+def test_reviewer_can_validate_and_overturn_a_risk_alert_in_dashboard(client, monkeypatch):
+    monkeypatch.setenv("ECHIAS_REVIEWER_1_TOKEN", "reviewer")
+    case = client.post("/emergency-cases", headers=auth("requester"), json=CASE).json()
+    for _ in range(3):
+        assert client.get(f"/cases/{case['case_id']}/critical", headers=auth("requester")).status_code == 401
+
+    def reviewed_api(api, method, route, credential, *, payload=None):
+        response = client.request(method, route, headers=auth(credential), json=payload)
+        return response.is_success, response.json() if response.is_success else response.json()["detail"]
+
+    monkeypatch.setattr(dashboard_accountability, "call", reviewed_api)
+    screen = portal("reviewer")
+    screen.text_input(key="portal_credential").input("reviewer").run()
+    widget(screen.radio, "Review queue").set_value("Risk alerts").run()
+    assert sum(" · Case " + case["case_id"] in item.value for item in screen.text) == 3
+    for outcome, reason in (("validated", "The repeated denials require follow-up."),
+                            ("overturned", "A documented training drill explains the denials.")):
+        widget(screen.selectbox, "Risk review decision").set_value(outcome)
+        widget(screen.text_area, "Reason for the risk decision").input(reason)
+        widget(screen.button, "Record risk decision").click().run()
+        assert not screen.error and not screen.exception
+        assert any(item.value == reason for item in screen.text)
+    assert any("Overturned" in item.value for item in screen.text)
+
+
 def test_patient_and_reviewer_portals_use_separate_sessions_and_real_endpoints(client, federation, monkeypatch):
     monkeypatch.setenv("ECHIAS_AUTH_MODE", "demo")
     monkeypatch.setenv("ECHIAS_PATIENT_1_TOKEN", "test-patient")

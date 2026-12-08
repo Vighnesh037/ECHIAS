@@ -382,7 +382,7 @@ def clinician_history(db, case_id, clinician):
     history = case_history(db, str(case_id))
     # Both formats verify the entire chain before projecting the clinician's timeline.
     history["events"] = [event for event in history["events"] if not
-                         event["event"].startswith(("patient_notification_", "patient_concern_"))]
+                         event["event"].startswith(("patient_notification_", "patient_concern_", "risk_review_"))]
     return history
 
 

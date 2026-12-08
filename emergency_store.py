@@ -24,6 +24,12 @@ CREATE TABLE IF NOT EXISTS patient_concerns (
     reviewer_id TEXT, outcome TEXT, review_reason TEXT, reviewed_at TEXT,
     UNIQUE(case_id, patient_key, category, message)
 );
+CREATE TABLE IF NOT EXISTS risk_decisions (
+    alert_id TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision > 0), case_id TEXT NOT NULL REFERENCES cases(id),
+    reviewer_id TEXT NOT NULL, outcome TEXT NOT NULL, reason TEXT NOT NULL, recorded_at TEXT NOT NULL,
+    PRIMARY KEY(alert_id, revision)
+);
+CREATE INDEX IF NOT EXISTS risk_decisions_by_case ON risk_decisions(case_id);
 CREATE TABLE IF NOT EXISTS facility_coverage (
     facility_id TEXT PRIMARY KEY, unavailable_until INTEGER NOT NULL, reason TEXT NOT NULL
 );

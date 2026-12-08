@@ -17,10 +17,13 @@ OUTCOMES = {
     "correction_requested": "Correction requested",
     "referred_for_investigation": "Referred for investigation",
 }
+RISK_OUTCOMES = {"validated": "Validate for follow-up", "dismissed": "Dismiss as explained",
+                 "overturned": "Overturn the earlier validation"}
 
 
-def time_label(value):
-    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc).strftime("%d %b %Y %H:%M UTC")
+def time_label(value, *, seconds=False):
+    moment = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+    return moment.strftime("%d %b %Y %H:%M:%S UTC" if seconds else "%d %b %Y %H:%M UTC")
 
 
 def clear_drafts():
@@ -178,6 +181,46 @@ def concern_queue(api, credential, prefix):
                 st.error("Choose an outcome and document at least 8 characters of findings.")
 
 
+def risk_queue(api, credential, prefix):
+    ok, result = call(api, "GET", "/review/risk-alerts", credential)
+    if not ok:
+        st.error(result)
+        return
+    items = {item["alert_id"]: item for item in result["alerts"]}
+    if not items:
+        st.info("No risk alerts are available for independent review at this facility.")
+        return
+
+    def label_alert(alert_id):
+        item = items[alert_id]
+        return f"{item['label']} · {item['status']} · {time_label(item['detected_at'])} · {alert_id[:8]}"
+
+    alert_id = st.selectbox("Risk alert", list(items), format_func=label_alert, key=prefix + "_risk")
+    path = f"/review/risk-alerts/{alert_id}"
+    ok, alert = call(api, "GET", path, credential)
+    if not ok:
+        st.error(alert)
+        return
+    st.text(f"Account · {alert['actor_id']}")
+    st.text(f"{alert['label']} · {alert['threshold']} events within {alert['window_minutes']} minutes")
+    for item in alert["evidence"]:
+        st.text(f"{time_label(item['recorded_at'], seconds=True)} · Case {item['case_id']}")
+    for decision in alert["decisions"]:
+        st.text(f"{decision['outcome'].capitalize()} · {decision['reviewer_id']} · {time_label(decision['recorded_at'])}")
+        st.text(decision["reason"])
+    key = f"{prefix}_risk_{alert_id}_{alert['revision']}"
+    with st.form(key):
+        outcome = st.selectbox("Risk review decision", alert["allowed_outcomes"],
+                               format_func=RISK_OUTCOMES.__getitem__, index=None, key=key + "_outcome")
+        reason = st.text_area("Reason for the risk decision", max_chars=500, key=key + "_reason")
+        if st.form_submit_button("Record risk decision"):
+            if outcome and len(reason.strip()) >= 8:
+                submit(api, path + "/decisions", credential, "Risk review decision recorded.",
+                       {"expected_revision": alert["revision"], "outcome": outcome, "reason": reason.strip()})
+            else:
+                st.error("Choose an outcome and enter at least 8 characters of justification.")
+
+
 def accountability_portal(api, view):
     patient = view == "patient"
     st.title("Patient portal" if patient else "Institutional review")
@@ -193,8 +236,11 @@ def accountability_portal(api, view):
     if patient:
         patient_portal(api, credential, prefix)
     else:
-        queue = st.radio("Review queue", ("Patient notices", "Patient concerns"), horizontal=True, key=prefix + "_queue")
+        queue = st.radio("Review queue", ("Patient notices", "Patient concerns", "Risk alerts"),
+                         horizontal=True, key=prefix + "_queue")
         if queue == "Patient notices":
             notification_queue(api, credential, prefix)
-        else:
+        elif queue == "Patient concerns":
             concern_queue(api, credential, prefix)
+        else:
+            risk_queue(api, credential, prefix)
