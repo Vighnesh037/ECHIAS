@@ -92,6 +92,7 @@ services:
       ECHIAS_STATE_DIR: /var/lib/echias-state
       ECHIAS_DATASET_ROOT: /var/lib/echias-registry
       ECHIAS_CLINICIAN_1_TOKEN: ${ECHIAS_CLINICIAN_1_TOKEN:?Generate the Compose credentials}
+      ECHIAS_CLINICIAN_1_DUTY_UTC: ${ECHIAS_CLINICIAN_1_DUTY_UTC:-}
       ECHIAS_APPROVER_1_TOKEN: ${ECHIAS_APPROVER_1_TOKEN:?Generate the Compose credentials}
       ECHIAS_PATIENT_1_TOKEN: ${ECHIAS_PATIENT_1_TOKEN:?Generate the Compose credentials}
       ECHIAS_REVIEWER_1_TOKEN: ${ECHIAS_REVIEWER_1_TOKEN:?Generate the Compose credentials}

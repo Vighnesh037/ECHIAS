@@ -14,8 +14,10 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 
 from audit.files import publish_new
 from emergency_store import canonical, state_directory, timestamp, validated_audit_event
+from risk.discovery import validated_activity
 
 FORMAT = "echias-audit-checkpoint-v1"
+FORMATS = {"cases": FORMAT, "discovery": "echias-discovery-checkpoint-v1"}
 
 
 class CheckpointError(ValueError):
@@ -68,7 +70,7 @@ def load_key(path, archive=None, *, private=False):
     raise CheckpointError("Use a dedicated Ed25519 checkpoint key.")
 
 
-def archive_history(archive, key, min_sequence):
+def archive_history(archive, key, min_sequence, stream="cases"):
     if type(min_sequence) is not int or min_sequence < 0:
         raise CheckpointError("Minimum sequence must be a nonnegative integer.")
     paths = sorted(path for path in archive.iterdir() if path.name.startswith("checkpoint-"))
@@ -81,8 +83,8 @@ def archive_history(archive, key, min_sequence):
         if path.name != f"checkpoint-{sequence:08d}.json":
             raise CheckpointError("Unexpected filename or missing checkpoint in the archive sequence.")
         try:
-            with path.open("rb") as stream:
-                data = stream.read(4097)
+            with path.open("rb") as checkpoint_file:
+                data = checkpoint_file.read(4097)
             if len(data) > 4096:
                 raise ValueError
             envelope = json.loads(data)
@@ -91,7 +93,7 @@ def archive_history(archive, key, min_sequence):
                 raise ValueError
             key.verify(base64.b64decode(envelope["signature"], validate=True), encoded(body))
             if (set(body) != {"format", "sequence", "created_at", "previous_checkpoint", "event_count", "audit_digest"}
-                    or body["format"] != FORMAT or type(body["sequence"]) is not int or body["sequence"] != sequence
+                    or body["format"] != FORMATS[stream] or type(body["sequence"]) is not int or body["sequence"] != sequence
                     or body["previous_checkpoint"] != previous or not isinstance(body["created_at"], str)
                     or type(body["event_count"]) is not int or body["event_count"] < 0
                     or len(bytes.fromhex(body["audit_digest"])) != 32
@@ -105,7 +107,7 @@ def archive_history(archive, key, min_sequence):
     return last, previous, prefixes
 
 
-def audit_snapshot(prefixes):
+def audit_snapshot(prefixes, stream="cases"):
     """Read one snapshot and compare every anchored prefix in global event order."""
     path = (state_directory() / "emergency.sqlite3").resolve()
     rolling = hashlib.sha256()
@@ -118,22 +120,32 @@ def audit_snapshot(prefixes):
             db.execute("BEGIN")
             # Older datasets predate the optional outage journal. Verification
             # still uses only the public key and a read-only canonical snapshot.
-            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='audit_journal_state'").fetchone():
+            if stream == "cases" and db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='audit_journal_state'"
+            ).fetchone():
                 if db.execute("SELECT 1 FROM audit_journal_state WHERE tail != reconciled").fetchone():
                     raise CheckpointError("Reconcile pending audit events before checkpointing this history.")
             heads = {}
-            for row in db.execute("SELECT id, case_id, body, previous, digest FROM audit ORDER BY id"):
-                case_id = row["case_id"]
-                if row["id"] <= 0 or validated_audit_event(row, heads.get(case_id, "")) is None:
+            table = {"cases": "audit", "discovery": "discovery_audit"}[stream]
+            for row in db.execute(f"SELECT * FROM {table} ORDER BY id"):
+                owner = row["case_id"] if stream == "cases" else row["facility"]
+                previous = heads.get(owner, "")
+                if stream == "discovery":
+                    try:
+                        validated_activity(row, previous)
+                    except (ValueError, TypeError, RecursionError) as exc:
+                        raise CheckpointError("Invalid discovery audit event or chain.") from exc
+                elif validated_audit_event(row, previous) is None:
                     raise CheckpointError("Invalid audit event or broken per-case hash chain.")
-                heads[case_id] = row["digest"]
-                # Each verified digest binds the case and body. The ordinal and
-                # row ID also bind interleaving across otherwise independent cases.
+                if row["id"] <= 0:
+                    raise CheckpointError("Invalid audit event ordinal.")
+                heads[owner] = row["digest"]
+                # The row ID binds the interleaving of independently chained histories.
                 rolling.update(f"{row['id']}:{row['digest']}\n".encode("ascii"))
                 count += 1
                 if count in prefixes and prefixes[count] != rolling.hexdigest():
                     raise CheckpointError("Audit history differs from a signed checkpoint.")
-            if heads.keys() != {row["id"] for row in db.execute("SELECT id FROM cases")}:
+            if stream == "cases" and heads.keys() != {row["id"] for row in db.execute("SELECT id FROM cases")}:
                 raise CheckpointError("Case and audit histories disagree.")
     except sqlite3.Error as exc:
         raise CheckpointError("Could not read the existing emergency audit database.") from exc
@@ -147,7 +159,7 @@ def report(body, live_count):
             "event_count": body["event_count"], "live_event_count": live_count}
 
 
-def create_checkpoint(archive, private_key, public_key, *, min_sequence=0):
+def create_checkpoint(archive, private_key, public_key, *, min_sequence=0, stream="cases"):
     archive = outside_state(archive)
     signer = load_key(private_key, archive, private=True)
     verifier = load_key(public_key, archive)
@@ -156,12 +168,12 @@ def create_checkpoint(archive, private_key, public_key, *, min_sequence=0):
         raise CheckpointError("Signing key does not match the trusted public key.")
     archive.mkdir(parents=True, exist_ok=True)
     while True:
-        last, previous, prefixes = archive_history(archive, verifier, min_sequence)
-        count, digest = audit_snapshot(prefixes)
+        last, previous, prefixes = archive_history(archive, verifier, min_sequence, stream)
+        count, digest = audit_snapshot(prefixes, stream)
         if last and count == last["event_count"]:
             return report(last, count)
         sequence = last["sequence"] + 1 if last else 1
-        body = {"format": FORMAT, "sequence": sequence, "previous_checkpoint": previous,
+        body = {"format": FORMATS[stream], "sequence": sequence, "previous_checkpoint": previous,
                 "created_at": timestamp(), "event_count": count, "audit_digest": digest}
         signature = base64.b64encode(signer.sign(encoded(body))).decode("ascii")
         try:
@@ -173,15 +185,15 @@ def create_checkpoint(archive, private_key, public_key, *, min_sequence=0):
         return report(body, count)
 
 
-def verify_checkpoints(archive, public_key, *, min_sequence=0):
+def verify_checkpoints(archive, public_key, *, min_sequence=0, stream="cases"):
     archive = outside_state(archive)
     verifier = load_key(public_key, archive)
     if not archive.is_dir():
         raise CheckpointError("Checkpoint archive is unavailable.")
-    last, _, prefixes = archive_history(archive, verifier, min_sequence)
+    last, _, prefixes = archive_history(archive, verifier, min_sequence, stream)
     if not last:
         raise CheckpointError("No signed checkpoints in the archive.")
-    count, _ = audit_snapshot(prefixes)
+    count, _ = audit_snapshot(prefixes, stream)
     return report(last, count)
 
 
@@ -194,6 +206,7 @@ def main():
     for action in ("create", "verify", "watch"):
         command = commands.add_parser(action)
         command.add_argument("--archive", required=True)
+        command.add_argument("--stream", choices=FORMATS, default="cases", help="Use a distinct archive for each stream")
         command.add_argument("--public-key", required=True, help="Independently trusted checkpoint public key")
         command.add_argument("--min-sequence", type=int, default=0, help="Minimum externally retained sequence")
         if action in ("create", "watch"):
@@ -209,11 +222,11 @@ def main():
             init_keys(args.private_key, args.public_key)
             print("Checkpoint key pair created.")
         elif args.action == "verify":
-            print(canonical(verify_checkpoints(args.archive, args.public_key, min_sequence=args.min_sequence)))
+            print(canonical(verify_checkpoints(args.archive, args.public_key, min_sequence=args.min_sequence, stream=args.stream)))
         else:
             minimum = args.min_sequence
             while True:
-                result = create_checkpoint(args.archive, args.private_key, args.public_key, min_sequence=minimum)
+                result = create_checkpoint(args.archive, args.private_key, args.public_key, min_sequence=minimum, stream=args.stream)
                 print(canonical(result), flush=True)
                 if args.action == "create":
                     break

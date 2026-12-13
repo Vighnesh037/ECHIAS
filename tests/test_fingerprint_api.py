@@ -13,7 +13,8 @@ APPROVER = {"Authorization": "Bearer test-fingerprint-approver"}
 
 
 @pytest.fixture
-def client(monkeypatch):
+def client(monkeypatch, tmp_path):
+    monkeypatch.setenv("ECHIAS_STATE_DIR", str(tmp_path))
     monkeypatch.delenv("ECHIAS_DATASET_ROOT", raising=False)
     monkeypatch.setenv("ECHIAS_CLINICIAN_1_TOKEN", FIRST["Authorization"].split()[-1])
     monkeypatch.setenv("ECHIAS_CLINICIAN_2_TOKEN", SECOND["Authorization"].split()[-1])

@@ -1,5 +1,6 @@
 """Verify the audit archive against database changes a local administrator could make."""
 import json
+import shutil
 import sqlite3
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -9,6 +10,7 @@ import pytest
 import audit_checkpoint
 from audit_checkpoint import CheckpointError, create_checkpoint, init_keys, verify_checkpoints
 from emergency_store import audit_digest, canonical, case_history, record_event, save_case, transaction
+from risk.discovery import append as append_discovery, record_search
 
 
 CASE_A = "fd8409ce-7b9e-45d1-a211-c4f12b606227"
@@ -87,6 +89,10 @@ def test_external_checkpoint_detects_database_rewrite_despite_intact_local_chain
             db.execute("UPDATE audit SET id = -1 WHERE id = 1")
             db.execute("UPDATE audit SET id = 1 WHERE id = 2")
             db.execute("UPDATE audit SET id = 2 WHERE id = -1")
+        # The mutable-log baseline can still read every remaining event as
+        # ordinary JSON and attributes it to the case named in that row.
+        remaining = list(db.execute("SELECT case_id, body FROM audit ORDER BY id"))
+        assert remaining and all(json.loads(row["body"])["case_id"] == row["case_id"] for row in remaining)
         for row in db.execute("SELECT id FROM cases"):
             assert case_history(db, row["id"])["chain_valid"]
     with pytest.raises(CheckpointError):
@@ -253,3 +259,43 @@ def test_store_blocks_update_delete_and_replacement_of_audit_events(paths):
             with pytest.raises(sqlite3.IntegrityError):
                 db.execute(sql)
         assert db.execute("SELECT COUNT(*) FROM audit").fetchone()[0] == 3
+
+
+def test_discovery_checkpoint_uses_separate_archive_and_detects_stale_snapshot(paths, tmp_path, monkeypatch):
+    case_archive, private, public = paths
+    discovery_archive = tmp_path / "discovery-archive"
+    seed_events()
+    record_search("facility-one", "operator-one", "synthetic-capture-one")
+    record_search("facility-two", "operator-two", "synthetic-capture-two")
+    assert create_checkpoint(case_archive, private, public)["event_count"] == 3
+    assert create_checkpoint(discovery_archive, private, public, stream="discovery")["event_count"] == 2
+    backup = tmp_path / "earlier-snapshot"
+    shutil.copytree(tmp_path / "state", backup)
+    record_search("facility-one", "operator-one", "synthetic-capture-three")
+    assert verify_checkpoints(discovery_archive, public, stream="discovery")["live_event_count"] == 3
+    checkpoint = create_checkpoint(discovery_archive, private, public, stream="discovery")
+    assert checkpoint["event_count"] == 3 and checkpoint["sequence"] == 2
+    assert create_checkpoint(discovery_archive, private, public, stream="discovery") == checkpoint
+    for archive, wrong_stream in ((case_archive, "discovery"), (discovery_archive, "cases")):
+        with pytest.raises(CheckpointError):
+            verify_checkpoints(archive, public, stream=wrong_stream)
+        with pytest.raises(CheckpointError):
+            create_checkpoint(archive, private, public, stream=wrong_stream)
+    assert "synthetic-capture" not in (discovery_archive / "checkpoint-00000002.json").read_text()
+    monkeypatch.setenv("ECHIAS_STATE_DIR", str(backup))
+    assert verify_checkpoints(case_archive, public)["event_count"] == 3
+    with pytest.raises(CheckpointError, match="ends before a signed checkpoint"):
+        verify_checkpoints(discovery_archive, public, min_sequence=2, stream="discovery")
+
+
+@pytest.mark.parametrize("event,details,capture_hash", [
+    ("fingerprint_search", {"capture_hash": "1234"}, "1234"),
+    ("fingerprint_search", {"capture_hash": "0" * 64}, "1" * 64),
+    ("review", {"alert_id": CASE_A, "decision": {}}, None),
+])
+def test_discovery_checkpoint_validates_event_contents(paths, event, details, capture_hash):
+    archive, private, public = paths
+    with transaction(write=True) as db:
+        append_discovery(db, "synthetic-facility", "synthetic-operator", event, details, capture_hash)
+    with pytest.raises(CheckpointError, match="Invalid discovery audit event"):
+        create_checkpoint(archive, private, public, stream="discovery")

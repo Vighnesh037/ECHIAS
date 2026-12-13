@@ -204,7 +204,12 @@ def risk_queue(api, credential, prefix):
     st.text(f"Account · {alert['actor_id']}")
     st.text(f"{alert['label']} · {alert['threshold']} events within {alert['window_minutes']} minutes")
     for item in alert["evidence"]:
-        st.text(f"{time_label(item['recorded_at'], seconds=True)} · Case {item['case_id']}")
+        context = "Cross-facility lookup" if alert["rule"] == "repeated_facility_mismatch" else "Candidate search"
+        if item["case_id"]:
+            context = f"Case {item['case_id']}"
+        if "duty_window_utc" in item:
+            context += f" · Duty hours {item['duty_window_utc']} UTC"
+        st.text(f"{time_label(item['recorded_at'], seconds=True)} · {context}")
     for decision in alert["decisions"]:
         st.text(f"{decision['outcome'].capitalize()} · {decision['reviewer_id']} · {time_label(decision['recorded_at'])}")
         st.text(decision["reason"])

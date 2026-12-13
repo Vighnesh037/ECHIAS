@@ -15,7 +15,9 @@ If the default ports are occupied, append `ECHIAS_API_PORT=18470` and `ECHIAS_DA
 
 ## Verify the running stack
 
-From a host Python environment with the repository requirements installed, run the smoke test. It creates one synthetic P1 case, checks the pending-case grant refusal, approves the case independently, retrieves allergy evidence across all four providers, and verifies the audit and operator counters.
+From a host Python environment with the repository requirements installed, run the smoke test. It uses the same API calls as the dashboard to capture a synthetic print, find P1, corroborate the birth date and open a pending case. It checks that the requester cannot obtain a grant before independent approval, then retrieves allergy evidence across four providers and verifies the identity method, retrieval audit and operator counters.
+
+To follow the workflow in the clinician dashboard, enter the requester credential and expand **Synthetic fingerprint research**. Choose the enrolled sample, enter `P1` and select **Capture and search**. Enter `1974-03-15`, select **Verify candidate**, enter the emergency reason and select **Open case for verified candidate**. Copy the new case ID into the approver's session for review.
 
 ```shell
 python -m deployment.smoke --env-file .echias_state/compose.env

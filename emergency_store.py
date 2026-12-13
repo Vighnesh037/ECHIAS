@@ -14,6 +14,12 @@ from providers.config import dataset_root
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS fingerprint_handoffs (
+    handle_hash TEXT PRIMARY KEY, facility_id TEXT NOT NULL, requester_id TEXT NOT NULL,
+    dataset_binding TEXT NOT NULL, patient_key TEXT NOT NULL, purpose TEXT NOT NULL, expires_at REAL NOT NULL,
+    case_id TEXT UNIQUE REFERENCES cases(id), request_digest TEXT
+);
+CREATE INDEX IF NOT EXISTS fingerprint_handoff_expiry ON fingerprint_handoffs(expires_at);
 CREATE TABLE IF NOT EXISTS patient_notifications (
     case_id TEXT PRIMARY KEY REFERENCES cases(id), released_at TEXT, released_by TEXT, release_reason TEXT,
     read_at TEXT, deferred_at TEXT, deferred_by TEXT, defer_reason TEXT
@@ -30,6 +36,23 @@ CREATE TABLE IF NOT EXISTS risk_decisions (
     PRIMARY KEY(alert_id, revision)
 );
 CREATE INDEX IF NOT EXISTS risk_decisions_by_case ON risk_decisions(case_id);
+CREATE TABLE IF NOT EXISTS discovery_audit (
+    id INTEGER PRIMARY KEY, facility TEXT NOT NULL, capture_hash TEXT, body TEXT NOT NULL,
+    previous TEXT NOT NULL, digest TEXT NOT NULL, UNIQUE(facility, capture_hash)
+);
+CREATE INDEX IF NOT EXISTS discovery_by_facility ON discovery_audit(facility,id);
+CREATE TRIGGER IF NOT EXISTS discovery_no_update BEFORE UPDATE ON discovery_audit BEGIN
+    SELECT RAISE(ABORT, 'Discovery history is append-only');
+END;
+CREATE TRIGGER IF NOT EXISTS discovery_no_delete BEFORE DELETE ON discovery_audit BEGIN
+    SELECT RAISE(ABORT, 'Discovery history is append-only');
+END;
+CREATE TRIGGER IF NOT EXISTS discovery_no_replace BEFORE INSERT ON discovery_audit
+WHEN EXISTS (SELECT 1 FROM discovery_audit WHERE id=NEW.id OR (facility=NEW.facility AND capture_hash=NEW.capture_hash))
+BEGIN SELECT RAISE(ABORT, 'Discovery history is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS discovery_append_in_order AFTER INSERT ON discovery_audit
+WHEN NEW.id<=0 OR NEW.id < (SELECT MAX(id) FROM discovery_audit)
+BEGIN SELECT RAISE(ABORT, 'Discovery events must follow existing history'); END;
 CREATE TABLE IF NOT EXISTS facility_coverage (
     facility_id TEXT PRIMARY KEY, unavailable_until INTEGER NOT NULL, reason TEXT NOT NULL
 );

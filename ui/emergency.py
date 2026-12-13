@@ -364,6 +364,7 @@ def fingerprint_panel(api, credential):
                 payload = {"capture_id": search["capture_id"], "patient_key": candidates[0]}
                 if birth_date is not None:
                     payload["birth_date"] = birth_date.isoformat()
+                    payload["purpose"] = "emergency_care"
                 ok, verification = call(api, "POST", path + "/verify", credential, payload=payload)
                 if ok:
                     search["verification"] = verification
@@ -375,6 +376,23 @@ def fingerprint_panel(api, credential):
             if verification["status"] == "candidate_supported":
                 if verification["birth_date_corroborated"]:
                     st.success("The synthetic sample and birth date support this candidate.")
+                    if verification.get("case_handoff"):
+                        with st.form(f"fingerprint_case_{search['capture_id']}"):
+                            reason = st.text_area("Emergency reason for this candidate", max_chars=500)
+                            categories = st.multiselect("Requested evidence for this candidate", list(CATEGORIES),
+                                                        default=["allergies"], format_func=CATEGORIES.__getitem__)
+                            if st.form_submit_button("Open case for verified candidate"):
+                                if len(reason.strip()) < 8 or not categories:
+                                    st.error("Choose evidence categories and enter at least 8 characters of justification.")
+                                else:
+                                    ok, case = call(api, "POST", "/emergency-cases/from-fingerprint", credential,
+                                                    payload={"case_handoff": verification["case_handoff"],
+                                                             "reason": reason.strip(), "categories": categories})
+                                    if ok:
+                                        st.session_state["new_case_id"] = case["case_id"]
+                                        st.success("Opened case · " + case["case_id"])
+                                    else:
+                                        st.error(case)
                 else:
                     st.info("The synthetic sample supports this candidate. Birth date corroboration is still needed.")
             else:

@@ -8,7 +8,7 @@ from math import ceil
 from random import Random
 from secrets import token_urlsafe
 from threading import Lock
-from time import monotonic
+from time import monotonic, time
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -17,9 +17,11 @@ from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from clinician_auth import Clinician, require_clinician
+from fingerprints.handoff import issue_handoff
 from fingerprints.matching import FEATURE_COUNT, Match, Matcher, Probe, distance
 from patients.registry import load_patients
 from providers.config import dataset_root
+from risk.discovery import record_search
 
 CAPTURE_SECONDS = 90
 MAX_CAPTURES = 256
@@ -83,6 +85,7 @@ class SearchRequest(Input):
 class VerificationRequest(SearchRequest):
     patient_key: PatientKey
     birth_date: date | None = None
+    purpose: Literal["emergency_care"] | None = None
 
 
 @dataclass(frozen=True)
@@ -91,6 +94,7 @@ class Capture:
     dataset: tuple[str, str]
     probe: Probe | None
     expires_at: float
+    wall_deadline: float
 
 
 class CaptureStore:
@@ -118,7 +122,7 @@ class CaptureStore:
             if len(self._captures) >= MAX_CAPTURES:
                 raise HTTPException(503, detail="Synthetic capture storage is temporarily at capacity")
             capture_id = token_urlsafe(24)
-            self._captures[capture_id] = Capture(owner, dataset, probe, now + CAPTURE_SECONDS)
+            self._captures[capture_id] = Capture(owner, dataset, probe, now + CAPTURE_SECONDS, time() + CAPTURE_SECONDS)
             return capture_id
 
     def load(self, capture_id, owner, dataset):
@@ -129,7 +133,7 @@ class CaptureStore:
                 capture = None
             if not capture or capture.owner != owner or capture.dataset != dataset:
                 raise HTTPException(404, detail="Synthetic capture not found or expired")
-            return capture.probe
+            return capture
 
 
 capture_store = CaptureStore()
@@ -209,8 +213,9 @@ def create_capture(request: CaptureRequest, response: Response, owner=Depends(re
 @router.post("/candidates")
 def search_candidates(request: SearchRequest, response: Response, owner=Depends(require_operator)):
     dataset, _, matcher = registry_context()
-    probe = capture_store.load(request.capture_id, owner, dataset)
+    probe = capture_store.load(request.capture_id, owner, dataset).probe
     match = Match("capture_failed") if probe is None else matcher.search(probe)
+    record_search(*owner, request.capture_id)
     response.headers["Cache-Control"] = "no-store"
     return candidate_result(match)
 
@@ -218,8 +223,10 @@ def search_candidates(request: SearchRequest, response: Response, owner=Depends(
 @router.post("/verify")
 def verify_candidate(request: VerificationRequest, response: Response, owner=Depends(require_operator)):
     dataset, registry, matcher = registry_context()
-    probe = capture_store.load(request.capture_id, owner, dataset)
+    capture = capture_store.load(request.capture_id, owner, dataset)
+    probe = capture.probe
     search = Match("capture_failed") if probe is None else matcher.search(probe)
+    record_search(*owner, request.capture_id)
     corroborated = False
     match = search
     if search.status == "candidate_found":
@@ -231,4 +238,8 @@ def verify_candidate(request: VerificationRequest, response: Response, owner=Dep
             if not corroborated:
                 match = Match("demographic_mismatch")
     response.headers["Cache-Control"] = "no-store"
-    return {**candidate_result(match), "birth_date_corroborated": corroborated}
+    result = {**candidate_result(match), "birth_date_corroborated": corroborated}
+    if corroborated and request.purpose == "emergency_care":
+        deadline = min(capture.wall_deadline, time() + (capture.expires_at - monotonic()))
+        result["case_handoff"] = issue_handoff(request.capture_id, owner, dataset, request.patient_key, deadline)
+    return result

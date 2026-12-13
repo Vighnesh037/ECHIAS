@@ -7,6 +7,8 @@ from uuid import uuid4
 import pytest
 
 import clinician_auth
+import emergency_cases
+from fingerprints import api as fingerprint
 from audit.journal import initialize, reconcile
 from emergency_store import case_history, load_case, record_event, save_case, transaction
 from risk.evaluate import evaluate
@@ -127,6 +129,66 @@ def test_fallback_and_volume_use_distinct_root_cases(client):
     assert [row["rule"] for row in alerts(client)] == ["high_case_volume", "repeated_fallback"]
 
 
+def test_scope_alert_counts_distinct_expansion_requests_and_keeps_original_approval(client):
+    parent = new_case(client)
+    parent_id = parent.split("/")[-1]
+    for category in ("recent_findings", "active_medications", "critical_conditions"):
+        request = {"categories": [category], "reason": "Review another category during emergency assessment"}
+        assert not alerts(client)
+        first = escalate(client, parent, request)
+        assert first.status_code == 201
+        assert first.json()["status"] == "pending_approval"
+        assert escalate(client, parent, request).json()["case_id"] == first.json()["case_id"]
+    alert, = alerts(client)
+    assert (alert["rule"], alert["threshold"], alert["window_minutes"]) == ("repeated_scope_expansion", 3, 30)
+    path = QUEUE + "/" + alert["alert_id"]
+    reviewed = client.post(path + "/decisions", headers=auth("reviewer"), json=VALIDATE).json()
+    assert reviewed["status"] == "validated"
+    assert [entry["case_id"] for entry in reviewed["evidence"]] == [parent_id] * 3
+    assert client.get(parent, headers=auth("requester")).json()["categories"] == ["allergies"]
+
+
+def test_repeated_candidate_searches_have_independent_private_review_without_a_case(client, monkeypatch):
+    monkeypatch.setattr(fingerprint, "capture_store", fingerprint.CaptureStore())
+    base = "/identity/fingerprint"
+    captures = []
+    for i in range(5):
+        capture = client.post(base + "/captures", json={"scenario": "unknown"}, headers=auth("requester"))
+        assert capture.status_code == 201
+        handle = capture.json()["capture_id"]
+        captures.append(handle)
+        assert alerts(client) == []
+        if i % 2:
+            # Direct verification runs the search even when the candidate list was never opened.
+            response = client.post(base + "/verify", json={"capture_id": handle, "patient_key": "P5"}, headers=auth("requester"))
+        else:
+            response = client.post(base + "/candidates", json={"capture_id": handle}, headers=auth("requester"))
+        assert response.is_success
+        assert client.post(base + "/candidates", json={"capture_id": handle}, headers=auth("requester")).is_success
+    alert, = alerts(client)
+    assert (alert["rule"], alert["threshold"], alert["window_minutes"]) == ("repeated_candidate_search", 5, 10)
+    assert alerts(client, "other-reviewer") == []
+    path = QUEUE + "/" + alert["alert_id"]
+    assert client.get(path, headers=auth("other-reviewer")).status_code == 404
+    assert client.post(path + "/decisions", headers=auth("requester"), json=VALIDATE).status_code == 403
+    reviewed = client.post(path + "/decisions", headers=auth("reviewer"), json=VALIDATE)
+    assert reviewed.is_success and reviewed.json()["revision"] == 1
+    assert all(row["case_id"] is None for row in reviewed.json()["evidence"])
+    assert client.post(path + "/decisions", headers=auth("reviewer"), json=VALIDATE).json() == reviewed.json()
+    corrected = client.post(path + "/decisions", headers=auth("reviewer"), json=OVERTURN).json()
+    assert corrected["status"] == "overturned" and corrected["revision"] == 2
+    assert client.get(path, headers=auth("reviewer")).json() == corrected
+    with transaction() as db:
+        assert db.execute("SELECT count(*) FROM cases").fetchone()[0] == 0
+        bodies = [row[0] for row in db.execute("SELECT body FROM discovery_audit ORDER BY id")]
+    assert len(bodies) == 7
+    assert all(value not in str(bodies) and value not in str(corrected) for value in (*captures, "P5", "patient_key"))
+    first, second = clinician_auth.REVIEWERS
+    monkeypatch.setattr(clinician_auth, "REVIEWERS", (replace(first, reviewer_id=alert["actor_id"]), second))
+    assert alerts(client) == []
+    assert client.get(path, headers=auth("reviewer")).status_code == 403
+
+
 def test_denied_actor_and_reviewer_independence(client, monkeypatch):
     case = new_case(client)
     denials(client, case, actor="approver")
@@ -139,6 +201,64 @@ def test_denied_actor_and_reviewer_independence(client, monkeypatch):
         assert alerts(client) == []
         assert client.get(path, headers=auth("reviewer")).status_code == 403
         assert client.post(path + "/decisions", headers=auth("reviewer"), json=VALIDATE).status_code == 403
+
+
+def test_configured_night_duty_and_reviewed_call_in_keep_original_facts(client, monkeypatch):
+    variable = "ECHIAS_CLINICIAN_1_DUTY_UTC"
+    monkeypatch.setenv(variable, "22:00-06:00")
+    monkeypatch.setattr(emergency_cases, "timestamp", lambda: "2026-01-02T01:05:00+00:00")
+    new_case(client, decision=None)
+    assert not alerts(client)
+    # The end is exclusive. An approved call-in at this time may be legitimate.
+    after_shift = "2026-01-02T06:00:00+00:00"
+    monkeypatch.setattr(emergency_cases, "timestamp", lambda: after_shift)
+    case = new_case(client)
+    signal, = alerts(client)
+    assert (signal["rule"], signal["threshold"], signal["window_minutes"]) == ("outside_duty_window", 1, 60)
+    path = QUEUE + "/" + signal["alert_id"]
+    evidence = [{"case_id": case.split("/")[-1], "recorded_at": after_shift, "duty_window_utc": "22:00-06:00"}]
+    assert client.get(path, headers=auth("reviewer")).json()["evidence"] == evidence
+    assert client.post(path + "/decisions", headers=auth("reviewer"), json=VALIDATE).is_success
+    monkeypatch.setenv(variable, "00:00-00:00")
+    new_case(client, decision=None)
+    correct = {**OVERTURN, "reason": "Facility confirmed the clinician was called in for approved cover."}
+    reviewed = client.post(path + "/decisions", headers=auth("reviewer"), json=correct)
+    assert reviewed.json()["status"] == "overturned" and reviewed.json()["evidence"] == evidence
+    assert len(alerts(client)) == 1 and not alerts(client, "other-reviewer")
+    assert client.get(case, headers=auth("requester")).json()["status"] == "approved"
+    assert "22:00-06:00" not in client.get(case + "/audit-history", headers=auth("requester")).text
+
+
+def test_facility_mismatch_alert_retains_no_foreign_case_or_facility_reference(client, monkeypatch):
+    case = new_case(client)
+    unknown = "/cases/" + str(uuid4())
+    missing = client.get(unknown, headers=auth("outside"))
+    assert missing.status_code == 404
+    assert client.get(case, headers=auth("patient")).status_code == 403
+    assert not alerts(client, "other-reviewer")
+    for _ in range(3):
+        assert not alerts(client, "other-reviewer")
+        hidden = client.get(case, headers=auth("outside"))
+        assert (hidden.status_code, hidden.content, hidden.headers) == (missing.status_code, missing.content, missing.headers)
+    signal, = alerts(client, "other-reviewer")
+    assert (signal["rule"], signal["threshold"], signal["window_minutes"]) == ("repeated_facility_mismatch", 3, 10)
+    path = QUEUE + "/" + signal["alert_id"]
+    assert client.get(path, headers=auth("reviewer")).status_code == 404
+    assert not alerts(client)
+    reviewed = client.post(path + "/decisions", headers=auth("other-reviewer"), json=VALIDATE)
+    assert reviewed.is_success and [e["case_id"] for e in reviewed.json()["evidence"]] == [None] * 3
+    with transaction() as db:
+        bodies = [row[0] for row in db.execute("SELECT body FROM discovery_audit ORDER BY id")]
+    assert len(bodies) == 4
+    for value in (case.split("/")[-1], unknown.split("/")[-1], "SYN-FACILITY-1", CASE["identifier"], CASE["reason"]):
+        assert value not in reviewed.text and value not in str(bodies)
+
+    # Logging failures must preserve the ordinary hidden-case response.
+    with transaction(write=True) as db:
+        db.execute("CREATE TRIGGER refuse_discovery BEFORE INSERT ON discovery_audit "
+                   "BEGIN SELECT RAISE(ABORT, 'storage unavailable'); END")
+    hidden = client.get(case, headers=auth("outside"))
+    assert (hidden.status_code, hidden.content, hidden.headers) == (missing.status_code, missing.content, missing.headers)
 
 
 @pytest.mark.parametrize("change", ["source", "decision", "missing_decision", "case_binding"])

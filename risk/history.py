@@ -7,7 +7,8 @@ import clinician_auth
 from audit.spool import require_reconciled
 from emergency_store import canonical, case_binding, case_history
 from patients.history import accountability_case
-from risk.rules import RULES, find_signals
+from risk.discovery import discovery_signals
+from risk.rules import RULES, find_signals, on_duty
 
 
 REVIEW_EVENT = "risk_review_decision"
@@ -70,7 +71,19 @@ def facility_signals(db, facility_id):
                     if name in counted_case_events or (name == "case_created" and "parent_case_id" in details):
                         continue
                     counted_case_events.add(name)
-                observations.append({k: entry[k] for k in ("event_id", "event", "actor_id", "case_id", "timestamp", "digest")})
+                observation = {k: entry[k] for k in ("event_id", "event", "actor_id", "case_id", "timestamp", "digest")}
+                if name == "risk_review_outside_duty":
+                    if (actor != case["requester_id"] or name in counted_case_events
+                            or set(details) != {"opened_at", "duty_window_utc"} or details["opened_at"] != case.get("created_at")):
+                        raise integrity_failure()
+                    try:
+                        if on_duty(details["duty_window_utc"], details["opened_at"]):
+                            raise integrity_failure()
+                    except (TypeError, ValueError, OverflowError) as exc:
+                        raise integrity_failure() from exc
+                    counted_case_events.add(name)
+                    observation.update(timestamp=details["opened_at"], duty_window_utc=details["duty_window_utc"])
+                observations.append(observation)
     try:
         signals = find_signals(facility_id, observations)
     except (ValueError, OverflowError) as exc:
@@ -91,4 +104,5 @@ def facility_signals(db, facility_id):
         signal["decisions"].append({k: row[k] for k in ("revision", "reviewer_id", "outcome", "reason", "recorded_at")})
     if receipts:
         raise integrity_failure()
+    signals.update(discovery_signals(db, facility_id, OUTCOMES))
     return signals, participants

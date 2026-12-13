@@ -1,8 +1,11 @@
 """Versioned review signals derived from the canonical emergency event order."""
 from collections import deque
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+import logging
 from operator import itemgetter
+import os
+import re
 from uuid import NAMESPACE_URL, uuid5
 
 
@@ -19,7 +22,39 @@ RULES = {
     "token_use_denied": Rule("repeated_token_denials", "Repeated emergency token denials", 3, 10),
     "fallback_activated": Rule("repeated_fallback", "Repeated emergency fallback", 2, 1440),
     "case_created": Rule("high_case_volume", "High emergency case volume", 5, 60),
+    "scope_requested": Rule("repeated_scope_expansion", "Repeated requests to expand clinical scope", 3, 30),
+    "fingerprint_search": Rule("repeated_candidate_search", "Repeated fingerprint candidate searches", 5, 10),
+    "risk_review_outside_duty": Rule("outside_duty_window", "Case opened outside configured duty hours", 1, 60),
+    "facility_mismatch": Rule("repeated_facility_mismatch", "Repeated cross-facility case lookups", 3, 10),
 }
+
+TIME_OF_DAY = r"(?:[01]\d|2[0-3]):[0-5]\d"
+DUTY_WINDOW = re.compile(f"{TIME_OF_DAY}-{TIME_OF_DAY}")
+
+
+def on_duty(hours, opened_at):
+    if not isinstance(hours, str) or not DUTY_WINDOW.fullmatch(hours):
+        raise ValueError("Expected UTC duty hours in HH:MM-HH:MM format")
+    start, end = hours.split("-")
+    observed = datetime.fromisoformat(opened_at)
+    if observed.tzinfo is None:
+        raise ValueError("Expected a zoned case opening time")
+    minute = observed.astimezone(timezone.utc).strftime("%H:%M")
+    # Half-open intervals support both overnight and ordinary shifts. Equal
+    # endpoints represent a 24-hour shift.
+    return start <= minute < end if start < end else minute >= start or minute < end
+
+
+def outside_duty_window(clinician, opened_at):
+    """Return the configured UTC interval if this root case opened outside it."""
+    variable = clinician.token_variable.removesuffix("_TOKEN") + "_DUTY_UTC"
+    hours = os.getenv(variable, "").strip()
+    if hours:
+        try:
+            return None if on_duty(hours, opened_at) else hours
+        except ValueError:
+            logging.getLogger(__name__).warning("Skipping duty-window monitoring for invalid %s", variable)
+    return None
 
 
 def find_signals(facility_id, events):
@@ -48,7 +83,9 @@ def find_signals(facility_id, events):
             "alert_id": alert_id, "facility_id": facility_id, "actor_id": actor, "rule": rule.code,
             "label": rule.label, "threshold": rule.threshold, "window_minutes": rule.minutes,
             "detected_at": event["timestamp"], "anchor_case_id": event["case_id"],
-            "evidence": [{"case_id": item["case_id"], "recorded_at": item["timestamp"]} for _, item in window],
+            "evidence": [{"case_id": item["case_id"], "recorded_at": item["timestamp"],
+                          **({"duty_window_utc": item["duty_window_utc"]} if "duty_window_utc" in item else {})}
+                         for _, item in window],
             "status": "pending", "decisions": [],
         }
     return signals

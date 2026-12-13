@@ -3,6 +3,7 @@ import argparse
 import json
 from collections import Counter
 from math import ceil
+from pathlib import Path
 from random import Random
 from time import perf_counter_ns
 
@@ -194,9 +195,19 @@ if __name__ == "__main__":
     parser.add_argument("--trials", type=int, default=100)
     parser.add_argument("--gallery-sizes", type=int, nargs="+", choices=GALLERY_SIZES, default=[5])
     parser.add_argument("--no-timing", action="store_true", help="Reproduce the report without local wall-clock measurements")
+    parser.add_argument("--images", action="store_true", help="Run the synthetic grayscale ridge-image study")
+    parser.add_argument("--output", type=Path)
     options = parser.parse_args()
     if options.trials < 1:
         parser.error("--trials must be positive")
-    reports = [evaluate(options.seed, options.trials, size, measure_latency=not options.no_timing)
+    experiment = evaluate
+    if options.images:
+        from fingerprints.images import evaluate_images
+        experiment = evaluate_images
+    reports = [experiment(options.seed, options.trials, size, measure_latency=not options.no_timing)
                for size in options.gallery_sizes]
-    print(json.dumps(reports[0] if len(reports) == 1 else reports, indent=2))
+    result = json.dumps(reports[0] if len(reports) == 1 else reports, indent=2) + "\n"
+    if options.output:
+        options.output.write_text(result, encoding="utf-8")
+    else:
+        print(result, end="")

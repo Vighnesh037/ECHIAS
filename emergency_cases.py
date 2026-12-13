@@ -1,5 +1,6 @@
 """Durable emergency cases, independent approval, and one-use access grants."""
 from hashlib import sha256
+import logging
 from time import time
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
@@ -14,13 +15,24 @@ from clinical.evidence import Category
 from emergency_store import canonical, case_binding, case_history, load_case, record_event, save_case, timestamp, transaction
 from emergency_tokens import APPROVAL_SECONDS, AUDIENCE, ISSUER, TOKEN_SECONDS, sign_token, verify_token
 from fallback_policy import FALLBACK_CATEGORIES, FALLBACK_SECONDS, URGENCY_CRITERIA, coverage_outage
+from fingerprints.api import CaptureKey, ResearchRoute, registry_context
+from fingerprints.handoff import find_handoff
 from identity import CandidateQuery, find_candidates
+from risk.discovery import append as append_discovery
+from risk.rules import outside_duty_window
 
 router = APIRouter(tags=["emergency cases"])
 CaseReason = Annotated[str, StringConstraints(strip_whitespace=True, min_length=8, max_length=500)]
 
 
 class CaseRequest(CandidateQuery):
+    reason: CaseReason
+    categories: set[Category] = Field(min_length=1)
+
+
+class FingerprintCaseRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    case_handoff: CaptureKey
     reason: CaseReason
     categories: set[Category] = Field(min_length=1)
 
@@ -57,7 +69,10 @@ class ScopeRequest(BaseModel):
 
 
 def visible_case(db, case_id, clinician):
-    case = load_case(db, case_id)
+    return visible_record(load_case(db, case_id), clinician)
+
+
+def visible_record(case, clinician):
     if (not case or case["facility_id"] != clinician.facility_id
             or (not clinician.can_approve and case["requester_id"] != clinician.clinician_id)):
         raise HTTPException(404, detail="Case not found")
@@ -110,24 +125,67 @@ def create_case(request: CaseRequest, clinician: Clinician = Depends(require_cli
     candidates = find_candidates(request)["candidates"]
     if len(candidates) != 1 or not candidates[0]["birth_date_corroborated"]:
         raise HTTPException(422, detail="Case creation requires a corroborated synthetic patient")
+    with transaction(write=True) as db:
+        return open_pending_case(db, request, clinician, candidates[0]["patient_key"])
+
+
+def open_pending_case(db, request, clinician, patient_key, *, fingerprint=False):
     case = {
-        "case_id": str(uuid4()), "patient_key": candidates[0]["patient_key"],
+        "case_id": str(uuid4()), "patient_key": patient_key,
         "requester_id": clinician.clinician_id, "facility_id": clinician.facility_id,
         "purpose": "emergency_care", "reason": request.reason,
         "categories": sorted(request.categories), "status": "pending_approval",
         "created_at": timestamp(),
     }
-    with transaction(write=True) as db:
-        save_case(db, case)
-        record_event(db, case["case_id"], clinician.clinician_id, "case_created",
-                     categories=case["categories"], case_binding=case_binding(case))
+    identity = {"identity_method": "synthetic_fingerprint_and_birth_date"} if fingerprint else {}
+    case.update(identity)
+    save_case(db, case)
+    record_event(db, case["case_id"], clinician.clinician_id, "case_created", categories=case["categories"],
+                 case_binding=case_binding(case), **identity)
+    duty_window = outside_duty_window(clinician, case["created_at"])
+    if duty_window is not None:
+        record_event(db, case["case_id"], clinician.clinician_id, "risk_review_outside_duty",
+                     duty_window_utc=duty_window, opened_at=case["created_at"])
     return case
+
+
+def create_fingerprint_case(request: FingerprintCaseRequest, response: Response,
+                            clinician: Clinician = Depends(require_clinician)):
+    if clinician.can_approve:
+        raise HTTPException(403, detail="A requesting clinician must create the case")
+    dataset, _, _ = registry_context()
+    digest = sha256(canonical([request.reason, sorted(request.categories)]).encode()).hexdigest()
+    response.headers["Cache-Control"] = "no-store"
+    with transaction(write=True) as db:
+        handoff = find_handoff(db, request.case_handoff, clinician, dataset)
+        if handoff["case_id"] is not None:
+            if digest != handoff["request_digest"]:
+                raise HTTPException(409, detail="This handoff already opened another emergency request")
+            response.status_code = 200
+            return visible_case(db, handoff["case_id"], clinician)
+        case = open_pending_case(db, request, clinician, handoff["patient_key"], fingerprint=True)
+        db.execute("UPDATE fingerprint_handoffs SET case_id=?, request_digest=? WHERE handle_hash=?",
+                   (case["case_id"], digest, handoff["handle_hash"]))
+        return case
+
+
+router.add_api_route("/emergency-cases/from-fingerprint", create_fingerprint_case, methods=["POST"], status_code=201,
+                     route_class_override=ResearchRoute)
 
 
 @router.get("/cases/{case_id}")
 def get_case(case_id: UUID, clinician: Clinician = Depends(require_clinician)):
     with transaction() as db:
-        return visible_case(db, case_id, clinician)
+        case = load_case(db, case_id)
+        if case is None or case["facility_id"] == clinician.facility_id:
+            return visible_record(case, clinician)
+    # The caller and the caller's reviewers must never receive foreign case identifiers.
+    try:
+        with transaction(write=True) as db:
+            append_discovery(db, clinician.facility_id, clinician.clinician_id, "facility_mismatch", {})
+    except HTTPException:
+        logging.getLogger(__name__).warning("Unable to record a denied cross-facility case lookup")
+    raise HTTPException(404, detail="Case not found")
 
 
 @router.post("/cases/{case_id}/scope", status_code=201)

@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from clinician_auth import Reviewer, require_reviewer
 from emergency_cases import CaseReason
 from emergency_store import record_event, timestamp, transaction
+from risk.discovery import append as append_discovery
 from risk.history import DECISION_FIELDS, OUTCOMES, REVIEW_EVENT, decision_digest, facility_signals
 
 
@@ -22,7 +23,8 @@ class Decision(BaseModel):
 
 
 def independent(signal, participants, reviewer):
-    return all(reviewer.reviewer_id not in participants[item["case_id"]] for item in signal["evidence"])
+    return signal["actor_id"] != reviewer.reviewer_id and all(
+        reviewer.reviewer_id not in participants[item["case_id"]] for item in signal["evidence"] if item["case_id"])
 
 
 def summary(signal):
@@ -51,7 +53,7 @@ def list_alerts(response: Response, reviewer: Reviewer = Depends(require_reviewe
     with transaction() as db:
         signals, participants = facility_signals(db, reviewer.facility_id)
         alerts = [summary(signal) for signal in signals.values() if independent(signal, participants, reviewer)]
-    return {"alerts": list(reversed(alerts))}
+    return {"alerts": sorted(reversed(alerts), key=lambda item: item["detected_at"], reverse=True)}
 
 
 @router.get("/{alert_id}")
@@ -79,11 +81,15 @@ def decide_alert(alert_id: UUID, request: Decision, response: Response, reviewer
             raise HTTPException(409, detail="This outcome is unavailable for the current alert status")
         decision = {"revision": expected + 1, "reviewer_id": reviewer.reviewer_id, "outcome": request.outcome,
                     "reason": request.reason, "recorded_at": timestamp()}
-        row = {**decision, "alert_id": str(alert_id), "case_id": signal["anchor_case_id"]}
-        db.execute("INSERT INTO risk_decisions (alert_id, revision, case_id, reviewer_id, outcome, reason, recorded_at) "
-                   "VALUES (?, ?, ?, ?, ?, ?, ?)", tuple(row[k] for k in DECISION_FIELDS))
-        record_event(db, row["case_id"], reviewer.reviewer_id, REVIEW_EVENT,
-                     alert_id=str(alert_id), revision=decision["revision"], decision_digest=decision_digest(row))
+        if signal["anchor_case_id"] is None:
+            append_discovery(db, reviewer.facility_id, reviewer.reviewer_id, "review",
+                             {"alert_id": str(alert_id), "decision": decision})
+        else:
+            row = {**decision, "alert_id": str(alert_id), "case_id": signal["anchor_case_id"]}
+            db.execute("INSERT INTO risk_decisions (alert_id, revision, case_id, reviewer_id, outcome, reason, recorded_at) "
+                       "VALUES (?, ?, ?, ?, ?, ?, ?)", tuple(row[k] for k in DECISION_FIELDS))
+            record_event(db, row["case_id"], reviewer.reviewer_id, REVIEW_EVENT,
+                         alert_id=str(alert_id), revision=decision["revision"], decision_digest=decision_digest(row))
         decisions.append(decision)
         signal["status"] = request.outcome
         return detail(signal)
