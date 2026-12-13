@@ -1,0 +1,43 @@
+# Run ECHIAS with Docker Compose
+
+From the repository root, start Docker Engine and use the Compose v2 CLI. The setup command needs only Python's standard library.
+
+```shell
+python -m deployment.setup
+docker compose --env-file .echias_state/compose.env up --build --wait
+```
+
+Open the [clinician dashboard](http://127.0.0.1:8501), [patient portal](http://127.0.0.1:8501/?view=patient), [reviewer portal](http://127.0.0.1:8501/?view=reviewer), or [API docs](http://127.0.0.1:8000/docs).
+
+The setup command generates separate random credentials in the ignored file `.echias_state/compose.env` and preserves them on repeat runs. Use the `CLINICIAN_1`, `APPROVER_1`, `PATIENT_1`, and `REVIEWER_1` token entries in their respective dashboard forms. Use separate browser sessions for requester and approver. Patient P1's synthetic identifier is `00-0000-0000-0001` and the date of birth is `1974-03-15`.
+
+If the default ports are occupied, append `ECHIAS_API_PORT=18470` and `ECHIAS_DASHBOARD_PORT=18471` on separate lines in the credentials file before starting Compose. Then use the corresponding ports in your browser.
+
+## Verify the running stack
+
+From a host Python environment with the repository requirements installed, run the smoke test. It creates one synthetic P1 case, checks the pending-case grant refusal, approves the case independently, retrieves allergy evidence across all four providers, and verifies the audit and operator counters.
+
+```shell
+python -m deployment.smoke --env-file .echias_state/compose.env
+docker compose --env-file .echias_state/compose.env ps
+docker compose --env-file .echias_state/compose.env exec hip1 python -m deployment.health 8001 --metrics
+```
+
+The API and HIP services expose `GET /ops/metrics` to the metrics bearer credential. The endpoint returns response counts by status class and the last 32 request outcomes with first-body and completion times in milliseconds. Health checks and metrics reads are excluded. Counters reset when a process restarts.
+
+## Data and service boundaries
+
+| Service | Data it receives |
+| --- | --- |
+| Provisioner | Reads the synthetic fixture registry, initializes the signing key, and publishes public verification keys. Exits after initialization. |
+| API | Persists cases, the local SQLite audit and signing keys in the state volume. Loads routing and patient identity from a read-only registry volume. |
+| HIP 1–4 | Each reads its own synthetic Bundle directory and the public keys through read-only mounts. HIP services listen inside the Compose network. Their simulation controls require the test-admin credential. |
+| Dashboard | Calls the API and HIPs over their service names. The dashboard and API publish ports on the host loopback interface. |
+
+This command stops the stack and preserves its state and keys for the next run.
+
+```shell
+docker compose --env-file .echias_state/compose.env down
+```
+
+This configuration runs the bundled synthetic dataset with local demo accounts. Raw Bundle access is disabled. Production deployment, external identity-provider integration and clinical use require separate validation.

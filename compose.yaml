@@ -1,0 +1,127 @@
+name: echias
+
+x-image: &runtime
+  image: echias-local:testbed
+  pull_policy: never
+  init: true
+
+x-hip: &hip
+  <<: *runtime
+  environment:
+    ECHIAS_DATASET_ROOT: /dataset
+    ECHIAS_PROVIDER_PUBLIC_KEYS_DIR: /var/lib/echias-trust
+    ECHIAS_TEST_ADMIN_TOKEN: ${ECHIAS_TEST_ADMIN_TOKEN:?Generate the Compose credentials}
+    ECHIAS_METRICS_TOKEN: ${ECHIAS_METRICS_TOKEN:?Generate the Compose credentials}
+  depends_on:
+    provision:
+      condition: service_completed_successfully
+
+x-health: &health
+  interval: 10s
+  timeout: 5s
+  retries: 6
+  start_period: 10s
+
+x-urls: &urls
+  HIP1_BASE_URL: http://hip1:8001
+  HIP2_BASE_URL: http://hip2:8002
+  HIP3_BASE_URL: http://hip3:8003
+  HIP4_BASE_URL: http://hip4:8004
+
+services:
+  provision:
+    <<: *runtime
+    build: .
+    command: ["python", "-m", "deployment.provision"]
+    environment:
+      ECHIAS_STATE_DIR: /var/lib/echias-state
+    volumes:
+      - state:/var/lib/echias-state
+      - trust:/var/lib/echias-trust
+      - registry:/var/lib/echias-registry
+      - ./care_contexts.json:/fixtures/care_contexts.json:ro
+      - ./patient_generation/scenarios.json:/fixtures/scenarios.json:ro
+
+  hip1:
+    <<: *hip
+    command: ["python", "-m", "deployment.service", "hip1", "--host", "0.0.0.0"]
+    volumes:
+      - ./providers/hip1/data:/dataset/providers/hip1/data:ro
+      - trust:/var/lib/echias-trust:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-m", "deployment.health", "8001"]
+
+  hip2:
+    <<: *hip
+    command: ["python", "-m", "deployment.service", "hip2", "--host", "0.0.0.0"]
+    volumes:
+      - ./providers/hip2/data:/dataset/providers/hip2/data:ro
+      - trust:/var/lib/echias-trust:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-m", "deployment.health", "8002"]
+
+  hip3:
+    <<: *hip
+    command: ["python", "-m", "deployment.service", "hip3", "--host", "0.0.0.0"]
+    volumes:
+      - ./providers/hip3/data:/dataset/providers/hip3/data:ro
+      - trust:/var/lib/echias-trust:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-m", "deployment.health", "8003"]
+
+  hip4:
+    <<: *hip
+    command: ["python", "-m", "deployment.service", "hip4", "--host", "0.0.0.0"]
+    volumes:
+      - ./providers/hip4/data:/dataset/providers/hip4/data:ro
+      - trust:/var/lib/echias-trust:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-m", "deployment.health", "8004"]
+
+  api:
+    <<: *runtime
+    command: ["python", "-m", "deployment.service", "api", "--host", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:${ECHIAS_API_PORT:-8000}:8000"
+    environment:
+      <<: *urls
+      ECHIAS_STATE_DIR: /var/lib/echias-state
+      ECHIAS_DATASET_ROOT: /var/lib/echias-registry
+      ECHIAS_CLINICIAN_1_TOKEN: ${ECHIAS_CLINICIAN_1_TOKEN:?Generate the Compose credentials}
+      ECHIAS_APPROVER_1_TOKEN: ${ECHIAS_APPROVER_1_TOKEN:?Generate the Compose credentials}
+      ECHIAS_PATIENT_1_TOKEN: ${ECHIAS_PATIENT_1_TOKEN:?Generate the Compose credentials}
+      ECHIAS_REVIEWER_1_TOKEN: ${ECHIAS_REVIEWER_1_TOKEN:?Generate the Compose credentials}
+      ECHIAS_METRICS_TOKEN: ${ECHIAS_METRICS_TOKEN:?Generate the Compose credentials}
+    volumes:
+      - state:/var/lib/echias-state
+      - registry:/var/lib/echias-registry:ro
+    depends_on:
+      provision:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-m", "deployment.health", "8000"]
+
+  dashboard:
+    <<: *runtime
+    command: ["streamlit", "run", "dashboard.py", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    ports:
+      - "127.0.0.1:${ECHIAS_DASHBOARD_PORT:-8501}:8501"
+    environment:
+      <<: *urls
+      ECHIAS_API_BASE_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-m", "deployment.health", "8501"]
+
+volumes:
+  state:
+  registry:
+  trust:
