@@ -26,7 +26,7 @@ CATEGORY_BY_TYPE = {
 }
 PATIENT_ID_SYSTEM = "https://healthid.ndhm.gov.in"
 MEDICATION_UNITS = {"mg": "mg", "g": "g", "mL": "mL", "puff": "puff", "puffs": "puff", "{puff}": "puff"}
-OBSERVATION_UNITS = {"/min": "beats/minute", "Cel": "degrees Celsius", "mm[Hg]": "mmHg", "%": "%"}
+OBSERVATION_UNITS = {"/min": "per minute", "Cel": "degrees Celsius", "mm[Hg]": "mmHg", "%": "%"}
 PROJECTION_DATE = {
     "AllergyIntolerance": "recordedDate", "MedicationRequest": "authoredOn",
     "MedicationStatement": "dateAsserted", "Condition": "recordedDate", "Observation": "effectiveDateTime",
@@ -242,6 +242,22 @@ def evidence(resource, now):
     return {"code": coded, "observed_at": observed, **quantity}
 
 
+def evidence_rows(resource, now):
+    """Project each panel component with the source observation's timing and status."""
+    if resource["resourceType"] != "Observation" or "component" not in resource:
+        fields = evidence(resource, now)
+        return [fields] if fields is not None else []
+    components = resource["component"]
+    if not isinstance(components, list) or not components or not codings(resource.get("code")):
+        raise ValueError("Invalid observation panel")
+    samples = [resource] if "valueQuantity" in resource else []
+    for item in components:
+        if not isinstance(item, dict):
+            raise ValueError("Invalid observation component")
+        samples.append({**resource, "code": item.get("code"), "valueQuantity": item.get("valueQuantity")})
+    return [fields for sample in samples if (fields := evidence(sample, now)) is not None]
+
+
 def source_evidence(source, categories, now=None, *, patient_key):
     now = now if now is not None else datetime.now(timezone.utc)
     result = {key: source.get(key) for key in ("hip_id", "status", "source_file", "metadata_status")}
@@ -266,8 +282,8 @@ def source_evidence(source, categories, now=None, *, patient_key):
         if category not in result["evidence"]:
             continue
         try:
-            fields = evidence(resource, now)
-            if fields is None:
+            rows = evidence_rows(resource, now)
+            if not rows:
                 continue
             subject_field = "patient" if kind == "AllergyIntolerance" else "subject"
             if (not valid_entry(entry) or url_counts[entry["fullUrl"]] != 1
@@ -279,11 +295,12 @@ def source_evidence(source, categories, now=None, *, patient_key):
             quarantined[category] += 1
             continue
         recorded = normalize_date(resource.get(PROJECTION_DATE[kind]))
-        result["evidence"][category].append({
+        provenance = {
             "resource_type": kind, "resource_id": resource["id"], "resource_version": version(resource),
             "resource_last_updated": normalize_date(dictionary(resource.get("meta")).get("lastUpdated"), day_allowed=False),
-            "recorded_at": recorded, "recency": recency(recorded, now), **fields,
-        })
+            "recorded_at": recorded, "recency": recency(recorded, now),
+        }
+        result["evidence"][category].extend({**provenance, **fields} for fields in rows)
     result["category_states"] = {
         category: {"state": "returned" if rows else "quarantined" if quarantined[category] else "empty",
                    "quarantined": quarantined[category]}
@@ -397,6 +414,8 @@ def validate_provider_evidence(body, hip_id, document_id, categories):
         for item in items:
             record = WIRE_MODELS[category].model_validate(item).model_dump()
             if category == "recent_findings":
+                if record["unit"] == "beats/minute":  # Earlier providers used this label for every UCUM /min.
+                    record["unit"] = OBSERVATION_UNITS["/min"]
                 observed = normalize_date(record["observed_at"], day_allowed=False)
                 if observed is None or recency(observed, now) == "unknown" or record["unit"] not in OBSERVATION_UNITS.values():
                     raise ValueError("Invalid finding timestamp or unit")

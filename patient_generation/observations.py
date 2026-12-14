@@ -29,8 +29,10 @@ def build_observation(patient_number, hospital, patient):
     facility = {"resourceType": "Organization", "name": f"HIP{hospital} Synthetic Hospital"}
     observation = {
         "resourceType": "Observation", "status": "final",
+        "category": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                                  "code": "vital-signs", "display": "Vital Signs"}]}],
         "code": {"coding": [{"system": "http://loinc.org", "code": code, "display": label}]},
-        "subject": ref("Patient"), "effectiveDateTime": timestamp,
+        "subject": ref("Patient"), "performer": [ref("Organization")], "effectiveDateTime": timestamp,
         "valueQuantity": {"value": value, "unit": unit, "system": "http://unitsofmeasure.org", "code": symbol},
     }
     entries = []

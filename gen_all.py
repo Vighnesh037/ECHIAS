@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from providers.config import HIP_NUMBERS, ROOT, data_directory
+from providers.config import BUNDLED_HIPS, ROOT, data_directory
 from patient_generation.consultation import Consultation
 from patient_generation.observations import build_observation
 
@@ -47,7 +47,7 @@ def write_json(path, obj, *, newline=True):
 def generate(root: Path, records=None):
     paths = []
     patients = {}
-    inventories = {number: [] for number in HIP_NUMBERS}
+    inventories = {number: [] for number in BUNDLED_HIPS}
     if records is None:
         records = bundles()
     for hospital, bundle in records:

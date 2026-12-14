@@ -1,9 +1,10 @@
 import json
+from copy import deepcopy
 from datetime import datetime, timezone
 
 import pytest
 
-from clinical.evidence import source_evidence
+from clinical.evidence import evidence, source_evidence
 from patient_generation.synthea_import import SYNTHEA_SOURCE_SYSTEM, import_population
 
 SNOMED = "http://snomed.info/sct"
@@ -42,6 +43,7 @@ def fixture_rows():
                   {"doseQuantity": {"value": 5, "code": "mg", "system": UCUM}}
               ]}]),
         entry("Observation", "rate", status="final", effectiveDateTime=DAY, code=coding(LOINC, "8867-4"), subject=subject,
+              category=[coding("http://terminology.hl7.org/CodeSystem/observation-category", "vital-signs")],
               encounter={"reference": "urn:uuid:routine"}, valueQuantity={"value": 72, "system": UCUM, "code": "/min"}),
         entry("Observation", "pressure", status="final", effectiveDateTime=DAY, code=coding(LOINC, "85354-9"), subject=subject,
               encounter={"reference": "urn:uuid:acute"}, component=[
@@ -53,6 +55,12 @@ def fixture_rows():
 
 def save(path, rows):
     path.write_text(json.dumps(transaction(rows)), encoding="utf-8")
+
+
+def test_respiratory_rate_uses_generic_ucum_frequency():
+    observation = {"resourceType": "Observation", "status": "final", "effectiveDateTime": DAY,
+                   "code": coding(LOINC, "9279-1"), "valueQuantity": {"value": 16, "system": UCUM, "code": "/min"}}
+    assert evidence(observation, datetime(2026, 11, 26, tzinfo=timezone.utc))["unit"] == "per minute"
 
 
 def test_import_produces_independent_projectable_documents(tmp_path):
@@ -83,8 +91,22 @@ def test_import_produces_independent_projectable_documents(tmp_path):
             assert evidence["active_medications"][0]["doses"] == [{"value": 5, "unit": "mg", "basis": "structured"}]
         if hip == 3:
             assert evidence["recent_findings"][0]["value"] == 72
+            observation = next(e["resource"] for e in bundle["entry"] if e["resource"]["resourceType"] == "Observation")
+            assert observation["category"][0]["coding"][0]["code"] == "vital-signs"
         if hip == 4:
             assert {part["value"] for part in evidence["recent_findings"]} == {112, 72}
+            panel = next(e["resource"] for e in bundle["entry"] if e["resource"]["resourceType"] == "Observation")
+            assert panel["code"]["coding"][0]["code"] == "85354-9"
+            assert len(panel["component"]) == 2
+            assert {part["resource_id"] for part in evidence["recent_findings"]} == {panel["id"]}
+            wrong_subject = deepcopy(bundle)
+            next(e["resource"] for e in wrong_subject["entry"] if e["resource"]["id"] == panel["id"])["subject"] = {
+                "reference": "Patient/other"
+            }
+            withheld = source_evidence({"hip_id": "HIP-4", "status": "success", "records": wrong_subject},
+                                       ["recent_findings"], patient_key="P101")
+            assert withheld["evidence"]["recent_findings"] == []
+            assert withheld["category_states"]["recent_findings"]["quarantined"] == 1
 
     assert len(patient_ids) == 4
     save(tmp_path / "patient.json", list(reversed(rows)))

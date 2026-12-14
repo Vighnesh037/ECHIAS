@@ -10,6 +10,7 @@ from clinical.evidence import CATEGORIES, source_evidence
 from gen_all import DATASET, bundles, generate, write_json
 from patient_generation.faults import apply_faults
 from patient_generation.synthea_import import MAPPING_VERSION, import_population
+from providers.config import BUNDLED_HIPS
 from testbed_manifest import build_manifest
 
 SYNTHEA_VERSION = "3.4.0"
@@ -77,7 +78,7 @@ def populate(output, export, config):
     clinical_entries = sum(len(bundle["entry"]) - 3 for _, bundle in records)
     if clinical_entries <= 0:
         raise ValueError("Synthea import found no supported clinical evidence")
-    ownership = {f"HIP-{hip}": sum(number == hip for number, _ in records) for hip in (1, 2, 3, 4)}
+    ownership = {f"HIP-{hip}": sum(number == hip for number, _ in records) for hip in BUNDLED_HIPS}
     if config["population"] >= 100 and not all(ownership.values()):
         raise ValueError("The research cohort must include clinical ownership across all four HIPs")
     records = list(bundles()) + records
@@ -101,7 +102,7 @@ def populate(output, export, config):
     if answer_key is not None:
         write_json(output / "fault_scenarios.json", answer_key)
 
-    verified = build_manifest(output)
+    verified = build_manifest(output, numbers=BUNDLED_HIPS)
     by_hip = {hip: len(patient_documents) for hip, patient_documents in verified["providers"].items()}
     linked_patients = {patient for documents in verified["providers"].values() for patient in documents}
     if linked_patients != {f"P{number}" for number in patients}:

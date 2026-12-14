@@ -11,7 +11,7 @@ from clinical.evidence import (
     normalize_date, objects, reference, safe_quantity, version,
 )
 
-MAPPING_VERSION = 1
+MAPPING_VERSION = 2
 SYNTHEA_SOURCE_SYSTEM = "https://github.com/synthetichealth/synthea"
 FIRST_PATIENT = 101
 MAX_EVENTS_PER_TYPE = 12
@@ -144,18 +144,22 @@ def clinical_fields(resource):
     status = resource.get("status")
     if not observed or status not in OBSERVATION_STATUSES:
         return []
-    parts = []
-    # Split supported quantity components, such as systolic/diastolic pressure,
-    # into separate local evidence while retaining the parent resource lineage.
+    categories = [{"coding": codes} for item in objects(resource.get("category")) if (codes := codings(item))]
+    if categories:
+        fields["category"] = categories
+    fields.update(status=status, effectiveDateTime=observed)
+    if not codings(resource.get("code")):
+        return []
+    fields["code"] = concept(resource["code"])
     for index, sample in enumerate([resource, *objects(resource.get("component"))]):
         quantity = sample.get("valueQuantity")
         if codings(sample.get("code")) and (value := safe_quantity(quantity, OBSERVATION_UNITS)):
-            parts.append((str(index), {
-                **fields, "status": status, "effectiveDateTime": observed,
-                "code": concept(sample["code"]),
-                "valueQuantity": {**value, "system": quantity["system"], "code": quantity["code"]},
-            }))
-    return parts
+            measured = {**value, "system": quantity["system"], "code": quantity["code"]}
+            if index == 0:
+                fields["valueQuantity"] = measured
+            else:
+                fields.setdefault("component", []).append({"code": concept(sample["code"]), "valueQuantity": measured})
+    return [("", fields)] if "valueQuantity" in fields or "component" in fields else []
 
 
 def instant(value):

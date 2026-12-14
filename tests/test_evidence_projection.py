@@ -112,8 +112,10 @@ def test_stale_findings_are_retained_and_unknown_future_findings_quarantined():
     assert row["recency"] == "stale"
     assert row["observed_at"] == "2025-05-01T10:00:00+00:00"
     row["recency"] = "recent"
+    row["unit"] = "beats/minute"  # Historical provider response for UCUM /min.
     sanitized = validate_provider_evidence(result, "HIP-3", bundle["id"], ["recent_findings"])
     assert sanitized["evidence"]["recent_findings"][0]["recency"] == "stale"
+    assert sanitized["evidence"]["recent_findings"][0]["unit"] == "per minute"
     finding["effectiveDateTime"] = "2099-05-01T10:00:00Z"
     result = project(bundle, 3, 1, ["recent_findings"])
     assert result["category_states"]["recent_findings"]["state"] == "quarantined"

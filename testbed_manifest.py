@@ -1,15 +1,15 @@
-"""Inventory the checked-in synthetic Module 1 fixtures."""
+"""Check the selected synthetic provider inventories against their care-context links."""
 import hashlib
 import json
 from pathlib import Path
 
-from providers.config import HIP_NUMBERS, ROOT, data_directory, document_ids
+from providers.config import HIP_NUMBERS, ROOT, data_directory, dataset_root, document_ids
 
 
-def build_manifest(root: Path = ROOT) -> dict:
+def build_manifest(root: Path = ROOT, *, numbers=HIP_NUMBERS) -> dict:
     providers = {}
     installed = {}
-    for number in HIP_NUMBERS:
+    for number in numbers:
         hip_id = f"HIP-{number}"
         directory = data_directory(number, root)
         patients = {}
@@ -35,7 +35,7 @@ def build_manifest(root: Path = ROOT) -> dict:
             installed.setdefault(key, []).append({"hip_id": hip_id, "document_id": document_id})
         providers[hip_id] = patients
     index = root / "care_contexts.json"
-    if index.exists() or any((data_directory(n, root) / "documents.json").exists() for n in HIP_NUMBERS):
+    if index.exists() or any((data_directory(n, root) / "documents.json").exists() for n in numbers):
         contexts = json.loads(index.read_text(encoding="utf-8"))
         if contexts != {"schema_version": 1, "patients": installed}:
             raise ValueError("Care-context directory does not match provider inventories")
@@ -43,4 +43,4 @@ def build_manifest(root: Path = ROOT) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(build_manifest(), indent=2, sort_keys=True))
+    print(json.dumps(build_manifest(dataset_root()), indent=2, sort_keys=True))

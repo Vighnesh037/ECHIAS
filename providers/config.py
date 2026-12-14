@@ -1,11 +1,22 @@
-"""Local provider locations for the ECHIAS demo."""
+"""Operator-configured native provider topology and synthetic data locations."""
 import json
 import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HIP_NUMBERS = (1, 2, 3, 4)
+BUNDLED_HIPS = (1, 2, 3, 4)
+MAX_HIPS = 32
+
+
+def configured_hip_numbers():
+    count = os.getenv("ECHIAS_HIP_COUNT", str(len(BUNDLED_HIPS))).strip()
+    if not re.fullmatch(r"[1-9][0-9]?", count) or int(count) > MAX_HIPS:
+        raise ValueError(f"ECHIAS_HIP_COUNT must be an integer from 1 to {MAX_HIPS}")
+    return tuple(range(1, int(count) + 1))
+
+
+HIP_NUMBERS = configured_hip_numbers()
 HIP_SERVICES = {
     f"HIP-{number}": os.getenv(f"HIP{number}_BASE_URL", f"http://127.0.0.1:{8000 + number}")
     for number in HIP_NUMBERS

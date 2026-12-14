@@ -1,4 +1,4 @@
-"""FastAPI application shared by the four independent HIP processes."""
+"""FastAPI application shared by independent HIP processes."""
 import asyncio
 import json
 import os
@@ -14,7 +14,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from clinical.evidence import objects, source_evidence
 from emergency_tokens import verify_provider_token
 
-from .config import ROOT, data_directory, dataset_root, document_ids
+from .config import HIP_NUMBERS, ROOT, data_directory, dataset_root, document_ids
 
 
 provider_bearer = HTTPBearer(auto_error=False)
@@ -59,6 +59,8 @@ def patient_summary(hip_id, filename, bundle, patient):
 
 
 def create_app(number: int, directory: Path | None = None) -> FastAPI:
+    if type(number) is not int or number not in HIP_NUMBERS:
+        raise ValueError("Provider number is outside the configured topology")
     hip_id = f"HIP-{number}"
     app = FastAPI(title=f"ECHIAS {hip_id} Prototype", version="0.2.0",
                   description="Synthetic FHIR Bundle API with localhost demo latency/outage controls.")

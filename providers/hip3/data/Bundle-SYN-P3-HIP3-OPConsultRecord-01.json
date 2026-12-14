@@ -84,6 +84,17 @@
       "resource": {
         "resourceType": "Observation",
         "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
         "code": {
           "coding": [
             {
@@ -96,6 +107,11 @@
         "subject": {
           "reference": "urn:uuid:496b7b5c-4865-5794-a92a-3e822808cd5c"
         },
+        "performer": [
+          {
+            "reference": "urn:uuid:286a3c04-0619-5f25-b56c-4467cb54cb69"
+          }
+        ],
         "effectiveDateTime": "2026-10-06T10:00:00+05:30",
         "valueQuantity": {
           "value": 73,

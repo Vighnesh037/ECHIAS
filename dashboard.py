@@ -367,22 +367,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-health_cols = st.columns(1 + len(HIPS))
-
-for col, (name, url) in zip(
-    health_cols,
-    [
-        ("ECHIAS API", API),
-        *HIPS.items(),
-    ],
-):
-    status, _ = get_json(f"{url}/health")
-    online = status == 200
-    col.metric(
-        name,
-        "ONLINE" if online else "OFFLINE",
-        delta="Connected" if online else "Check service",
-    )
+services = [("ECHIAS API", API), *HIPS.items()]
+for offset in range(0, len(services), 5):
+    row = services[offset:offset + 5]
+    for col, (name, url) in zip(st.columns(len(row)), row):
+        status, _ = get_json(f"{url}/health")
+        online = status == 200
+        col.metric(name, "ONLINE" if online else "OFFLINE", delta="Connected" if online else "Check service")
 
 
 emergency_dashboard(API, auth_mode=api_info.get("auth_mode", "demo") if isinstance(api_info, dict) else "demo")

@@ -1,6 +1,21 @@
 # ECHIAS
 
-ECHIAS is a local synthetic testbed for retrieving emergency records across four independent healthcare providers.
+ECHIAS is a local synthetic testbed for retrieving emergency records across independent healthcare providers. The bundled demo runs four. The native runtime supports 1–32 providers with matching inventories and care-context links. [Native provider setup](docs/providers.md)
+
+## Open the dashboard
+
+Run these commands from the repository root with Docker running.
+
+```shell
+python -m deployment.setup
+docker compose --env-file .echias_state/compose.env up --build --wait
+```
+
+Open the clinician dashboard at [localhost:8501](http://localhost:8501). Use the requester and approver credentials from the generated `.echias_state/compose.env` in separate browser sessions. The [interactive API docs](http://localhost:8000/docs) let you inspect and call the same endpoints.
+
+For a first case, choose **Request and retrieve → Synthetic fingerprint research**, select **Enrolled synthetic patient** and enter `P5`. Capture and search, then verify with the synthetic birth date `1988-01-15`. Enter the emergency reason and categories, open the case, and give its ID to the approver. Once approved, retrieve the evidence from the requester session.
+
+See the [deployment and smoke test](docs/platform.md) and the [nine-module status and measured results](docs/evaluation.md).
 
 ## Repository layout
 
@@ -19,6 +34,10 @@ clinical/              Scoped evidence extraction and clinical summaries
 fingerprints/          Synthetic fingerprint matching and case-bound API routes
 patients/              Patient registry, access notices and concern review
 ui/                    Dashboard views for emergency access and accountability
+compose.yaml           Start the provisioner, four HIPs, API and dashboard
+deployment/            Local provisioning, health checks, metrics and smoke test
+evaluation/            Isolated regression launcher, research comparisons and results
+docs/                  Operator instructions, validation and experimental findings
 risk/                  Facility review signals, decision history and labeled evaluation
 oidc_login.py          Browser sign-in with OIDC authorization code and PKCE
 oidc/echias-realm.json Optional Keycloak setup for the synthetic demo
@@ -116,8 +135,8 @@ conflict detection. The generation checks compare fixtures and resolve local
 references. Formal FHIR profile and terminology validation is separate.
 
 Run `python -m pytest tests/test_patient_generation.py tests/test_testbed.py` for the generation and local HIP
-checks. For the full live suite, start all five APIs with `ECHIAS_ENABLE_RAW_DEMO=1`
-set in each server terminal, then run `python -m pytest`. Use synthetic data and loopback-only simulator endpoints.
+checks. For the full live suite, run `python -m evaluation.check`.
+It starts its own local API and four HIPs, runs pytest and cleans up their temporary state.
 
 ## Synthetic identity lookup
 
@@ -138,7 +157,7 @@ date check. Ambiguous candidates stay unresolved. The capture expires
 after 90 seconds and is bound to the requester and dataset. Rate limits
 and temporary capture storage apply per API worker. The API accepts
 generated scenarios, so the experiment requires no scanner or real prints.
-Case creation still uses the identifier and birth-date workflow.
+A unique match corroborated by birth date can open a pending case through a short-lived handoff. The identifier and birth-date form is also available. The offline image study and its error rates are documented in [fingerprint research](docs/fingerprint-research.md).
 
 ### Demo clinician authentication
 
@@ -373,8 +392,7 @@ scope requests.
 
 Provider validation checks the FHIR structure and patient references needed
 for scoped projection, then validates the evidence shape at the federation
-boundary. Full conformance against the external FHIR profiles and terminology
-catalogues remains pending.
+boundary. The [dataset validation report](docs/clinical-validation.md) records the separate R4 schema, declared profile and terminology checks.
 
 Run `python benchmark_clinical_safety.py` to reproduce the labeled fixture
 checks for conflicts, repeated evidence, missing-data states, and how many
@@ -459,7 +477,11 @@ python audit_checkpoint.py create --archive $auditArchive --private-key $auditPr
 python audit_checkpoint.py verify --archive $auditArchive --public-key $auditPublic --min-sequence 1
 ```
 
-Keep one archive and key pair per dataset. Give the signer exclusive control
+Give each dataset its own keys and create a separate archive for each stream.
+The default stream covers emergency cases. To anchor discovery history, add
+`--stream discovery` to both `create` and `verify`, point `--archive` to
+a second directory and retain that stream's sequence floor separately.
+Give the signer exclusive control
 of its private key, protect the archive independently of the API, and give the
 verifier a trusted copy of the public key. The local demo relies on the
 operator's filesystem permissions for this separation.
@@ -601,15 +623,28 @@ notice binds that recipient and the patient-visible access summary.
 ## Module 7 risk monitoring and review
 
 Open **Institutional review**, sign in with a facility reviewer credential and
-select **Risk alerts**. The queue reads the facility's verified case histories.
-It shows the account, contributing case references and event times. The
-prototype uses three rolling thresholds per facility and account.
+select **Risk alerts**. The queue reads the facility's verified cases and
+discovery history. It shows the account, event times and contributing cases
+where applicable. Seven rules apply per facility and account.
 
 | Signal | Synthetic threshold |
 | --- | --- |
 | Repeated emergency token denials | 3 denied uses within 10 minutes |
 | Repeated emergency fallback | 2 distinct cases activated within 24 hours |
 | High emergency case volume | 5 distinct original cases opened within 60 minutes |
+| Repeated scope expansion | 3 expansion requests within 30 minutes |
+| Repeated fingerprint candidate search | 5 distinct captures searched or verified within 10 minutes |
+| Outside configured duty hours | First original case opening outside the requester's scheduled UTC hours, grouped within a rolling hour |
+| Repeated cross-facility case lookup | 3 denied lookups of another facility's case detail within 10 minutes |
+
+Duty hours are optional. For a synthetic overnight shift, set
+`ECHIAS_CLINICIAN_1_DUTY_UTC=22:00-06:00` in the API environment or the Compose
+credentials file and restart the API. The opening event records the applicable
+window so an operator can review a legitimate call-in after the schedule changes.
+Cross-facility observations cover authenticated `GET /cases/{case_id}` requests.
+The review stays with the requester's facility and omits the other facility and case ID.
+If the observation write fails, the API logs an operational warning and still
+returns the same generic case-lookup refusal.
 
 Linked scope requests are excluded from the case count. The first crossing
 opens an alert. Continued activity above the threshold keeps that alert's
@@ -622,7 +657,10 @@ A facility reviewer who took no part in the contributing clinical cases can
 validate an alert for follow-up or dismiss it with a reason. Validations can
 be overturned, and dismissed or overturned alerts can be validated on new
 information. Each decision retains its author and reason in the private
-review history. An audit receipt binds the decision to its source case.
+review history. A case-based decision has a receipt in the source case. A pre-case
+fingerprint decision is recorded in the facility discovery chain. Search and
+verification on the same capture count once. This chain holds a pseudonymous
+capture digest and staff attribution. Patient keys and templates are omitted.
 Clinical access continues to use the existing authorization policy.
 
 The reviewer API exposes `GET /review/risk-alerts`, `GET /review/risk-alerts/{id}`
@@ -630,3 +668,5 @@ and `POST /review/risk-alerts/{id}/decisions`. A decision includes the
 current revision, outcome and reason. Run `python -m risk.evaluate` for
 episode-level precision, recall, alert burden and individual results on
 eight labeled synthetic scenarios, including justified surges and missed activity.
+For the five-rule comparison against a statistical model on 1,000 held-out
+synthetic shifts, run `python -m evaluation.risk`.

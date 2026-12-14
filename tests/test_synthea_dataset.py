@@ -19,7 +19,7 @@ def test_generation_publishes_reproducible_isolated_cohorts(tmp_path):
     assert first["synthea_patients"] == 1
     assert first["demo_patients"] == 5
     assert first["synthea_documents_by_hip"] == {"HIP-1": 1, "HIP-2": 1, "HIP-3": 1, "HIP-4": 1}
-    assert first["synthea_clinical_entries"] == 6
+    assert first["synthea_clinical_entries"] == 5
     assert "fault_scenarios.json" not in first["files"]
     registry = json.loads((clean / "patient_registry.json").read_text(encoding="utf-8"))
     assert registry["patients"]["101"]["birth_date"] == "1980-01-01"
