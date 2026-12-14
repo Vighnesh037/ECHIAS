@@ -1,0 +1,111 @@
+{
+  "samples_per_scenario": 5,
+  "cases": 25,
+  "correct_workflows": 25,
+  "correct_decisions": 25,
+  "decision_accuracy": 1.0,
+  "unauthorized_successes": 0,
+  "fallback_activations": 5,
+  "observed_fallback_fraction_of_cases": 0.2,
+  "completed_reviews": 5,
+  "review_completion_fraction": 1.0,
+  "requester_only_counterfactual": {
+    "requests": 25,
+    "grants": 25,
+    "improper_grants": 15,
+    "basis": "Simulated unconditional requester grant on the same scenario labels"
+  },
+  "scenarios": {
+    "independent_approval": {
+      "expected_http": 200,
+      "expected_state": "approved",
+      "cases": 5,
+      "correct": 5,
+      "unauthorized_successes": 0,
+      "tokens_issued": 5
+    },
+    "independent_denial": {
+      "expected_http": 200,
+      "expected_state": "denied",
+      "cases": 5,
+      "correct": 5,
+      "unauthorized_successes": 0,
+      "tokens_issued": 0
+    },
+    "self_approval": {
+      "expected_http": 403,
+      "expected_state": "pending_approval",
+      "cases": 5,
+      "correct": 5,
+      "unauthorized_successes": 0,
+      "tokens_issued": 0
+    },
+    "fallback_without_outage": {
+      "expected_http": 409,
+      "expected_state": "pending_approval",
+      "cases": 5,
+      "correct": 5,
+      "unauthorized_successes": 0,
+      "tokens_issued": 0
+    },
+    "eligible_fallback": {
+      "expected_http": 200,
+      "expected_state": "fallback_active",
+      "cases": 5,
+      "correct": 5,
+      "unauthorized_successes": 0,
+      "tokens_issued": 5
+    }
+  },
+  "latency": {
+    "independent_approval": {
+      "decision_ms": {
+        "p50": 16.19,
+        "p95": 19.56,
+        "p99": 20.0
+      },
+      "successful_issuance_ms": {
+        "p50": 52.56,
+        "p95": 79.1,
+        "p99": 83.38
+      }
+    },
+    "independent_denial": {
+      "decision_ms": {
+        "p50": 16.9,
+        "p95": 20.15,
+        "p99": 20.76
+      },
+      "successful_issuance_ms": null
+    },
+    "self_approval": {
+      "decision_ms": {
+        "p50": 6.29,
+        "p95": 8.02,
+        "p99": 8.15
+      },
+      "successful_issuance_ms": null
+    },
+    "fallback_without_outage": {
+      "decision_ms": {
+        "p50": 17.11,
+        "p95": 18.54,
+        "p99": 18.68
+      },
+      "successful_issuance_ms": null
+    },
+    "eligible_fallback": {
+      "decision_ms": {
+        "p50": 16.43,
+        "p95": 18.34,
+        "p99": 18.46
+      },
+      "successful_issuance_ms": {
+        "p50": 50.27,
+        "p95": 51.85,
+        "p99": 52.16
+      }
+    }
+  },
+  "timing_scope": "In-process FastAPI request time including SQLite. Human response time and HIP retrieval are excluded."
+}

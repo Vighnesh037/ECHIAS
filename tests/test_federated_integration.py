@@ -1,5 +1,6 @@
 
 import json
+import os
 import time
 from pathlib import Path
 
@@ -8,8 +9,12 @@ import pytest
 
 from providers.config import HIP_NUMBERS
 
-ECHIAS = "http://127.0.0.1:8000"
-HIPS = {f"HIP-{n}": f"http://127.0.0.1:{8000 + n}" for n in HIP_NUMBERS}
+def loopback_port(variable, default):
+    return f"http://127.0.0.1:{int(os.getenv(variable, default))}"
+
+
+ECHIAS = loopback_port("ECHIAS_TEST_API_PORT", 8000)
+HIPS = {f"HIP-{n}": loopback_port(f"ECHIAS_TEST_HIP{n}_PORT", 8000 + n) for n in HIP_NUMBERS}
 
 
 

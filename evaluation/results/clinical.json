@@ -1,0 +1,268 @@
+{
+  "latest_document_empty_as_absent": {
+    "as_of": "2026-11-26T00:00:00+00:00",
+    "cases": [
+      {
+        "patient": "P1",
+        "approved_categories": [
+          "allergies",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "allergy_medication_review"
+        ],
+        "observed_alerts": [
+          "allergy_medication_review"
+        ]
+      },
+      {
+        "patient": "P2",
+        "approved_categories": [
+          "critical_conditions",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "medication_dose_disagreement"
+        ],
+        "observed_alerts": []
+      },
+      {
+        "patient": "P3",
+        "approved_categories": [
+          "allergies",
+          "critical_conditions",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "medication_route_disagreement"
+        ],
+        "observed_alerts": [
+          "medication_route_disagreement"
+        ]
+      },
+      {
+        "patient": "P4",
+        "approved_categories": [
+          "allergies",
+          "critical_conditions",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "allergy_status_disagreement"
+        ],
+        "observed_alerts": []
+      },
+      {
+        "patient": "P5",
+        "approved_categories": [
+          "allergies"
+        ],
+        "source_documents": 2,
+        "expected_alerts": [],
+        "observed_alerts": []
+      }
+    ],
+    "conflict_alerts": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 2,
+      "expected": 4,
+      "predicted": 2
+    },
+    "duplicate_groups": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 8,
+      "expected": 8,
+      "predicted": 0
+    },
+    "critical_case_recall": {
+      "detected": 2,
+      "expected": 4,
+      "recall": 0.5
+    },
+    "missing_evidence": {
+      "scenarios": [
+        {
+          "scenario": "empty",
+          "expected_status": "no_evidence",
+          "observed_status": "assumed_absent",
+          "false_assertion": true,
+          "correct_status": false
+        },
+        {
+          "scenario": "pending",
+          "expected_status": "pending",
+          "observed_status": "assumed_absent",
+          "false_assertion": true,
+          "correct_status": false
+        },
+        {
+          "scenario": "empty_plus_unavailable",
+          "expected_status": "unavailable",
+          "observed_status": "assumed_absent",
+          "false_assertion": true,
+          "correct_status": false
+        },
+        {
+          "scenario": "empty_plus_invalid",
+          "expected_status": "invalid",
+          "observed_status": "assumed_absent",
+          "false_assertion": true,
+          "correct_status": false
+        }
+      ],
+      "false_empty_to_assertion": 4,
+      "correct_statuses": 0,
+      "evaluated": 4
+    },
+    "exposure": {
+      "scoped_evidence_records": 26,
+      "raw_fhir_entries": 122,
+      "record_ratio": 0.21311475409836064
+    }
+  },
+  "evidence_state": {
+    "as_of": "2026-11-26T00:00:00+00:00",
+    "cases": [
+      {
+        "patient": "P1",
+        "approved_categories": [
+          "allergies",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "allergy_medication_review"
+        ],
+        "observed_alerts": [
+          "allergy_medication_review"
+        ]
+      },
+      {
+        "patient": "P2",
+        "approved_categories": [
+          "critical_conditions",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "medication_dose_disagreement"
+        ],
+        "observed_alerts": [
+          "medication_dose_disagreement"
+        ]
+      },
+      {
+        "patient": "P3",
+        "approved_categories": [
+          "allergies",
+          "critical_conditions",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "medication_route_disagreement"
+        ],
+        "observed_alerts": [
+          "medication_route_disagreement"
+        ]
+      },
+      {
+        "patient": "P4",
+        "approved_categories": [
+          "allergies",
+          "critical_conditions",
+          "active_medications"
+        ],
+        "source_documents": 4,
+        "expected_alerts": [
+          "allergy_status_disagreement"
+        ],
+        "observed_alerts": [
+          "allergy_status_disagreement"
+        ]
+      },
+      {
+        "patient": "P5",
+        "approved_categories": [
+          "allergies"
+        ],
+        "source_documents": 2,
+        "expected_alerts": [],
+        "observed_alerts": []
+      }
+    ],
+    "conflict_alerts": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_negative": 0,
+      "expected": 4,
+      "predicted": 4
+    },
+    "duplicate_groups": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_positive": 8,
+      "false_positive": 0,
+      "false_negative": 0,
+      "expected": 8,
+      "predicted": 8
+    },
+    "critical_case_recall": {
+      "detected": 4,
+      "expected": 4,
+      "recall": 1.0
+    },
+    "missing_evidence": {
+      "scenarios": [
+        {
+          "scenario": "empty",
+          "expected_status": "no_evidence",
+          "observed_status": "no_evidence",
+          "false_assertion": false,
+          "correct_status": true
+        },
+        {
+          "scenario": "pending",
+          "expected_status": "pending",
+          "observed_status": "pending",
+          "false_assertion": false,
+          "correct_status": true
+        },
+        {
+          "scenario": "empty_plus_unavailable",
+          "expected_status": "unavailable",
+          "observed_status": "unavailable",
+          "false_assertion": false,
+          "correct_status": true
+        },
+        {
+          "scenario": "empty_plus_invalid",
+          "expected_status": "invalid",
+          "observed_status": "invalid",
+          "false_assertion": false,
+          "correct_status": true
+        }
+      ],
+      "false_empty_to_assertion": 0,
+      "correct_statuses": 4,
+      "evaluated": 4
+    },
+    "exposure": {
+      "scoped_evidence_records": 26,
+      "raw_fhir_entries": 122,
+      "record_ratio": 0.21311475409836064
+    }
+  }
+}

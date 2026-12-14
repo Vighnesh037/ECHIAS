@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "unit": "independently generated synthetic shift",
+  "size": {
+    "training": 1200,
+    "development": 400,
+    "held_out": 1000
+  },
+  "events": [
+    "token_use_denied",
+    "fallback_activated",
+    "case_created",
+    "scope_requested",
+    "fingerprint_search"
+  ],
+  "held_out_positive_labels": 176,
+  "held_out_busy_shifts": 261,
+  "model_threshold": 0.49,
+  "hybrid_threshold": 0.49,
+  "held_out_model_brier_score": 0.0657,
+  "rules": {
+    "tp": 115,
+    "fp": 73,
+    "fn": 61,
+    "tn": 751,
+    "precision": 0.6117,
+    "recall": 0.6534,
+    "average_precision": 0.4607,
+    "alerts_per_shift": 0.188,
+    "false_positive_rate_by_workload": {
+      "ordinary": 0.0168,
+      "busy": 0.2775
+    }
+  },
+  "model": {
+    "tp": 122,
+    "fp": 39,
+    "fn": 54,
+    "tn": 785,
+    "precision": 0.7578,
+    "recall": 0.6932,
+    "average_precision": 0.8102,
+    "alerts_per_shift": 0.161,
+    "false_positive_rate_by_workload": {
+      "ordinary": 0.0,
+      "busy": 0.1718
+    }
+  },
+  "rules_or_model": {
+    "tp": 135,
+    "fp": 88,
+    "fn": 41,
+    "tn": 736,
+    "precision": 0.6054,
+    "recall": 0.767,
+    "average_precision": 0.5909,
+    "alerts_per_shift": 0.223,
+    "false_positive_rate_by_workload": {
+      "ordinary": 0.0168,
+      "busy": 0.3436
+    }
+  }
+}

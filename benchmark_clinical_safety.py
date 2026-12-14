@@ -75,7 +75,7 @@ def expected_duplicates(fixtures):
     return labels
 
 
-def missing_evidence_checks(empty_source):
+def missing_evidence_checks(empty_source, summarize=clinical_summary):
     category = "allergies"
     unavailable = {"hip_id": "HIP-3", "status": "unavailable", "evidence": {category: []}}
     invalid = {"hip_id": "HIP-3", "status": "invalid_response", "evidence": {category: []}}
@@ -87,13 +87,13 @@ def missing_evidence_checks(empty_source):
     )
     results = []
     for name, sources, total_sources, expected in scenarios:
-        summary = clinical_summary(sources, [category], total_sources)
+        summary = summarize(sources, [category], total_sources)
         result = summary["categories"][category]
         results.append({
             "scenario": name,
             "expected_status": expected,
             "observed_status": result["status"],
-            "false_assertion": bool(result["groups"] or summary["alerts"] or result["status"] == "returned"),
+            "false_assertion": bool(result["groups"] or summary["alerts"] or result["status"] in {"returned", "assumed_absent"}),
             "correct_status": result["status"] == expected,
         })
     return {
@@ -104,7 +104,7 @@ def missing_evidence_checks(empty_source):
     }
 
 
-def evaluate():
+def evaluate(summarize=clinical_summary):
     fixtures = defaultdict(dict)
     for number, bundle in bundles():
         fixtures[bundle["id"].split("-")[1]][f"HIP-{number}"] = bundle
@@ -132,7 +132,7 @@ def evaluate():
             scoped_records += sum(map(len, source["evidence"].values()))
             sources.append(source)
         scoped_sources[patient] = sources
-        summary = clinical_summary(sources, categories, len(documents))
+        summary = summarize(sources, categories, len(documents))
         kinds = [alert["kind"] for alert in summary["alerts"]]
         predicted_alerts.update((patient, kind) for kind in kinds)
         for category, section in summary["categories"].items():
@@ -159,7 +159,7 @@ def evaluate():
             "detected": detected_cases, "expected": len(critical_cases),
             "recall": detected_cases / len(critical_cases),
         },
-        "missing_evidence": missing_evidence_checks(empty_source),
+        "missing_evidence": missing_evidence_checks(empty_source, summarize),
         "exposure": {
             "scoped_evidence_records": scoped_records, "raw_fhir_entries": raw_entries,
             "record_ratio": scoped_records / raw_entries,

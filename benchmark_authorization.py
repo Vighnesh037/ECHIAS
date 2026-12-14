@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+from pathlib import Path
 from secrets import token_urlsafe
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -110,12 +111,17 @@ def measure(samples):
                 restore_coverage("SYN-FACILITY-1")
             scenarios[name] = row
             timings[name] = {"decision_ms": percentiles(decisions_ms), "successful_issuance_ms": percentiles(issued_ms)}
+    # Offline comparison only. In this hypothetical arm the initiating party
+    # accepts every request. The same scenario labels define improper grants.
+    improper = sum(row["cases"] for row in scenarios.values() if row["expected_state"] not in ACTIVE)
     return {
         "samples_per_scenario": samples, "cases": cases, "correct_workflows": correct,
         "correct_decisions": correct_decisions, "decision_accuracy": correct_decisions / cases,
         "unauthorized_successes": unauthorized,
         "fallback_activations": fallback_uses, "observed_fallback_fraction_of_cases": fallback_uses / cases,
         "completed_reviews": reviews, "review_completion_fraction": reviews / fallback_uses if fallback_uses else None,
+        "requester_only_counterfactual": {"requests": cases, "grants": cases, "improper_grants": improper,
+                                           "basis": "Simulated unconditional requester grant on the same scenario labels"},
         "scenarios": scenarios, "latency": timings,
         "timing_scope": "In-process FastAPI request time including SQLite. Human response time and HIP retrieval are excluded.",
     }
@@ -125,6 +131,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=int, choices=range(1, 101), metavar="1-100", default=5,
                         help="Repetitions per labeled scenario (default 5)")
-    result = measure(parser.parse_args().samples)
-    print(json.dumps(result, indent=2))
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    result = measure(args.samples)
+    report = json.dumps(result, indent=2) + "\n"
+    if args.output:
+        args.output.write_text(report, encoding="utf-8")
+    else:
+        print(report, end="")
     raise SystemExit(0 if result["correct_workflows"] == result["cases"] else 1)

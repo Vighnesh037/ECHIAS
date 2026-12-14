@@ -1,0 +1,16 @@
+{
+  "repetitions": 10,
+  "scripted_checks_passed": {
+    "conflicting_allergy_records": 10,
+    "missing_provider_visible": 10,
+    "older_evidence_visible": 10,
+    "both_conflict_sources_cited": 10,
+    "empty_scope_request_blocked": 10
+  },
+  "failed_checks": 0,
+  "two_renders_ms": {
+    "p50": 405.95,
+    "p95": 1007.95,
+    "p99": 1325.87
+  }
+}
