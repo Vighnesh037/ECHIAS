@@ -1,6 +1,7 @@
 
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from html import escape
 
@@ -199,6 +200,24 @@ def get_json(url, timeout=3):
         return None, {"detail": str(exc)}
 
 
+def service_health(service):
+    name, url = service
+    status, body = get_json(f"{url.rstrip('/')}/health", timeout=1)
+    if status != 200:
+        return name, "OFFLINE", "Check service"
+    if not isinstance(body, dict) or body.get("status") != "healthy":
+        return name, "UNHEALTHY", "Check service"
+    if name in HIPS and body.get("hip_id") != name:
+        return name, "UNHEALTHY", "Check provider URL"
+    simulation = body.get("simulation")
+    if isinstance(simulation, dict) and simulation.get("outage_enabled") is True:
+        return name, "OUTAGE", "Simulated outage"
+    incomplete = body.get("loaded_patient_bundles") != body.get("expected_patient_bundles")
+    if body.get("invalid_document_count") or incomplete:
+        return name, "DEGRADED", "Incomplete records"
+    return name, "ONLINE", "Connected"
+
+
 def post(url, timeout=4, *, token=None):
     headers = {"Authorization": f"Bearer {token}"} if token else None
     try:
@@ -368,12 +387,12 @@ st.markdown(
 )
 
 services = [("ECHIAS API", API), *HIPS.items()]
-for offset in range(0, len(services), 5):
-    row = services[offset:offset + 5]
-    for col, (name, url) in zip(st.columns(len(row)), row):
-        status, _ = get_json(f"{url}/health")
-        online = status == 200
-        col.metric(name, "ONLINE" if online else "OFFLINE", delta="Connected" if online else "Check service")
+with ThreadPoolExecutor(max_workers=8) as pool:
+    health = list(pool.map(service_health, services))
+for offset in range(0, len(health), 5):
+    row = health[offset:offset + 5]
+    for col, (name, state, detail) in zip(st.columns(len(row)), row):
+        col.metric(name, state, delta=detail, delta_color="normal" if state == "ONLINE" else "off")
 
 
 emergency_dashboard(API, auth_mode=api_info.get("auth_mode", "demo") if isinstance(api_info, dict) else "demo")

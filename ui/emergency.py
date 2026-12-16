@@ -305,6 +305,19 @@ def reset_fingerprint_panel():
     st.session_state.pop("fingerprint_search", None)
 
 
+def reset_requester(had_credential):
+    reset_fingerprint_panel()
+    if not had_credential:
+        return
+    st.session_state.pop("new_case_id", None)
+    st.session_state.pop("emergency_requester_case_id", None)
+
+
+def select_opened_case(case_id):
+    st.session_state["new_case_id"] = case_id
+    st.session_state["emergency_requester_case_id"] = case_id
+
+
 def fingerprint_panel(api, credential):
     with st.expander("Synthetic fingerprint research"):
         st.caption("Generate a synthetic sample to look for patient candidates. Record access requires the emergency case workflow.")
@@ -312,8 +325,11 @@ def fingerprint_panel(api, credential):
             st.info("Enter your clinician credential to use fingerprint research.")
             return
 
-        scenario = st.selectbox("Sample scenario", list(FINGERPRINT_SCENARIOS), format_func=FINGERPRINT_SCENARIOS.__getitem__)
-        patient_key = st.text_input("Synthetic sample patient key", placeholder="P5", max_chars=5) if scenario == "enrolled" else ""
+        scenario = st.selectbox("Sample scenario", list(FINGERPRINT_SCENARIOS),
+                                format_func=FINGERPRINT_SCENARIOS.__getitem__, on_change=reset_fingerprint_panel)
+        if scenario == "enrolled":
+            patient_key = st.text_input("Synthetic sample patient key", placeholder="P5", max_chars=5,
+                                        on_change=reset_fingerprint_panel)
         path = "/identity/fingerprint"
         if st.button("Capture and search"):
             reset_fingerprint_panel()
@@ -358,26 +374,32 @@ def fingerprint_panel(api, credential):
         if status != "candidate_found" or len(candidates) != 1:
             return
 
-        with st.form(f"fingerprint_verify_{search['capture_id']}"):
-            birth_date = st.date_input("Birth date for corroboration (optional)", value=None, min_value=date(1900, 1, 1))
-            if st.form_submit_button("Verify candidate"):
-                payload = {"capture_id": search["capture_id"], "patient_key": candidates[0]}
-                if birth_date is not None:
-                    payload["birth_date"] = birth_date.isoformat()
-                    payload["purpose"] = "emergency_care"
-                ok, verification = call(api, "POST", path + "/verify", credential, payload=payload)
-                if ok:
-                    search["verification"] = verification
-                else:
-                    search["verification"] = None
-                    st.error(verification)
-
+        st.caption("A matching birth date is required to open an emergency case.")
+        birth_date = st.date_input(
+            "Birth date for corroboration (optional)", value=None, min_value=date(1900, 1, 1),
+            key=f"fingerprint_dob_{search['capture_id']}",
+        )
+        if birth_date != search.get("birth_date"):
+            search["birth_date"] = birth_date
+            search["verification"] = None
+        if st.button("Verify candidate", key=f"fingerprint_verify_{search['capture_id']}"):
+            payload = {"capture_id": search["capture_id"], "patient_key": candidates[0]}
+            if birth_date is not None:
+                payload["birth_date"] = birth_date.isoformat()
+                payload["purpose"] = "emergency_care"
+            ok, verification = call(api, "POST", path + "/verify", credential, payload=payload)
+            if ok:
+                search["verification"] = verification
+            else:
+                search["verification"] = None
+                st.error(verification)
         if verification := search["verification"]:
             if verification["status"] == "candidate_supported":
                 if verification["birth_date_corroborated"]:
                     st.success("The synthetic sample and birth date support this candidate.")
                     if verification.get("case_handoff"):
                         with st.form(f"fingerprint_case_{search['capture_id']}"):
+                            st.write(f"Verified patient: {candidates[0]}")
                             reason = st.text_area("Emergency reason for this candidate", max_chars=500)
                             categories = st.multiselect("Requested evidence for this candidate", list(CATEGORIES),
                                                         default=["allergies"], format_func=CATEGORIES.__getitem__)
@@ -389,8 +411,9 @@ def fingerprint_panel(api, credential):
                                                     payload={"case_handoff": verification["case_handoff"],
                                                              "reason": reason.strip(), "categories": categories})
                                     if ok:
-                                        st.session_state["new_case_id"] = case["case_id"]
-                                        st.success("Opened case · " + case["case_id"])
+                                        select_opened_case(case["case_id"])
+                                        reset_fingerprint_panel()
+                                        st.rerun()
                                     else:
                                         st.error(case)
                 else:
@@ -404,7 +427,10 @@ def dashboard(api, auth_mode="demo"):
     requester, approver = st.tabs(["Request and retrieve", "Review and approve"])
     with requester:
         clinician_label = "Clinician access token" if auth_mode == "oidc" else "Clinician token"
-        clinician = st.text_input(clinician_label, type="password", key="emergency_clinician", on_change=reset_fingerprint_panel)
+        clinician = st.text_input(
+            clinician_label, type="password", key="emergency_clinician", on_change=reset_requester,
+            args=(bool(st.session_state.get("emergency_clinician")),),
+        )
         with st.form("new_emergency_case"):
             identifier = st.text_input("Synthetic patient identifier", placeholder="00-0000-0000-0005")
             birth_date = st.date_input("Birth date", value=None, min_value=date(1900, 1, 1))
@@ -420,7 +446,7 @@ def dashboard(api, auth_mode="demo"):
                         "reason": reason, "categories": categories,
                     })
                     if ok:
-                        st.session_state["new_case_id"] = result["case_id"]
+                        select_opened_case(result["case_id"])
                         st.success("Case opened and awaiting independent approval.")
                     else:
                         st.error(result)
@@ -451,6 +477,8 @@ def review_case(api, credential, role):
     if not credential.strip():
         return
 
+    if role == "requester":
+        st.button("Refresh case status")
     base = f"/cases/{case_id}"
     ok, case = call(api, "GET", base, credential)
     if not ok:

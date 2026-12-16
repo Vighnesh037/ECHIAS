@@ -13,7 +13,7 @@ docker compose --env-file .echias_state/compose.env up --build --wait
 
 Open the clinician dashboard at [localhost:8501](http://localhost:8501). Use the requester and approver credentials from the generated `.echias_state/compose.env` in separate browser sessions. The [interactive API docs](http://localhost:8000/docs) let you inspect and call the same endpoints.
 
-For a first case, choose **Request and retrieve → Synthetic fingerprint research**, select **Enrolled synthetic patient** and enter `P5`. Capture and search, then verify with the synthetic birth date `1988-01-15`. Enter the emergency reason and categories, open the case, and give its ID to the approver. Once approved, retrieve the evidence from the requester session.
+For a first case, choose **Request and retrieve → Synthetic fingerprint research**, select **Enrolled synthetic patient** and enter `P5`. Capture and search, then verify with the synthetic birth date `1988-01-15`. Enter the emergency reason and categories, open the case, and give its ID to the approver. Changing the sample or scenario requires a new capture. Changing the birth date requires fresh verification. After approval, click **Refresh case status** in the requester session to retrieve evidence.
 
 See the [deployment and smoke test](docs/platform.md) and the [nine-module status and measured results](docs/evaluation.md).
 
@@ -252,7 +252,8 @@ and starting the services to use a different state directory.
    matching birth date, reason, and requested categories. P1 uses identifier
    `00-0000-0000-0001` and birth date `1974-03-15`.
 2. Copy the case ID into **Review and approve**. Submit an independent decision.
-3. Return to **Request and retrieve** and enter the case ID. Select **Retrieve
+3. Return to **Request and retrieve**. The new case ID is selected automatically.
+   Click **Refresh case status** after approval. Select **Retrieve
    approved evidence** to obtain a one-use token and retrieve the approved
    categories. You can also view audit history or revoke the case.
 

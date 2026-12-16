@@ -95,24 +95,66 @@ def test_stale_handoff_and_failed_case_write(client, monkeypatch):
     assert open_case(client, handle).status_code == 404
 
 
-def test_dashboard_opens_pending_case_for_corroborated_candidate(client, monkeypatch):
+def labeled(widgets, label):
+    return next(widget for widget in widgets if widget.label == label)
+
+
+@pytest.fixture
+def verified_screen(client, monkeypatch):
     def local_api(api, method, path, credential, *, payload=None):
         response = client.request(method, path, json=payload, headers=auth(credential))
         return response.is_success, response.json() if response.is_success else response.json()["detail"]
 
-    def labeled(widgets, label):
-        return next(widget for widget in widgets if widget.label == label)
-
     monkeypatch.setattr(emergency, "call", local_api)
     screen = AppTest.from_string(
-        "from ui.emergency import fingerprint_panel\nfingerprint_panel('http://testserver', 'requester')"
+        "from ui.emergency import dashboard\ndashboard('http://testserver')",
+        default_timeout=10,
     ).run()
+    screen.text_input(key="emergency_clinician").input("requester").run()
     labeled(screen.text_input, "Synthetic sample patient key").input("P5")
     labeled(screen.button, "Capture and search").click().run()
     labeled(screen.date_input, "Birth date for corroboration (optional)").set_value(date(1988, 1, 15))
     labeled(screen.button, "Verify candidate").click().run()
+    assert not screen.exception and not screen.error
+    assert any(item.value == "Verified patient: P5" for item in screen.markdown)
+    return screen
+
+
+@pytest.mark.parametrize("change", ["patient", "scenario"])
+def test_changing_sample_discards_verified_case_action(verified_screen, change):
+    screen = verified_screen
+    if change == "patient":
+        labeled(screen.text_input, "Synthetic sample patient key").input("P1").run()
+    else:
+        labeled(screen.selectbox, "Sample scenario").select("unknown").run()
+    assert not screen.exception
+    assert "fingerprint_search" not in screen.session_state
+    assert not any(button.label in {"Verify candidate", "Open case for verified candidate"} for button in screen.button)
+
+
+def test_changing_birth_date_requires_new_verification(verified_screen):
+    screen = verified_screen
+    labeled(screen.date_input, "Birth date for corroboration (optional)").set_value(date(1988, 1, 16)).run()
+    assert not screen.exception
+    assert "Verify candidate" in [button.label for button in screen.button]
+    assert "Open case for verified candidate" not in [button.label for button in screen.button]
+
+
+def test_dashboard_opens_pending_case_for_corroborated_candidate(client, verified_screen):
+    screen = verified_screen
     labeled(screen.text_area, "Emergency reason for this candidate").input(CASE["reason"])
     labeled(screen.button, "Open case for verified candidate").click().run()
     assert not screen.error and not screen.exception
+    assert "fingerprint_search" not in screen.session_state
+    assert screen.session_state["emergency_requester_case_id"] == screen.session_state["new_case_id"]
     case = client.get("/cases/" + screen.session_state["new_case_id"], headers=auth("requester")).json()
     assert (case["patient_key"], case["status"]) == ("P5", "pending_approval")
+    assert "Retrieve approved evidence" not in [button.label for button in screen.button]
+    path = "/cases/" + case["case_id"] + "/approval"
+    assert client.post(path, json=DECISION, headers=auth("approver")).is_success
+    labeled(screen.button, "Refresh case status").click().run()
+    assert "Retrieve approved evidence" in [button.label for button in screen.button]
+    screen.text_input(key="emergency_clinician").input("outside").run()
+    assert not screen.exception and not screen.error
+    assert "new_case_id" not in screen.session_state
+    assert screen.text_input(key="emergency_requester_case_id").value == ""

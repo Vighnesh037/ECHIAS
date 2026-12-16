@@ -24,6 +24,8 @@ The real authorization API produced the expected decision and token outcome in 2
 
 ## Time to first visible evidence
 
+The federation command writes the report and exits with a failure if any trial lacks visible allergy evidence, expected provider outcomes or audit coverage. P1 has allergy evidence at HIP-1 and HIP-2. During the HIP-2 outage, HIP-1 must still supply evidence and the other two providers must respond successfully.
+
 Each arm used the same synthetic P1 allergy request, four live HTTP providers, five batches and three concurrent cases per batch. The measured interval starts at the authorized retrieval request and ends when a nonempty approved category reaches the client. Case creation, approval and token issuance have separate timings. The sequential service allowed one active provider request across concurrent cases. The other two allowed four. Arm order was randomized within batches.
 
 | Provider condition | Sequential median | Parallel wait-for-all median | Progressive median | Answering providers |
@@ -60,7 +62,7 @@ The offline HL7 validator returned zero errors and 7,035 warnings on the 332-doc
 
 ## Reproduce
 
-Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers. The recorded full run passed 294 tests in 179 seconds and emitted one Starlette test-client deprecation warning.
+Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers. The recorded full run passed 306 tests in 154 seconds and emitted one Starlette test-client deprecation warning.
 
 ```shell
 python -m evaluation.check

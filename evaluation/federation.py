@@ -21,6 +21,7 @@ SCENARIOS = {"healthy": ((0, 0, 0, 0), ()), "staggered": ((20, 220, 100, 160), (
              "partial_outage": ((20, 220, 100, 160), (2,))}
 CASE = {"identifier": "00-0000-0000-0001", "birth_date": "1974-03-15",
         "categories": ["allergies"], "reason": "Controlled synthetic retrieval evaluation"}
+P1_ALLERGY_HIPS = {"HIP-1", "HIP-2"}
 
 
 def prepare(client, requester, approver):
@@ -36,7 +37,28 @@ def prepare(client, requester, approver):
                          "issuance_ms": (perf_counter() - approved) * 1000}
 
 
-def retrieval(client, requester, trial, arm):
+def allergy_hips(payload):
+    return {source["hip_id"] for source in payload["sources"] if source["evidence"].get("allergies")}
+
+
+def matches_scenario(terminal, scenario):
+    delays, offline = SCENARIOS[scenario]
+    expected = {f"HIP-{n}" for n in range(1, len(delays) + 1)}
+    unavailable = {f"HIP-{n}" for n in offline}
+    sources = terminal["sources"]
+    successful = {s["hip_id"] for s in sources if s["status"] == "success"}
+    failed = {s["hip_id"] for s in sources if s["status"] in {"unavailable", "circuit_open"}}
+    return (
+        terminal["status"] == ("partial" if offline else "complete")
+        and terminal["total_sources"] == len(sources) == len(expected)
+        and terminal["successful_sources"] == len(successful)
+        and successful == expected - unavailable
+        and failed == unavailable
+        and allergy_hips(terminal) == P1_ALLERGY_HIPS - unavailable
+    )
+
+
+def retrieval(client, requester, trial, arm, scenario):
     path, token, timings = trial
     headers = {**requester, "X-ECHIAS-EOT": token}
     started = perf_counter()
@@ -50,7 +72,7 @@ def retrieval(client, requester, trial, arm):
                 if frame["event"] == "error":
                     raise RuntimeError("The measured stream ended with an error")
                 payload = frame["data"]
-                if first is None and any(any(s["evidence"].values()) for s in payload["sources"]):
+                if first is None and allergy_hips(payload):
                     first = (perf_counter() - started) * 1000
                 if frame["event"] == "complete":
                     terminal = payload
@@ -62,7 +84,7 @@ def retrieval(client, requester, trial, arm):
             terminal = response.json()["detail"]
         else:
             terminal = response.raise_for_status().json()
-        if any(any(s["evidence"].values()) for s in terminal["sources"]):
+        if allergy_hips(terminal):
             first = (perf_counter() - started) * 1000
     elapsed = (perf_counter() - started) * 1000
     history = client.get(path + "/audit-history", headers=requester).raise_for_status().json()
@@ -75,15 +97,18 @@ def retrieval(client, requester, trial, arm):
     return {**{k: round(v, 2) for k, v in timings.items()}, "first_visible_ms": round(first, 2) if first is not None else None,
             "completion_ms": round(elapsed, 2), "successes": terminal["successful_sources"],
             "total_sources": terminal["total_sources"], "requests": terminal["provider_requests"],
-            "audit_covered": covered, "status": terminal["status"]}
+            "audit_covered": covered, "status": terminal["status"],
+            "scenario_matched": matches_scenario(terminal, scenario)}
 
 
 def summarize(rows):
     available = [r["first_visible_ms"] for r in rows if r["first_visible_ms"] is not None]
     return {"cases": len(rows), "useful_cases": len(available), "first_visible_ms": percentiles(available),
             "completion_ms": percentiles([r["completion_ms"] for r in rows]),
-            "mean_source_completeness": fmean(r["successes"] / r["total_sources"] for r in rows),
+            "mean_source_completeness": fmean(r["successes"] / r["total_sources"] if r["total_sources"] else 0
+                                              for r in rows),
             "mean_provider_requests": fmean(r["requests"] for r in rows),
+            "scenario_matched_cases": sum(r["scenario_matched"] for r in rows),
             "audit_covered_cases": sum(r["audit_covered"] for r in rows)}
 
 
@@ -120,7 +145,7 @@ def run(batches, concurrency, seed):
                         for arm in rng.sample(ARMS, len(ARMS)):
                             client = clients[arm]
                             prepared = [prepare(client, requester, approver) for _ in range(concurrency)]
-                            jobs = [pool.submit(retrieval, client, requester, trial, arm) for trial in prepared]
+                            jobs = [pool.submit(retrieval, client, requester, trial, arm, name) for trial in prepared]
                             runs[arm].extend(dict(batch=batch + 1, **j.result()) for j in jobs)
                 comparisons = {}
                 for baseline in ARMS[:2]:
@@ -150,8 +175,15 @@ def main():
         args.output.write_text(result, encoding="utf-8")
     else:
         print(result, end="")
-    return int(any(arm["audit_covered_cases"] != arm["cases"] for scenario in report["scenarios"].values()
-                   for arm in scenario["summary"].values()))
+    expected = args.batches * args.concurrency
+    counts = ("cases", "useful_cases", "scenario_matched_cases", "audit_covered_cases")
+    for name in SCENARIOS:
+        summary = report["scenarios"].get(name, {}).get("summary", {})
+        for arm in ARMS:
+            results = summary.get(arm, {})
+            if any(results.get(key) != expected for key in counts):
+                return 1
+    return 0
 
 
 if __name__ == "__main__":
