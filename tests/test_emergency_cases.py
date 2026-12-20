@@ -49,3 +49,25 @@ def test_case_requires_corroborated_identity_and_allowed_categories(client):
                     {**CASE, "categories": ["full_history"]}):
         assert client.post("/emergency-cases", json=payload, headers=auth("requester")).status_code == 422
     assert client.post("/emergency-cases", json=CASE, headers=auth("approver")).status_code == 403
+
+
+def test_pending_queue_is_private_ordered_and_tracks_decisions(client, monkeypatch):
+    monkeypatch.setenv("ECHIAS_APPROVER_2_TOKEN", "other-approver")
+    first, second, remote = [
+        client.post("/emergency-cases", json=CASE, headers=auth(token)).json()
+        for token in ("requester", "requester", "outside")
+    ]
+    path = "/pending-approvals"
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers=auth("requester")).status_code == 403
+    queue = client.get(path, headers=auth("approver"))
+    assert queue.headers["cache-control"] == "no-store"
+    assert queue.json()["requests"] == [
+        {key: case[key] for key in ("case_id", "requester_id", "created_at")} for case in (first, second)
+    ]
+    other = client.get(path, headers=auth("other-approver")).json()["requests"]
+    assert [item["case_id"] for item in other] == [remote["case_id"]]
+    assert client.post(f"/cases/{first['case_id']}/approval", json=DECISION, headers=auth("approver")).is_success
+    assert client.post(f"/cases/{second['case_id']}/revoke", json={"reason": "No longer needed"},
+                       headers=auth("requester")).is_success
+    assert client.get(path, headers=auth("approver")).json() == {"requests": []}

@@ -13,7 +13,9 @@ docker compose --env-file .echias_state/compose.env up --build --wait
 
 Open the clinician dashboard at [localhost:8501](http://localhost:8501). Use the requester and approver credentials from the generated `.echias_state/compose.env` in separate browser sessions. The [interactive API docs](http://localhost:8000/docs) let you inspect and call the same endpoints.
 
-For a first case, choose **Request and retrieve → Synthetic fingerprint research**, select **Enrolled synthetic patient** and enter `P5`. Capture and search, then verify with the synthetic birth date `1988-01-15`. Enter the emergency reason and categories, open the case, and give its ID to the approver. Changing the sample or scenario requires a new capture. Changing the birth date requires fresh verification. After approval, click **Refresh case status** in the requester session to retrieve evidence.
+For a first case, choose **Request and retrieve → Synthetic fingerprint research**, select **Enrolled synthetic patient** and enter `P5`. Capture and search, then verify with the synthetic birth date `1988-01-15`. Changing the sample or scenario requires a new capture. Changing the birth date requires fresh verification.
+
+Enter the emergency reason and categories, then open the case. In the approver session, choose **Review and approve → Pending request** and check the patient, requester, requested categories and reason. After independent approval, click **Refresh case status** in the requester session to retrieve evidence.
 
 See the [deployment and smoke test](docs/platform.md) and the [nine-module status and measured results](docs/evaluation.md).
 
@@ -251,11 +253,18 @@ and starting the services to use a different state directory.
 1. In **Request and retrieve**, open a case with a synthetic identifier,
    matching birth date, reason, and requested categories. P1 uses identifier
    `00-0000-0000-0001` and birth date `1974-03-15`.
-2. Copy the case ID into **Review and approve**. Submit an independent decision.
+2. In **Review and approve**, select the matching **Pending request** or enter
+   its case ID. Check the requester, patient and scope. Choose **Approved** or
+   **Denied**, enter the justification and select **Submit decision**.
 3. Return to **Request and retrieve**. The new case ID is selected automatically.
    Click **Refresh case status** after approval. Select **Retrieve
    approved evidence** to obtain a one-use token and retrieve the approved
    categories. You can also view audit history or revoke the case.
+
+The approver queue at `GET /pending-approvals` lists the facility's pending
+requests oldest first. It returns only case IDs, requester IDs and creation
+times. The approver opens a case to see the details. **Sign out** clears the
+current role's credential, selected case and drafts in the dashboard.
 
 For API testing, the steps use `POST /emergency-cases`,
 `POST /cases/{case_id}/approval`, `POST /cases/{case_id}/eot`, and
@@ -446,13 +455,11 @@ duplicate and conflicting evidence, stale data, a deliberately wrong-patient
 resource, missing evidence, and simulated provider failures. The answer key
 and pseudonymous evaluation IDs stay outside the API and dashboard responses.
 
-In the verified 100-patient run, two independent builds produced identical
-manifests. Synthea contributed 314 provider documents and 3,336 clinical
-entries. The clean and fault datasets each contained 332 documents with the
-reference fixtures included. Both passed the official [FHIR R4 JSON Schema
-checks](https://hl7.org/fhir/R4/downloads.html#downloads). The intentionally
-wrong-patient reference in the fault dataset was quarantined by the live
-projection checks.
+In the verified mapping v3 run, 100 Synthea patients contributed 314 provider
+documents and 3,326 clinical entries. The clean dataset contained 332 documents
+including the reference fixtures. All passed offline schema and profile checks.
+The fault overlay includes a wrong-patient reference that the live projection
+checks quarantine. [Validation details](docs/clinical-validation.md)
 
 ## Module 6 audit checkpoints
 

@@ -36,6 +36,18 @@ Each arm used the same synthetic P1 allergy request, four live HTTP providers, f
 
 All 135 retrievals returned evidence and had a matching start, finish and provider outcome in a verified case audit chain. The paired-batch estimate for progressive delivery versus parallel wait-for-all was a 212 ms saving during the outage, with a bootstrap 95% interval of 79–329 ms. The corresponding intervals crossed zero in both other conditions. Five loopback batches give limited precision. The experiment measures first visible evidence, and clinical sufficiency still requires human judgment. [Trials, percentiles and paired estimates](../evaluation/results/federation.json)
 
+### Eight concurrent cases
+
+Run `python -m evaluation.federation --batches 2 --concurrency 8 --seed 42` to repeat this load test. Each run used 144 authorized requests across three delivery modes and three provider conditions. At revision `bda5901`, 120 requests returned visible allergy evidence and 111 matched all expected provider outcomes. After reusing the validated signing key and the scoped clients' TLS trust context, all 144 returned evidence and matched their expected outcomes. Both runs verified 144 audit histories.
+
+| Progressive retrieval | Earlier cases with evidence | Earlier median | Updated cases with evidence | Updated median |
+| --- | ---: | ---: | ---: | ---: |
+| Healthy | 16/16 | 3,841 ms | 16/16 | 402 ms |
+| Staggered | 13/16 | 3,883 ms | 16/16 | 596 ms |
+| HIP-2 offline | 16/16 | 4,861 ms | 16/16 | 493 ms |
+
+Medians count only requests that returned evidence. These two loopback batches per condition describe one Windows host. Host load can affect both timing and how many providers answer within the five-second deadline.
+
 ## Clinical safety, audit and review burden
 
 The latest-document comparator retained one provider document per category, interpreted empty as absence and used the same conflict logic on the retained evidence. It found two of four labelled conflicts and zero of eight cross-source duplicate groups. It made an unsupported absence assertion in each of four missing-evidence scenarios. The evidence-state pipeline found all four conflicts and eight duplicate groups, with zero such assertions. Across the five labelled patients the scoped response contained 26 evidence records from 122 raw FHIR entries. This counts records, not bytes or clinical value. [Clinical results](../evaluation/results/clinical.json)
@@ -54,15 +66,17 @@ The count rules flagged 27.75% of benign busy shifts and 1.68% of benign ordinar
 
 ## Dashboard checks and remaining validation
 
-Ten scripted Streamlit sessions presented the P4 allergy disagreement with one provider unavailable and a fixed date that made the records stale. All 50 checks passed for the conflict warning, missing provider, older evidence, both source citations and refusal to submit an empty expansion request. Median time for two scripted renders was 406 ms, with p95 of 1,008 ms. Human recognition time, accessibility with assistive technology and decision error rates require a participant study. A consented study could use these same five tasks and record time and errors per task. [Scripted results](../evaluation/results/dashboard.json)
+Ten scripted Streamlit sessions presented the P4 allergy disagreement with one provider unavailable and a fixed date that made the records stale. All 50 checks passed for the conflict warning, missing provider, older evidence, both source citations and refusal to submit an empty expansion request. Median time for two scripted renders was 253 ms, with p95 of 983 ms. [Scripted results](../evaluation/results/dashboard.json)
+
+Two isolated headless Chrome sessions exercised a P5 identifier request against the Compose stack. The reviewer selected the pending request, submitted an empty decision to verify rejection, and approved the case with a justification. The requester refreshed the status, retrieved records from both linked providers, revoked access and signed out. Both sessions cleared their case IDs. The requester form also cleared the identifier, birth date and reason. A keyboard check reached the approver credential after tab selection. The signed-out form fit a 1,440-pixel desktop viewport and a 390-pixel emulated phone viewport without horizontal scrolling. Human recognition time, assistive technology access and decision error rates still require participant evaluation.
 
 The Compose smoke test corroborated a fingerprint candidate by birth date, opened the pending case, verified the pre-approval refusal, and retrieved approved evidence from all four providers. A separate native integration test used HIP-12 as the only linked provider for a patient. [Deployment smoke test](platform.md) · [Native topology tests](../tests/test_native_topology.py)
 
-The offline HL7 validator returned zero errors and 7,035 warnings on the 332-document cohort of 105 synthetic patients. The warnings concerned narrative, performer and terminology checks. Remote terminology validation, institutional deployment, sensor performance and real clinical use remain unverified. [FHIR validation scope](clinical-validation.md) · [Validator results](../evaluation/results/fhir-validation.json)
+The offline HL7 validator returned zero errors and 3,770 warnings on the 332-document cohort of 105 synthetic patients. Generating resource narratives resolved 3,265 warnings. The remaining checks concern reference narratives, missing observation performers and terminology. Remote terminology validation, institutional deployment, sensor performance and real clinical use remain unverified. [FHIR validation scope](clinical-validation.md) · [Validator results](../evaluation/results/fhir-validation.json)
 
 ## Reproduce
 
-Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers. The recorded full run passed 306 tests in 154 seconds and emitted one Starlette test-client deprecation warning.
+Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers. The recorded full run passed 312 tests in 141 seconds and emitted one Starlette test-client deprecation warning.
 
 ```shell
 python -m evaluation.check

@@ -174,11 +174,22 @@ router.add_api_route("/emergency-cases/from-fingerprint", create_fingerprint_cas
 
 
 @router.get("/cases/{case_id}")
-def get_case(case_id: UUID, clinician: Clinician = Depends(require_clinician)):
+def get_case(case_id: UUID, response: Response, clinician: Clinician = Depends(require_clinician)):
+    response.headers["Cache-Control"] = "no-store"
     with transaction() as db:
         case = load_case(db, case_id)
         if case is None or case["facility_id"] == clinician.facility_id:
-            return visible_record(case, clinician)
+            case = visible_record(case, clinician)
+            now = int(time())
+            if case["status"] == "approved" and not access_deadline(db, case, now):
+                case["access_inactive_reason"] = (
+                    "approval_expired" if case.get("approved_until", 0) <= now else "parent_inactive"
+                )
+            elif case["status"] == "pending_approval" and case.get("parent_case_id"):
+                parent = load_case(db, case["parent_case_id"])
+                if not parent or not approval_deadline(db, parent, now):
+                    case["access_inactive_reason"] = "parent_inactive"
+            return case
     # The caller and the caller's reviewers must never receive foreign case identifiers.
     try:
         with transaction(write=True) as db:
@@ -186,6 +197,24 @@ def get_case(case_id: UUID, clinician: Clinician = Depends(require_clinician)):
     except HTTPException:
         logging.getLogger(__name__).warning("Unable to record a denied cross-facility case lookup")
     raise HTTPException(404, detail="Case not found")
+
+
+@router.get("/pending-approvals")
+def pending_approvals(response: Response, clinician: Clinician = Depends(require_clinician)):
+    if not clinician.can_approve:
+        raise HTTPException(403, detail="An independent facility approver is required")
+    response.headers["Cache-Control"] = "no-store"
+    with transaction() as db:
+        rows = db.execute("""
+            SELECT id AS case_id, json_extract(body, '$.requester_id') AS requester_id,
+                   json_extract(body, '$.created_at') AS created_at
+            FROM cases
+            WHERE json_extract(body, '$.facility_id') = ?
+              AND json_extract(body, '$.status') = 'pending_approval'
+              AND json_extract(body, '$.requester_id') != ?
+            ORDER BY created_at, rowid
+        """, (clinician.facility_id, clinician.clinician_id))
+        return {"requests": [dict(row) for row in rows]}
 
 
 @router.post("/cases/{case_id}/scope", status_code=201)

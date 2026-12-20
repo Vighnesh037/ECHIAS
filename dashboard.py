@@ -14,9 +14,9 @@ from providers.config import HIP_SERVICES as HIPS
 
 st.set_page_config(
     page_title="ECHIAS | Emergency Clinical Access",
-    page_icon="🏥",
+    page_icon=":material/health_and_safety:",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 API = os.getenv("ECHIAS_API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -36,39 +36,43 @@ if view != "clinician":
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-
-.stApp {
-    background: linear-gradient(180deg, #edf4f8, #f7f9fc 45%, #edf3f8);
-    color: #162b43;
-    font-family: 'DM Sans', sans-serif;
-}
-[data-testid="stHeader"] { background: rgba(237,244,248,.94); }
+[data-testid="stMainBlockContainer"] { padding-top: 4.3rem; max-width: 90rem; }
 [data-testid="stSidebar"] {
     background: #10243a;
     border-right: 1px solid #233e58;
 }
-[data-testid="stSidebar"] * { color: #eaf3fa !important; }
-[data-testid="stSidebar"] input,
-[data-testid="stSidebar"] [data-baseweb="select"] > div {
-    background: #1c344c !important;
-    border-color: #38536c !important;
+[data-testid="stSidebar"] :is(label, [data-testid="stCaptionContainer"], [data-testid="stSlider"]) p {
+    color: #d7e8f1;
 }
-h1, h2, h3 {
-    font-family: 'Manrope', sans-serif !important;
-    color: #142c44 !important;
+[data-testid="stSidebar"] [data-testid="stSliderThumbValue"] p { color: #9ce7df; }
+[data-testid="stSidebar"] button[kind="secondary"] {
+    background: #1c344c;
+    border: 1px solid #52728d;
+    color: #f4fbff;
 }
+[data-testid="stSidebar"] button[kind="secondary"]:disabled { color: #b4c8d8; }
+[data-testid="stSidebar"] [data-testid="stLinkButton"] a {
+    justify-content: flex-start;
+    border: 1px solid #38536c;
+    background-color: #1c344c;
+    color: #f4fbff;
+    padding: .65rem .8rem;
+}
+[data-testid="stSidebar"] [data-testid="stLinkButton"] a:hover { background: #26526a; }
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3 { color: white !important; }
 
 .hero {
-    background: linear-gradient(115deg, #10243a, #17445b 58%, #0d766e);
+    background: linear-gradient(105deg, #10243a, #17445b 64%, #086b66);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.2rem;
+    align-items: center;
     color: white;
-    padding: 1.6rem 1.8rem;
-    border-radius: 20px;
-    box-shadow: 0 12px 30px rgba(16,36,58,.14);
-    margin-bottom: 1.15rem;
+    padding: 1.1rem 1.4rem;
+    border-radius: 14px;
+    margin-bottom: .75rem;
 }
 .hero .eyebrow {
     color: #9ce7df;
@@ -76,14 +80,15 @@ h1, h2, h3 {
     letter-spacing: .16em;
     font-size: .74rem;
     font-weight: 700;
-    margin-bottom: .45rem;
+    margin-bottom: .12rem;
 }
 .hero h1 {
     color: white !important;
-    font-size: 2.35rem;
+    font-size: 2rem;
+    padding: 0;
     margin: 0;
 }
-.hero p { color: #d7e8f1; margin: .4rem 0 0; }
+.hero p { color: #e1eef5; margin: 0; font-size: .93rem; }
 
 .section-label {
     color: #476177;
@@ -96,31 +101,39 @@ h1, h2, h3 {
 [data-testid="stMetric"] {
     background: white;
     border: 1px solid #dbe5ee;
-    border-radius: 15px;
-    padding: 14px 16px;
-    box-shadow: 0 5px 16px rgba(28,55,78,.04);
+    border-radius: 10px;
+    padding: .55rem .8rem;
 }
 [data-testid="stMetricLabel"] { color: #60748a !important; }
-[data-testid="stMetricValue"] {
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] > div {
     color: #142c44 !important;
-    font-weight: 800;
+    font-size: 1.05rem !important;
+    font-weight: 700;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
-div.stButton > button[kind="primary"] {
-    background: #0d9488;
+[data-testid="stMain"] [role="tab"][aria-selected="true"] { color: inherit; font-weight: 700; }
+[data-testid="stMain"] .react-aria-SelectionIndicator { background-color: #098478; }
+@media (max-width: 720px) {
+    [data-testid="stMainBlockContainer"] { padding: 4rem 1rem 2rem; }
+    .hero { padding: .8rem 1rem; }
+    .hero h1 { font-size: 1.6rem; }
+    .hero p { display: none; }
+}
+[data-testid="stMain"] button:is([kind="primary"], [kind="primaryFormSubmit"]) {
+    background: #08766d;
     color: white;
     border: 0;
     border-radius: 11px;
     font-weight: 700;
     padding: .68rem 1rem;
 }
-div.stButton > button[kind="primary"]:hover {
-    background: #087e75;
+[data-testid="stMain"] button:is([kind="primary"], [kind="primaryFormSubmit"]):hover {
+    background: #065e57;
     color: white;
 }
-div.stButton > button {
+[data-testid="stMain"] button[kind="secondary"] {
     border-radius: 10px;
-    border-color: #c6d5e2;
-    color: #17324b;
 }
 .patient-banner {
     background: white;
@@ -130,7 +143,6 @@ div.stButton > button {
     margin: .7rem 0 1rem;
 }
 .patient-name {
-    font-family: 'Manrope', sans-serif;
     color: #142c44;
     font-size: 1.55rem;
     font-weight: 800;
@@ -151,7 +163,6 @@ div.stButton > button {
     margin-bottom: .8rem;
 }
 .hip-title {
-    font-family: 'Manrope', sans-serif;
     font-weight: 800;
     color: #16344d;
     font-size: 1.1rem;
@@ -174,9 +185,7 @@ div.stButton > button {
     overflow-wrap: anywhere;
 }
 div[data-testid="stExpander"] {
-    border: 1px solid #dbe5ee;
     border-radius: 12px;
-    background: white;
 }
 .footer-note {
     color: #718399;
@@ -314,9 +323,11 @@ def status_class(status):
 
 st.markdown("""
 <div class="hero">
-  <div class="eyebrow">Federated emergency access · local prototype</div>
   <h1>ECHIAS</h1>
-  <p>Emergency Clinical History Interoperability &amp; Access System</p>
+  <div>
+    <div class="eyebrow">Synthetic data · Local prototype</div>
+    <p>Emergency Clinical History Interoperability &amp; Access System</p>
+  </div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -325,8 +336,8 @@ raw_demo_active = isinstance(api_info, dict) and api_info.get("raw_demo_enabled"
 simulation_auth_required = isinstance(api_info, dict) and api_info.get("simulation_auth_required") is True
 
 with st.sidebar:
-    st.link_button("Patient portal", "?view=patient")
-    st.link_button("Institutional review", "?view=reviewer")
+    st.link_button("Patient portal", "?view=patient", icon=":material/person:", width="stretch")
+    st.link_button("Institutional review", "?view=reviewer", icon=":material/fact_check:", width="stretch")
     st.markdown("## Demo controls")
     st.caption("Synthetic patient records only")
 
@@ -335,6 +346,8 @@ with st.sidebar:
             "Patient lookup key",
             ["P1", "P2", "P3", "P4", "P5", "UNKNOWN"],
         )
+        if st.session_state.get("last_result", {}).get("patient_key") != patient_key:
+            st.session_state.pop("last_result", None)
         retrieve = st.button(
             "Retrieve raw demo Bundles",
             type="primary",
@@ -381,18 +394,19 @@ with st.sidebar:
     st.caption("Keep the ECHIAS API and the HIP services running.")
 
 
-st.markdown(
-    '<div class="section-label">Live service status</div>',
-    unsafe_allow_html=True,
-)
-
 services = [("ECHIAS API", API), *HIPS.items()]
 with ThreadPoolExecutor(max_workers=8) as pool:
     health = list(pool.map(service_health, services))
-for offset in range(0, len(health), 5):
-    row = health[offset:offset + 5]
-    for col, (name, state, detail) in zip(st.columns(len(row)), row):
-        col.metric(name, state, delta=detail, delta_color="normal" if state == "ONLINE" else "off")
+online = sum(state == "ONLINE" for _, state, _ in health)
+if online < len(health):
+    st.warning("Check service status · " + ", ".join(
+        f"{name} {state.lower()}" for name, state, _ in health if state != "ONLINE"
+    ))
+with st.expander(f"Service status · {online} of {len(health)} online"):
+    for offset in range(0, len(health), 5):
+        row = health[offset:offset + 5]
+        for col, (name, state, detail) in zip(st.columns(len(row)), row):
+            col.metric(name, state, help=detail)
 
 
 emergency_dashboard(API, auth_mode=api_info.get("auth_mode", "demo") if isinstance(api_info, dict) else "demo")

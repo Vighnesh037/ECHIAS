@@ -3,8 +3,8 @@
 In the dashboard's **Request and retrieve** tab, open **Synthetic fingerprint research**.
 Choose an enrolled synthetic patient such as P5, capture and search, then verify with
 the independent birth date (1988-01-15 for P5). Enter the reason and evidence categories
-and select **Open case for verified candidate**. The approver uses the returned case ID
-in the usual approval workflow. Unresolved searches can use the identifier form.
+and select **Open case for verified candidate**. The independent approver can select
+the case in **Pending request** or enter the case ID. Unresolved searches can use the identifier form.
 
 API callers generate a capture with `POST /identity/fingerprint/captures`, then use its
 `capture_id` in `POST /identity/fingerprint/candidates`. For an emergency case, send

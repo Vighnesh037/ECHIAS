@@ -50,10 +50,18 @@ def check(credentials):
         path = "/cases/" + case["case_id"]
         require(case["patient_key"] == "P1" and case["status"] == "pending_approval",
                 "Expected the corroborated P1 case to await independent review")
+        queue = client.get("/pending-approvals", headers=auth("APPROVER_1")).raise_for_status().json()
+        require(any(item["case_id"] == case["case_id"] for item in queue["requests"]),
+                "Pending case missing from the facility approval queue")
+        require(client.get("/pending-approvals", headers=requester).status_code == 403,
+                "Requester could read the facility approval queue")
         require(client.post(path + "/eot", headers=requester).status_code == 409, "Pending case issued a grant")
         client.post(path + "/approval", headers=auth("APPROVER_1"), json={
             "decision": "approved", "reason": "Independent synthetic deployment review",
         }).raise_for_status()
+        queue = client.get("/pending-approvals", headers=auth("APPROVER_1")).raise_for_status().json()
+        require(all(item["case_id"] != case["case_id"] for item in queue["requests"]),
+                "Approved case remained in the pending queue")
         grant = client.post(path + "/eot", headers=requester).raise_for_status().json()["token"]
         result = client.get(path + "/critical", headers={**requester, "X-ECHIAS-EOT": grant}).raise_for_status().json()
         expected = {"HIP-1", "HIP-2", "HIP-3", "HIP-4"}

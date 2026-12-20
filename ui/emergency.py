@@ -169,9 +169,22 @@ def render_retrieval_stream(api, case_path, credential, emergency_token):
 
 
 def show_case(case):
-    st.code(case["case_id"], language=None)
-    st.write(f"Patient {case['patient_key']} · {case['status'].replace('_', ' ')}")
-    st.write(case["reason"])
+    inactive = case.get("access_inactive_reason")
+    status = case["status"].replace("_", " ").capitalize()
+    if inactive and case["status"] == "approved":
+        status = "Access ended"
+    st.subheader(f"Patient {case['patient_key']} · {status}")
+    st.caption(f"Requested by {case['requester_id']} · {case['facility_id']}")
+    st.text(case["reason"])
+    if inactive == "parent_inactive":
+        st.warning("The original case no longer authorizes this expanded request.")
+    elif inactive == "approval_expired":
+        st.warning("Approval expired. Open a new case if access is still needed.")
+    elif case["status"] == "approved":
+        deadline = datetime.fromtimestamp(case["approved_until"], timezone.utc)
+        st.caption(f"Approved until {deadline:%d %b %Y %H:%M:%S UTC}")
+    if case["status"] in ("denied", "revoked") and (decision := case.get("revocation") or case.get("approval")):
+        st.text(f"{status} by {decision['actor_id']} · {decision['reason']}")
     categories = ", ".join(CATEGORIES[category] for category in case["categories"])
     if fallback := case.get("fallback"):
         requested = ", ".join(CATEGORIES[category] for category in case["requested_categories"])
@@ -219,11 +232,32 @@ def request_fallback(api, base, credential, case):
         st.error(result)
 
 
+def open_pending_request():
+    if selected := st.session_state.get("pending_request"):
+        st.session_state["emergency_approver_case_id"] = selected
+        st.session_state["pending_request"] = None
+
+
 def show_review_queue(api, credential):
     if not credential.strip():
         return
-    st.subheader("Fallback reviews")
     st.button("Refresh review queue")
+    ok, pending = call(api, "GET", "/pending-approvals", credential)
+    if not ok:
+        st.error(pending)
+    elif requests_to_review := pending["requests"]:
+        options = {}
+        for item in requests_to_review:
+            opened = datetime.fromisoformat(item["created_at"]).astimezone(timezone.utc)
+            options[item["case_id"]] = (
+                f"{opened:%d %b %H:%M UTC} · {item['requester_id']} · {item['case_id'][:8]}"
+            )
+        st.selectbox("Pending request", list(options), format_func=options.__getitem__, index=None,
+                     placeholder=f"Select a request ({len(options)} pending)", key="pending_request",
+                     on_change=open_pending_request)
+    else:
+        st.caption("No requests are awaiting approval at your facility.")
+
     ok, result = call(api, "GET", "/fallback-reviews", credential)
     if not ok:
         st.error(result)
@@ -242,7 +276,7 @@ def show_review_queue(api, credential):
 def review_fallback(api, base, credential, case):
     count = case["fallback"]["requester_fallbacks_24h"]
     st.caption(f"Fallback activations by {case['requester_id']} in the 24 hours ending with this case · {count}")
-    with st.form("review_fallback_" + case["case_id"]):
+    with st.form("review_fallback_" + case["case_id"], enter_to_submit=False):
         st.caption("Recording the review closes any remaining fallback access.")
         decision = st.selectbox("Fallback review outcome", list(REVIEW_DECISIONS), index=None,
                                 format_func=REVIEW_DECISIONS.__getitem__)
@@ -269,8 +303,8 @@ def request_additional_categories(api, base, credential, case):
             reason = st.text_area("Reason for additional access", max_chars=500)
             if not st.form_submit_button("Request scope approval"):
                 return
-        if not categories or not reason.strip():
-            st.error("Select an additional category and enter the reason for requesting it.")
+        if not categories or len(reason.strip()) < 8:
+            st.error("Select an additional category and enter at least 8 characters of justification.")
             return
         ok, result = call(api, "POST", base + "/scope", credential,
                           payload={"categories": categories, "reason": reason})
@@ -305,12 +339,29 @@ def reset_fingerprint_panel():
     st.session_state.pop("fingerprint_search", None)
 
 
-def reset_requester(had_credential):
-    reset_fingerprint_panel()
-    if not had_credential:
-        return
-    st.session_state.pop("new_case_id", None)
-    st.session_state.pop("emergency_requester_case_id", None)
+def clear_role(role):
+    st.session_state[f"emergency_{role}_case_id"] = ""
+    if role == "requester":
+        reset_fingerprint_panel()
+        st.session_state.pop("new_case_id", None)
+    else:
+        st.session_state.pop("pending_request", None)
+    generation = f"{role}_session"
+    st.session_state[generation] = st.session_state.get(generation, 0) + 1
+
+
+def sign_out(role, key):
+    st.session_state[key] = ""
+    clear_role(role)
+
+
+def role_credential(role, label, key):
+    field, action = st.columns([5, 1], vertical_alignment="bottom")
+    credential = field.text_input(label, type="password", key=key,
+                                  on_change=clear_role if st.session_state.get(key) else None, args=(role,))
+    if credential:
+        action.button("Sign out", key=f"sign_out_{role}", on_click=sign_out, args=(role, key))
+    return credential.strip()
 
 
 def select_opened_case(case_id):
@@ -325,11 +376,12 @@ def fingerprint_panel(api, credential):
             st.info("Enter your clinician credential to use fingerprint research.")
             return
 
-        scenario = st.selectbox("Sample scenario", list(FINGERPRINT_SCENARIOS),
+        session = st.session_state.get("requester_session", 0)
+        scenario = st.selectbox("Sample scenario", list(FINGERPRINT_SCENARIOS), key=f"sample_scenario_{session}",
                                 format_func=FINGERPRINT_SCENARIOS.__getitem__, on_change=reset_fingerprint_panel)
         if scenario == "enrolled":
             patient_key = st.text_input("Synthetic sample patient key", placeholder="P5", max_chars=5,
-                                        on_change=reset_fingerprint_panel)
+                                        key=f"sample_patient_{session}", on_change=reset_fingerprint_panel)
         path = "/identity/fingerprint"
         if st.button("Capture and search"):
             reset_fingerprint_panel()
@@ -427,42 +479,64 @@ def dashboard(api, auth_mode="demo"):
     requester, approver = st.tabs(["Request and retrieve", "Review and approve"])
     with requester:
         clinician_label = "Clinician access token" if auth_mode == "oidc" else "Clinician token"
-        clinician = st.text_input(
-            clinician_label, type="password", key="emergency_clinician", on_change=reset_requester,
-            args=(bool(st.session_state.get("emergency_clinician")),),
-        )
-        with st.form("new_emergency_case"):
-            identifier = st.text_input("Synthetic patient identifier", placeholder="00-0000-0000-0005")
-            birth_date = st.date_input("Birth date", value=None, min_value=date(1900, 1, 1))
-            reason = st.text_area("Emergency reason", max_chars=500)
-            categories = st.multiselect("Requested categories", list(CATEGORIES), default=["allergies"],
-                                        format_func=CATEGORIES.__getitem__)
-            if st.form_submit_button("Open case"):
-                if not (clinician and identifier and birth_date and reason.strip() and categories):
-                    st.error("Enter a clinician token and complete all case fields.")
-                else:
-                    ok, result = call(api, "POST", "/emergency-cases", clinician, payload={
-                        "identifier": identifier, "birth_date": birth_date.isoformat(),
-                        "reason": reason, "categories": categories,
-                    })
-                    if ok:
-                        select_opened_case(result["case_id"])
-                        st.success("Case opened and awaiting independent approval.")
-                    else:
-                        st.error(result)
-        if case_id := st.session_state.get("new_case_id"):
-            st.caption("Most recently opened case ID")
-            st.code(case_id, language=None)
+        clinician = role_credential("requester", clinician_label, "emergency_clinician")
+        has_case = bool(st.session_state.get("emergency_requester_case_id"))
+        with st.expander("Open by patient identifier", expanded=not has_case):
+            identifier_form(api, clinician)
+        fingerprint_panel(api, clinician)
+        review_case(api, clinician, "requester")
 
     with approver:
         approver_label = "Approver access token" if auth_mode == "oidc" else "Approver token"
-        approval_token = st.text_input(approver_label, type="password", key="emergency_approver")
+        approval_token = role_credential("approver", approver_label, "emergency_approver")
         show_review_queue(api, approval_token)
         review_case(api, approval_token, "approver")
 
-    with requester:
-        fingerprint_panel(api, clinician)
-        review_case(api, clinician, "requester")
+
+def identifier_form(api, clinician):
+    session = st.session_state.get("requester_session", 0)
+    with st.form(f"new_emergency_case_{session}"):
+        patient, dob = st.columns(2)
+        identifier = patient.text_input("Synthetic patient identifier", placeholder="00-0000-0000-0005")
+        birth_date = dob.date_input("Birth date", value=None, min_value=date(1900, 1, 1), max_value=date.today())
+        reason = st.text_area("Emergency reason", max_chars=500, height=90)
+        categories = st.multiselect("Requested categories", list(CATEGORIES), default=["allergies"],
+                                    format_func=CATEGORIES.__getitem__)
+        if not st.form_submit_button("Open case", type="primary"):
+            return
+    if not (clinician and identifier.strip() and birth_date and categories):
+        st.error("Enter a clinician token and complete all case fields.")
+        return
+    if len(reason.strip()) < 8:
+        st.error("Enter at least 8 characters for the emergency reason.")
+        return
+    ok, result = call(api, "POST", "/emergency-cases", clinician, payload={
+        "identifier": identifier.strip(), "birth_date": birth_date.isoformat(),
+        "reason": reason.strip(), "categories": categories,
+    })
+    if not ok:
+        st.error(result)
+        return
+    select_opened_case(result["case_id"])
+    reset_fingerprint_panel()
+    st.rerun()
+
+
+def approval_form(api, base, credential, case, form_key):
+    with st.form(form_key, enter_to_submit=False):
+        choices = ("denied",) if case.get("access_inactive_reason") else ("approved", "denied")
+        decision = st.selectbox("Decision", choices, index=None, format_func=str.capitalize)
+        reason = st.text_area("Decision reason", max_chars=500)
+        if not st.form_submit_button("Submit decision", type="primary"):
+            return
+    if not decision or len(reason.strip()) < 8:
+        st.error("Choose a decision and enter at least 8 characters of justification.")
+        return
+    ok, result = call(api, "POST", base + "/approval", credential,
+                      payload={"decision": decision, "reason": reason.strip()})
+    if ok:
+        st.rerun()
+    st.error(result)
 
 
 def review_case(api, credential, role):
@@ -477,7 +551,10 @@ def review_case(api, credential, role):
     if not credential.strip():
         return
 
+    case_key = f"{key}_{st.session_state.get(role + '_session', 0)}_{case_id}"
     if role == "requester":
+        if case_id == st.session_state.get("new_case_id"):
+            st.caption("Most recently opened case")
         st.button("Refresh case status")
     base = f"/cases/{case_id}"
     ok, case = call(api, "GET", base, credential)
@@ -490,18 +567,11 @@ def review_case(api, credential, role):
     if role == "approver" and case.get("fallback", {}).get("review_status") == "pending":
         review_fallback(api, base, credential, case)
     if role == "approver" and case["status"] == "pending_approval":
-        with st.form(key + "_approval"):
-            decision = st.selectbox("Decision", ("approved", "denied"), format_func=str.capitalize)
-            reason = st.text_area("Decision reason", max_chars=500)
-            if st.form_submit_button("Submit decision"):
-                ok, result = call(api, "POST", base + "/approval", credential,
-                                  payload={"decision": decision, "reason": reason})
-                if ok:
-                    st.rerun()
-                st.error(result)
-    if role == "requester" and case["status"] in ("approved", "fallback_active"):
+        approval_form(api, base, credential, case, case_key + "_approval")
+    active = case["status"] in ("approved", "fallback_active") and not case.get("access_inactive_reason")
+    if role == "requester" and active:
         label = "Retrieve fallback evidence" if case["status"] == "fallback_active" else "Retrieve approved evidence"
-        if st.button(label, key=key + "_retrieve"):
+        if st.button(label, key=case_key + "_retrieve", type="primary"):
             with st.spinner("Requesting an emergency token…"):
                 ok, token = call(api, "POST", base + "/eot", credential)
             if ok:
@@ -510,15 +580,18 @@ def review_case(api, credential, role):
                 st.error(token)
         if case["status"] == "approved":
             request_additional_categories(api, base, credential, case)
-    if case["status"] in ("pending_approval", "approved", "fallback_active"):
+    if active or case["status"] == "pending_approval":
         with st.expander("Revoke case access"):
-            with st.form(key + "_revoke"):
+            with st.form(case_key + "_revoke", enter_to_submit=False):
                 reason = st.text_area("Revocation reason", max_chars=500)
                 if st.form_submit_button("Revoke access"):
-                    ok, result = call(api, "POST", base + "/revoke", credential, payload={"reason": reason})
-                    if ok:
-                        st.rerun()
-                    st.error(result)
+                    if len(reason.strip()) < 8:
+                        st.error("Enter at least 8 characters for the revocation reason.")
+                    else:
+                        ok, result = call(api, "POST", base + "/revoke", credential, payload={"reason": reason.strip()})
+                        if ok:
+                            st.rerun()
+                        st.error(result)
     if st.button("Show audit history", key=key + "_audit"):
         ok, history = call(api, "GET", base + "/audit-history", credential)
         if ok:

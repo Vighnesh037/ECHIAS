@@ -118,6 +118,11 @@ def test_descendant_cannot_outlive_or_disclose_after_ancestor_revocation(client)
     pending_extension = escalate(client, parent, {**REQUEST, "categories": ["active_medications"]}).json()
     assert client.post(parent + "/revoke", json={"reason": "Emergency authorization withdrawn"},
                        headers=auth("approver")).status_code == 200
+    for path in (grandchild_path, f"/cases/{pending_extension['case_id']}"):
+        case = client.get(path, headers=auth("requester")).json()
+        assert case["access_inactive_reason"] == "parent_inactive"
+        with transaction() as db:
+            assert "access_inactive_reason" not in load_case(db, case["case_id"])
     assert client.post(f"/cases/{pending_extension['case_id']}/approval", json=DECISION,
                        headers=auth("approver")).status_code == 409
     assert client.post(grandchild_path + "/eot", headers=auth("requester")).status_code == 409
