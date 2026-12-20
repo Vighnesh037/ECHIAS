@@ -5,13 +5,14 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
+from xml.sax.saxutils import escape
 
 from clinical.evidence import (
     MEDICATION_UNITS, OBSERVATION_UNITS, PATIENT_ID_SYSTEM, codings, fhir_id,
     normalize_date, objects, reference, safe_quantity, version,
 )
 
-MAPPING_VERSION = 2
+MAPPING_VERSION = 3
 SYNTHEA_SOURCE_SYSTEM = "https://github.com/synthetichealth/synthea"
 FIRST_PATIENT = 101
 MAX_EVENTS_PER_TYPE = 12
@@ -212,6 +213,40 @@ def fragment(anchor, entries):
     return fallback, ownership
 
 
+def concept_label(value):
+    coding = value["coding"][0]
+    return coding.get("display") or coding["code"]
+
+
+def clinical_summary(resource):
+    """Summarize only the coded fields retained in the synthetic document."""
+    kind = resource["resourceType"]
+    concept_field = "medicationCodeableConcept" if kind in MEDICATION_STATUSES else "code"
+    parts = [concept_label(resource[concept_field])]
+    for key in ("status", "intent", "criticality"):
+        if key in resource:
+            parts.append(f"{key} {resource[key]}")
+    for key, label in (("clinicalStatus", "clinical status"), ("verificationStatus", "verification status")):
+        if key in resource:
+            parts.append(f"{label} {concept_label(resource[key])}")
+    if onset := resource.get("onsetDateTime"):
+        parts.append(f"onset {onset}")
+    if date := resource.get(DATE_FIELD[kind]):
+        parts.append(date)
+    if quantity := resource.get("valueQuantity"):
+        parts.append(f"{quantity['value']} {quantity['unit']}")
+    for component in resource.get("component", []):
+        quantity = component["valueQuantity"]
+        parts.append(f"{concept_label(component['code'])} {quantity['value']} {quantity['unit']}")
+    for instruction in resource.get("dosageInstruction", resource.get("dosage", [])):
+        if route := instruction.get("route"):
+            parts.append(concept_label(route))
+        for dose in instruction.get("doseAndRate", []):
+            quantity = dose["doseQuantity"]
+            parts.append(f"{quantity['value']} {quantity['code']}")
+    return ", ".join(parts)
+
+
 def build_document(anchor, hip, number, fallback, events, seed):
     bundle_id = f"SYN-P{number}-HIP{hip}-OPConsultRecord-01"
     source = anchor["resource"]
@@ -223,8 +258,10 @@ def build_document(anchor, hip, number, fallback, events, seed):
     def ref(resource_id):
         return {"reference": f"urn:uuid:{resource_id}"}
 
-    def entry(resource):
-        return {"fullUrl": ref(resource["id"])["reference"], "resource": resource}
+    def entry(resource, summary):
+        label = f"Synthetic {resource['resourceType']} for P{number} at HIP-{hip}. {summary}"
+        narrative = {"status": "generated", "div": f'<div xmlns="http://www.w3.org/1999/xhtml">{escape(label)}</div>'}
+        return {"fullUrl": ref(resource["id"])["reference"], "resource": {**resource, "text": narrative}}
 
     patient = {
         "resourceType": "Patient", "id": uid("patient"),
@@ -248,7 +285,8 @@ def build_document(anchor, hip, number, fallback, events, seed):
             if source_version:
                 metadata["versionId"] = source_version
             binding = "patient" if kind == "AllergyIntolerance" else "subject"
-            clinical_entries.append(entry({**fields, "id": resource_id, "meta": metadata, binding: ref(patient["id"])}))
+            clinical = {**fields, "id": resource_id, "meta": metadata, binding: ref(patient["id"])}
+            clinical_entries.append(entry(clinical, clinical_summary(clinical)))
             refs.append(ref(resource_id))
             newest = when if newest is None else max(when, newest)
         if refs:
@@ -262,6 +300,12 @@ def build_document(anchor, hip, number, fallback, events, seed):
     }
     if sections:
         composition["section"] = sections
+    contents = ", ".join(section["title"] for section in sections) or "Patient registration only"
+    entries = [
+        entry(composition, f"{composition['title']}, {timestamp}. {contents}."),
+        entry(patient, f"{patient['name'][0]['text']}, born {patient['birthDate']}."),
+        entry(provider, provider["name"]),
+    ]
     return {
         "resourceType": "Bundle", "id": bundle_id, "type": "document", "timestamp": timestamp,
         "identifier": {"system": "https://echias.example/bundles", "value": bundle_id},
@@ -269,7 +313,7 @@ def build_document(anchor, hip, number, fallback, events, seed):
             "source": f"urn:echias:synthea-import:v{MAPPING_VERSION}",
             "security": [{"system": "http://terminology.hl7.org/CodeSystem/v3-ActReason", "code": "HTEST"}],
         },
-        "entry": [entry(composition), entry(patient), entry(provider), *clinical_entries],
+        "entry": [*entries, *clinical_entries],
     }
 
 

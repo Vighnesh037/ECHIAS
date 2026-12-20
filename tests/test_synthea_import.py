@@ -1,6 +1,7 @@
 import json
 from copy import deepcopy
 from datetime import datetime, timezone
+from xml.etree import ElementTree
 
 import pytest
 
@@ -61,6 +62,30 @@ def test_respiratory_rate_uses_generic_ucum_frequency():
     observation = {"resourceType": "Observation", "status": "final", "effectiveDateTime": DAY,
                    "code": coding(LOINC, "9279-1"), "valueQuantity": {"value": 16, "system": UCUM, "code": "/min"}}
     assert evidence(observation, datetime(2026, 11, 26, tzinfo=timezone.utc))["unit"] == "per minute"
+
+
+def test_generated_narratives_use_only_retained_fields_and_escape_markup(tmp_path):
+    rows = fixture_rows()
+    rate = next(row["resource"] for row in rows if row["resource"]["id"] == "rate")
+    rate["code"]["coding"][0]["display"] = "Rate <sample> & rest"
+    rate["text"] = {"status": "additional", "div": "<div>Raw source notes</div>"}
+    save(tmp_path / "patient.json", rows)
+    records, _ = import_population(tmp_path, seed=88, population=1)
+    summaries = {}
+    for hip, bundle in records:
+        for item in bundle["entry"]:
+            resource = item["resource"]
+            assert resource["text"]["status"] == "generated"
+            div = ElementTree.fromstring(resource["text"]["div"])
+            assert div.tag == "{http://www.w3.org/1999/xhtml}div" and len(div) == 0
+            assert f"P101 at HIP-{hip}" in div.text
+            assert "Native" not in div.text and "Raw source notes" not in div.text
+            summaries[hip, resource["resourceType"]] = div.text
+    assert "5 mg" in summaries[2, "MedicationRequest"]
+    assert "Rate <sample> & rest" in summaries[3, "Observation"]
+    assert "72 per minute" in summaries[3, "Observation"]
+    assert "8480-6 112" in summaries[4, "Observation"]
+    assert "8462-4 72" in summaries[4, "Observation"]
 
 
 def test_import_produces_independent_projectable_documents(tmp_path):

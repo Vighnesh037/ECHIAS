@@ -39,8 +39,8 @@
       "synthea_patients": 100,
       "seed": 4273,
       "synthea_version": "3.4.0",
-      "mapping_version": 2,
-      "configuration_sha256": "1f150af7005ed1a460d4e799ddad2197c17708d8b6175e5e466f9412b5604dd0",
+      "mapping_version": 3,
+      "configuration_sha256": "6f173349f29f02c11e32c2684d2bf08e1287d87c1f43415800c8784724ec4840",
       "documents_by_hip": {
         "HIP-1": 105,
         "HIP-2": 101,
@@ -48,12 +48,12 @@
         "HIP-4": 21
       },
       "declared_abdm_consultations": 9,
-      "inventory_sha256": "573500cf67f4f2d286456090f79c51af0fd22b00df7864974e4a96fbb26dd5e4",
+      "inventory_sha256": "8114256ef7ff9764c086e8bd802cfa2bc5bcd161131688e4021765a9b4e7c8da",
       "schema_or_declaration_errors": 0,
       "hl7": {
         "documents": 332,
         "issues": {
-          "warning": 7035,
+          "warning": 3770,
           "information": 7036
         },
         "issue_groups": {
@@ -61,7 +61,7 @@
           "warning/Error_validating_code_running_without_terminology_services": 1682,
           "warning/TERMINOLOGY_TX_WARNING": 51,
           "warning/code-invalid": 674,
-          "warning/http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": 3292
+          "warning/http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": 27
         },
         "has_errors": false
       }

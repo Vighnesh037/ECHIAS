@@ -17,9 +17,9 @@ The command prints aggregate JSON to standard output. Exit code 0 means the sele
 | Final dataset | Documents | Schema or declaration errors | HL7 errors or fatal issues | HL7 warnings | Informational issues |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Reference, five patients | 18 | 0 | 0 | 49 | 27 |
-| Clean expanded, 105 patients including the references | 332 | 0 | 0 | 7,035 | 7,036 |
+| Clean expanded, 105 patients including the references | 332 | 0 | 0 | 3,770 | 7,036 |
 
-The clean expanded warnings include 3,292 narrative recommendations, 1,336 recommendations to name an observation performer, and 2,407 terminology warnings. The complete aggregate includes both inventory hashes and counts by HL7 diagnostic code. [Machine-readable validation results](../evaluation/results/fhir-validation.json)
+The clean expanded cohort produced 3,265 fewer warnings than mapping version 2, which had 7,035. The 3,770 remaining warnings include 27 narrative recommendations in the reference documents, 1,336 recommendations to name an observation performer, and 2,407 terminology warnings. The aggregate includes both inventory hashes and counts by HL7 diagnostic code. [Machine-readable validation results](../evaluation/results/fhir-validation.json)
 
 The schema pass covered 18 repository documents, 332 documents in the generated clean dataset and 332 in its fault overlay. The original inventories contained 334 distinct document versions with zero schema or declaration errors. A wrong-patient reference planted in the fault overlay is structurally valid JSON. The application checks patient identity before projecting evidence and quarantines that resource.
 
@@ -27,9 +27,11 @@ The HL7 engine initially found 18 errors in the nine reference heart-rate and te
 
 The full-cohort run then found 2,992 errors in mapping version 1. The import discarded source observation categories and split blood-pressure panels into standalone quantities. Mapping version 2 keeps the authored categories, panel code and measured components in one FHIR resource. An approved retrieval returns each component as a distinct reading, with the patient association, observation ID and timestamp of the panel. The API and new imports display the UCUM rate `/min` as “per minute”, which covers both heart rate and respiratory rate. [FHIR R4 blood pressure profile](https://hl7.org/fhir/R4/bp.html)
 
+Mapping version 3 generates an XHTML summary for each imported resource from the retained structured fields. The summaries include measurement units, panel components, medication quantities and statuses where present. The importer escapes special characters and discards the source narrative. It leaves missing observation performers unspecified because record ownership alone cannot establish who performed a measurement. After normalizing the generated resource IDs, mapping version and narratives, all 332 document payloads matched version 2.
+
 Rebuild into a new directory to reproduce the corrected cohort. Older datasets keep their original inventories and can still be read. Seed 4273 produced 100 Synthea patients plus the five reference patients and 332 documents. Nine of the 18 reference bundles declare the ABDM consultation profiles. The others and the Synthea extracts receive applicable base R4 checks. The cached study guide identifies itself as `ndhm.in#7.0.0` and marks its package as `notForPublication`. Validation here establishes behavior against that package version. External terminology validation and independent ABDM certification remain open.
 
 ```powershell
-python synthea_dataset.py .echias_datasets/study-v2 --jar .echias_datasets/synthea-3.4.0.jar
-python -m clinical.validate_dataset .echias_datasets/study-v2 --schema .echias_datasets/fhir-r4.schema.zip --validator-jar .echias_datasets/validator_cli-7.0.1.jar
+python synthea_dataset.py .echias_datasets/study-v3 --jar .echias_datasets/synthea-3.4.0.jar
+python -m clinical.validate_dataset .echias_datasets/study-v3 --schema .echias_datasets/fhir-r4.schema.zip --validator-jar .echias_datasets/validator_cli-7.0.1.jar
 ```
