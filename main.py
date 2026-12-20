@@ -44,6 +44,8 @@ PROVIDER_ATTEMPT_BUDGET = 4.0
 MAX_PROVIDER_CONCURRENCY = 4
 MAX_PROVIDER_BYTES = 256 * 1024
 RETRY_DELAY = 0.05
+# Load the CA bundle once, outside the event loop. Each retrieval still owns its client.
+PROVIDER_TLS_CONTEXT = httpx.create_ssl_context(trust_env=False)
 provider_breaker = CircuitBreaker()
 provider_limits = local()
 CARE_CONTEXT_FILE = ROOT / "care_contexts.json"
@@ -438,7 +440,8 @@ async def progressive_evidence(case, expires_at):
 
     yield False, retrieval_snapshot(results, routes, started, first_evidence_ms, provider_requests)
 
-    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, trust_env=False, follow_redirects=False,
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, verify=PROVIDER_TLS_CONTEXT,
+                                 trust_env=False, follow_redirects=False,
                                  event_hooks={"request": [count_request]}) as client:
         async def fetch(hip_id, document_id):
             result = await fetch_provider(client, case, hip_id, document_id, expires_at)

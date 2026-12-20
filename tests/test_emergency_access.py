@@ -1,12 +1,16 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from time import time
+from unittest.mock import Mock
 
 import httpx
 import jwt
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
+import emergency_tokens
 import main
 from emergency_cases import RevocationRequest, revoke_case
 from emergency_store import audit_digest, transaction
@@ -138,6 +142,36 @@ def test_invalid_provider_payload_preserves_other_source(client, monkeypatch, in
     assert sources["HIP-1"]["status"] == "invalid_response"
     assert sources["HIP-1"]["evidence"] == {"allergies": []}
     assert sources["HIP-3"]["status"] == "success"
+
+
+def test_concurrent_signing_reuses_only_the_current_valid_key(monkeypatch, tmp_path):
+    monkeypatch.setenv("ECHIAS_STATE_DIR", str(tmp_path))
+    first = provision_key()
+    active = tmp_path / "keys" / "active.pem"
+    original = active.read_bytes()
+    parse = Mock(wraps=emergency_tokens.serialization.load_pem_private_key)
+    monkeypatch.setattr(emergency_tokens.serialization, "load_pem_private_key", parse)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        tokens = list(pool.map(sign_token, [{"trial": n} for n in range(8)]))
+    assert {jwt.get_unverified_header(token)["kid"] for token in tokens} == {first}
+    assert parse.call_count == 1
+
+    rotated = provision_key(rotate=True)
+    assert jwt.get_unverified_header(sign_token({}))["kid"] == rotated
+    active.write_bytes(original)
+    assert jwt.get_unverified_header(sign_token({}))["kid"] == first
+    assert parse.call_count == 3
+
+    active.write_bytes(b"damaged key")
+    with pytest.raises(HTTPException) as error:
+        sign_token({})
+    assert error.value.status_code == 503
+    active.write_bytes(original)
+    sign_token({})
+    active.unlink()
+    with pytest.raises(HTTPException) as error:
+        sign_token({})
+    assert error.value.status_code == 503
 
 
 def test_token_revocation_reissue_expiry_and_rotation(client):

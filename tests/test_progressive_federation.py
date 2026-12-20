@@ -1,8 +1,10 @@
 """Exercise the streamed case endpoint and the timing of its ASGI messages."""
 import asyncio
 import json
+import ssl
 from collections import Counter
 from functools import partial
+from unittest.mock import Mock
 
 import httpx
 import pytest
@@ -258,6 +260,22 @@ def test_revocation_after_first_snapshot_blocks_late_disclosure(client, federati
     assert isinstance(events[-1]["data"]["detail"], str)
     assert all("300916003" not in json.dumps(event["data"]) for event in events)
     assert [event["event"] for event in events].count("complete") == 0
+
+
+def test_scoped_retrieval_reuses_verified_tls_context_with_separate_clients(client, federation, monkeypatch):
+    federation()
+    path = approved_case(client)
+    factory = Mock(wraps=httpx.AsyncClient)
+    monkeypatch.setattr(httpx, "AsyncClient", factory)
+    for _ in range(2):
+        response = client.get(path + "/critical", headers=stream_headers(issue(client, path)))
+        assert response.json()["status"] == "complete"
+    first, second = factory.call_args_list
+    context = first.kwargs["verify"]
+    assert context is second.kwargs["verify"]
+    assert context.check_hostname and context.verify_mode == ssl.CERT_REQUIRED
+    assert context.cert_store_stats()["x509_ca"] > 0
+    assert first.kwargs["trust_env"] is second.kwargs["trust_env"] is False
 
 
 def test_provider_concurrency_limit_is_shared_by_parallel_lookups(client, federation, monkeypatch):

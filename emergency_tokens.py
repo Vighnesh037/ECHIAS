@@ -5,6 +5,7 @@ import os
 import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from threading import Lock
 from time import time
 from uuid import uuid4
 
@@ -27,6 +28,8 @@ ALGORITHM = "RS256"
 TOKEN_SECONDS = 120
 APPROVAL_SECONDS = 900
 REQUIRED = ("iss", "aud", "sub", "jti", "iat", "nbf", "exp", "case_id", "patient_key", "facility_id", "purpose", "scope")
+_signing_lock = Lock()
+_cached_signer: tuple[bytes, rsa.RSAPrivateKey] | None = None
 
 
 def key_directory():
@@ -42,6 +45,7 @@ def key_id(key):
 
 
 def provision_key(*, rotate=False):
+    global _cached_signer
     directory = key_directory()
     directory.mkdir(parents=True, exist_ok=True)
     active = directory / "active.pem"
@@ -56,7 +60,9 @@ def provision_key(*, rotate=False):
                                         serialization.NoEncryption()))
     try:
         if rotate:
-            os.replace(pending.name, active)
+            with _signing_lock:
+                os.replace(pending.name, active)
+                _cached_signer = None
         else:
             # Publish without replacing a key provisioned by a concurrent command.
             os.link(pending.name, active)
@@ -66,11 +72,29 @@ def provision_key(*, rotate=False):
     return kid
 
 
-def sign_token(claims, *, token_type=TOKEN_TYPE):
-    try:
-        key = serialization.load_pem_private_key((key_directory() / "active.pem").read_bytes(), password=None)
+def _active_signer():
+    global _cached_signer
+    # Re-read on every signature so a rotation by another process is visible immediately.
+    with _signing_lock:
+        try:
+            pem = (key_directory() / "active.pem").read_bytes()
+        except OSError:
+            _cached_signer = None
+            raise
+        digest = hashlib.sha256(pem).digest()
+        if _cached_signer is not None and _cached_signer[0] == digest:
+            return _cached_signer[1]
+        _cached_signer = None
+        key = serialization.load_pem_private_key(pem, password=None)
         if not isinstance(key, rsa.RSAPrivateKey) or key.key_size < 2048:
             raise ValueError("Invalid signing key")
+        _cached_signer = digest, key
+        return key
+
+
+def sign_token(claims, *, token_type=TOKEN_TYPE):
+    try:
+        key = _active_signer()
         return jwt.encode(claims, key, algorithm=ALGORITHM,
                           headers={"kid": key_id(key.public_key()), "typ": token_type})
     except (OSError, ValueError, TypeError) as exc:
