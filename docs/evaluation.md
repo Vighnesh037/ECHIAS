@@ -1,6 +1,6 @@
 # ECHIAS synthetic prototype evaluation
 
-The integrated path starts with identity corroboration, opens a pending case, obtains independent approval, and retrieves only the authorized evidence categories. The dashboard can show evidence as providers respond. A separate patient portal and facility reviewer queue support inspection and correction after the event.
+The integrated path starts with identity corroboration, opens a pending case, obtains independent approval, and retrieves only the authorized evidence categories. The dashboard can show evidence as providers respond. A separate patient portal and facility reviewer queue support inspection and correction after the event. See the [Phase 2 tracker](phase2-capabilities.md) for each capability's evidence and remaining validation.
 
 ## Nine modules
 
@@ -76,7 +76,7 @@ The offline HL7 validator returned zero errors and 3,770 warnings on the 332-doc
 
 ## Reproduce
 
-Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers. The recorded full run passed 312 tests in 141 seconds and emitted one Starlette test-client deprecation warning.
+Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers. The Step 1 run at `742b337` passed 345 tests in 227 seconds and emitted one Starlette test-client deprecation warning.
 
 ```shell
 python -m evaluation.check

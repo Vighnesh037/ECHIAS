@@ -2,6 +2,8 @@
 
 ECHIAS is a local synthetic testbed for retrieving emergency records across independent healthcare providers. The bundled demo runs four. The native runtime supports 1–32 providers with matching inventories and care-context links. [Native provider setup](docs/providers.md)
 
+**Joining the project?** Start with the [fresh-clone and contribution guide](docs/contributing.md). Use the `dev1` branch. The demo fixtures are tracked in Git. Each developer generates their own credentials, signing keys and local database. Keep `.echias_state/`, `.echias_datasets/`, `.venv/` and Docker volumes private.
+
 ## Open the dashboard
 
 Run these commands from the repository root with Docker running.
@@ -17,7 +19,7 @@ For a first case, choose **Request and retrieve → Synthetic fingerprint resear
 
 Enter the emergency reason and categories, then open the case. In the approver session, choose **Review and approve → Pending request** and check the patient, requester, requested categories and reason. After independent approval, click **Refresh case status** in the requester session to retrieve evidence.
 
-See the [deployment and smoke test](docs/platform.md) and the [nine-module status and measured results](docs/evaluation.md).
+See the [deployment and smoke test](docs/platform.md), [staff registry](docs/registry.md), [nine-module evaluation](docs/evaluation.md) and [Phase 2 capability tracker](docs/phase2-capabilities.md).
 
 ## Repository layout
 
@@ -25,6 +27,7 @@ See the [deployment and smoke test](docs/platform.md) and the [nine-module statu
 main.py                Federation API
 emergency_cases.py     Case creation, approval and emergency access
 emergency_store.py     SQLite storage and audit history
+staff_registry.py      Local operator controls for staff and facility status
 audit_checkpoint.py    Operator signing and verification of external audit checkpoints
 audit/                 Outage journal, recovery commands and FHIR audit export
 emergency_tokens.py    Token signing, verification and key rotation
@@ -259,16 +262,22 @@ and starting the services to use a different state directory.
 3. Return to **Request and retrieve**. The new case ID is selected automatically.
    Click **Refresh case status** after approval. Select **Retrieve
    approved evidence** to obtain a one-use token and retrieve the approved
-   categories. You can also view audit history or revoke the case.
+   categories. **My recent cases** lists up to 20 requests for the signed-in
+   clinician, with the current status, time and a short case ID.
+4. When care ends, choose **Close case**, enter a reason and confirm. Closure
+   ends access under the case and all scope expansions. It preserves fallback
+   review and audit history. **Revoke case access** lets either the requester
+   or a facility approver withdraw an authorization.
 
 The approver queue at `GET /pending-approvals` lists the facility's pending
 requests oldest first. It returns only case IDs, requester IDs and creation
 times. The approver opens a case to see the details. **Sign out** clears the
 current role's credential, selected case and drafts in the dashboard.
 
-For API testing, the steps use `POST /emergency-cases`,
-`POST /cases/{case_id}/approval`, `POST /cases/{case_id}/eot`, and
-`GET /cases/{case_id}/critical`. The final request sends the requester bearer
+The interactive API docs show the `/v1` routes. Unprefixed paths remain
+available for existing clients. Use `POST /v1/emergency-cases`,
+`POST /v1/cases/{case_id}/approval`, `POST /v1/cases/{case_id}/eot`, and
+`GET /v1/cases/{case_id}/critical`. The retrieval request sends the requester bearer
 credential and the signed token in `X-ECHIAS-EOT`. Approvals last 15 minutes.
 Tokens last up to two minutes, are consumed when retrieval starts, and can
 be reissued while approval is active. Revoking the case blocks further use.
@@ -276,12 +285,24 @@ The case endpoints persist state and record a per-case hash-chained history.
 The dashboard checks local audit links and digests. An operator can verify
 history against signed external checkpoints using the Module 6 workflow below.
 
+Use an opaque `Idempotency-Key` header on identifier-based creation. Retrying
+the same request with the same key returns the existing case. Reusing the key
+with different case details returns 409. Supply the displayed `case_version`
+as `expected_version` when deciding, expanding, activating or reviewing
+fallback, revoking, or closing a case. Conflicting stale changes return 409.
+The requester can list `GET /v1/my-cases` and end care with
+`POST /v1/cases/{case_id}/close` and a JSON body containing `reason` and
+`expected_version`. The dashboard supplies these safeguards automatically.
+
 Each emergency lookup delegates one signed grant to each linked HIP. The grants
 are valid for at most 30 seconds and bind the requester, case, facility, patient,
 document and approved categories to a single provider. Each HIP verifies its
 grant and filters its local Bundle before responding. The federation API checks
-the source and response schema before presenting approved evidence. HIP replay
-tracking lasts for the lifetime of the grant within each simulator process.
+the source and response schema before presenting approved evidence. New
+authorizations bind both token types to the grant ID, case revision and policy
+version. [One-use HIP grants](docs/providers.md#one-use-grants) use per-provider
+SQLite files shared by workers on one host. Replay protection survives service
+restarts while the corresponding state volume is retained.
 
 The local simulators read public verification keys from the default state
 directory. To run a HIP with a separate public-key directory, set
