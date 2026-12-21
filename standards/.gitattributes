@@ -1,0 +1,3 @@
+# Preserve the original OpenAPI and Postman bytes on Windows.
+**/upstream/* -text linguist-vendored
+*.csv text eol=lf

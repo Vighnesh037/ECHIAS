@@ -1,0 +1,65 @@
+{
+  "retrieved": "2026-12-21",
+  "files": [
+    {
+      "path": "abha/upstream/hiecm-m1.json",
+      "url": "https://docs.abdm.gov.in/specs/hiecm-m1.json",
+      "sha256": "0c3f823d9af30d88c33c1242f262af1e307a0995825ae83f0bb668376b057781",
+      "bytes": 1614512
+    },
+    {
+      "path": "nhpr/upstream/hiecm-m4.json",
+      "url": "https://docs.abdm.gov.in/specs/hiecm-m4.json",
+      "sha256": "358c63be2c5b4a95c3cf226e760b0d26189cf2c59038e51ff88aeda98eed07ae",
+      "bytes": 250069
+    },
+    {
+      "path": "postman/upstream/hiecm-m1.postman_collection.json",
+      "url": "https://docs.abdm.gov.in/postman/hiecm-m1.postman_collection.json",
+      "sha256": "549e4464183adcd6b7f358bf040f825f1507146071f33b609eabd2ce84175af9",
+      "bytes": 305414
+    },
+    {
+      "path": "postman/upstream/hiecm-m4.postman_collection.json",
+      "url": "https://docs.abdm.gov.in/postman/hiecm-m4.postman_collection.json",
+      "sha256": "e534d9ce0f00555ddad0875363d6777c5f6fd3d2edac4d127d59e7c34596a932",
+      "bytes": 98827
+    },
+    {
+      "path": "fhir/upstream/ndhm.in-6.5.0.tgz",
+      "url": "https://nrces.in/ndhm/fhir/r4/6.5.0/package.tgz",
+      "sha256": "fc5a7a539238fb30dd9134b4c915a62c8bc052db1e5d286af98d74a0a730cafe",
+      "bytes": 6897163
+    },
+    {
+      "path": "fhir/upstream/ndhm.in-7.0.0-preview.tgz",
+      "url": "https://nrces.in/preview/ndhm/fhir/r4/package.tgz",
+      "sha256": "c2a8760000f401dc7932a9ff56a3aa50fdadcd9216db4387236943380b6143ee",
+      "bytes": 7767940
+    },
+    {
+      "path": "fhir/upstream/fhir.schema.json.zip",
+      "url": "https://hl7.org/fhir/R4/fhir.schema.json.zip",
+      "sha256": "75e5560da3cf503895a44c8ca7af17a83b4cca6c2cb5ba1883d2aec0d1cb5ac6",
+      "bytes": 287789
+    },
+    {
+      "path": "postman/upstream/hiecm-sandbox.postman_environment.json",
+      "url": "https://docs.abdm.gov.in/postman/hiecm-sandbox.postman_environment.json",
+      "sha256": "94d529016f5e3ef2f161cd61c557171441ce3a6f4663014da04a16e12aabf5d2",
+      "bytes": 1030
+    },
+    {
+      "path": "tools/upstream/openapi-3.1.json",
+      "url": "https://spec.openapis.org/oas/3.1/schema/2026-11-05",
+      "sha256": "4751a7777357b26b09a9a61b9addd08081de2e65cf80d3ae0df2b4cd931b2d7b",
+      "bytes": 33485
+    },
+    {
+      "path": "tools/upstream/postman-2.1.json",
+      "url": "https://schema.postman.com/json/collection/v2.1.0/collection.json",
+      "sha256": "0b99c704ae77a22cdedc841b67212eae9d72cc1fe24389d21b8c6e9ec05889df",
+      "bytes": 40702
+    }
+  ]
+}

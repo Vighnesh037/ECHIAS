@@ -1,0 +1,31 @@
+{
+  "fhir_version": "4.0.1",
+  "schema_sha256": "75e5560da3cf503895a44c8ca7af17a83b4cca6c2cb5ba1883d2aec0d1cb5ac6",
+  "datasets": [
+    {
+      "name": "ECHIAS",
+      "documents": 18,
+      "inventory_sha256": "fdeeb5cfb3c3da95e1c441de3d1e81d3b5019ec327cdda2ee972c4a6bf658b72"
+    }
+  ],
+  "schema_or_declaration_errors": [],
+  "hl7_validation": {
+    "documents": 18,
+    "issues": {
+      "warning": 49,
+      "information": 27
+    },
+    "issue_groups": {
+      "warning/Error_validating_code_running_without_terminology_services": 9,
+      "warning/TERMINOLOGY_TX_WARNING": 13,
+      "warning/http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": 27
+    },
+    "has_errors": false,
+    "validator_version": "7.0.1",
+    "implementation_guide": "ndhm.in#6.5.0",
+    "terminology": "n/a",
+    "validator_sha256": "1178b6a3a3fe98d9cd9545cadee505274967332466001d857e4d8bed7138a5bc",
+    "package_sha256": "fc5a7a539238fb30dd9134b4c915a62c8bc052db1e5d286af98d74a0a730cafe"
+  },
+  "unique_documents": 18
+}

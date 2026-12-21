@@ -1,0 +1,35 @@
+registry,method,endpoint,path_or_query,body,response_200,has_example
+HPR,GET,/apis/v1/masters/affiliated-board,,,AffiliatedBoardResponseDTO[],no
+HPR,GET,/apis/v1/masters/affiliated-board/states/{id},id,,AffiliatedBoard[],no
+HPR,GET,/apis/v1/masters/affiliated-board/{id},id,,AffiliatedBoardResponseDTO,no
+HPR,GET,/apis/v1/masters/colleges/{id},id,,CollegeResponseDTO[],no
+HPR,GET,/apis/v1/masters/colleges/{stateId}/{medicineId},stateId medicineId,,CollegeResponseDTO[],no
+HPR,GET,/apis/v1/masters/countries,,,CountriesResponseDTO[],no
+HPR,GET,/apis/v1/masters/countries/{id},id,,CountriesResponseDTO,no
+HPR,POST,/apis/v1/masters/courses,,CoursesRequestDTO,CoursesRequestDTO[],no
+HPR,GET,/apis/v1/masters/district,,,DistrictsResponseDTO[],no
+HPR,GET,/apis/v1/masters/district/{id},id,,DistrictsResponseDTO[],no
+HPR,GET,/apis/v1/masters/languages,,,PiLanguagesResponseDTO[],no
+HPR,GET,/apis/v1/masters/languages/{id},id,,PiLanguagesResponseDTO,no
+HPR,GET,/apis/v1/masters/medical-councils,,,MedicalCouncilResponseDTO[],no
+HPR,GET,/apis/v1/masters/medical-councils/name,medicineName,,MedicalCouncilResponseDTO[],no
+HPR,GET,/apis/v1/masters/nurse-councils,,,NurseCouncilsResponseDTO[],yes
+HPR,GET,/apis/v1/masters/states,,,StatesResponseDTO[],no
+HPR,GET,/apis/v1/masters/states/{id},id,,StatesResponseDTO,no
+HPR,GET,/apis/v1/masters/sub-districts,,,SubDistrictsResponseDTO[],no
+HPR,GET,/apis/v1/masters/sub-districts/{id},id,,SubDistrictsResponseDTO[],no
+HPR,GET,/apis/v1/masters/system-of-medicines,,,MedicalSystemResponseDTO[],no
+HPR,GET,/apis/v1/masters/universites,,,UniversityResponseDTO[],no
+HPR,GET,/apis/v1/masters/universites/{id},id,,UniversityResponseDTO[],no
+HFR,GET,/getPsuDetailsByMinistry,ministry,,object,no
+HPR,GET,/hpid/get/categories,role,,HpCategoriesDTO[],yes
+HPR,GET,/hpid/get/subCategories,categoryCode role,,HpSubCategoriesDTO[],yes
+HFR,POST,/v1.5/facility/fetch-facility-Sub-type,,UtilityFacilitySubTypeReqDto,object,yes
+HFR,POST,/v1.5/facility/fetch-facility-type,,UtilityFacilityTypeReqDto,object,yes
+HFR,GET,/v1.5/facility/get-master-data,type,,UtilityTypeDataResDto,yes
+HFR,GET,/v1.5/facility/get-master-types,,,MasterTypeResponseDto,yes
+HFR,POST,/v1.5/facility/get-owner-subtype,,SubTypeUtilityRequestDto,object,yes
+HFR,POST,/v1.5/facility/get-specialities,,SpecialitiesUtilityRequestDto,object,yes
+HFR,GET,/v1.5/facility/lgd/districts,stateCode,,UtilityCodeNameResDto[],yes
+HFR,GET,/v1.5/facility/lgd/states,,,StatesUtilityResponseDto[],yes
+HFR,GET,/v1.5/facility/lgd/subdistricts,districtCode,,UtilityCodeNameResDto[],yes

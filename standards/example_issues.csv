@@ -1,0 +1,16 @@
+module,method,path_key,body,example,field,rule,expected
+M1,POST,/abha/api/v3/enrollment/enrol/auth/init#create-abha-face-authentication,request,Init Transaction,$,required,authData
+M1,PATCH,/abha/api/v3/profile/account#child--child-abha,200,CHILD ABHA-Child Details,$.yearOfBirth,type,integer
+M1,PATCH,/abha/api/v3/profile/account#child--child-abha,200,CHILD ABHA-Child Details,$.monthOfBirth,type,integer
+M1,PATCH,/abha/api/v3/profile/account#child--child-abha,200,CHILD ABHA-Child Details,$.dayOfBirth,type,integer
+M1,POST,/abha/api/v3/enrollment/enrol/auth/init#login-face-auth-qr-v3-1,request,Init Transaction,$,required,authData
+M1,POST,/abha/api/v3/profile/account/abha/search#find-abha-mobile-otp,200,Postman saved response,$,type,array
+M1,POST,/abha/api/v3/profile/account/abha/search#find-abha-face,200,Postman saved response,$,type,array
+M1,POST,/abha/api/v3/profile/account/abha/search#find-abha-fingerprint,200,Postman saved response,$,type,array
+M1,POST,/abha/api/v3/profile/account/abha/search#find-abha-aadhaar-otp,200,Postman saved response,$,type,array
+M1,POST,/abha/api/v3/profile/account/abha/search#find-abha-iris,200,Postman saved response,$,type,array
+M1,PATCH,/abha/api/v3/profile/account#child--benefit-child-abha,200,CHILD ABHA-Child Details,$.yearOfBirth,type,integer
+M1,PATCH,/abha/api/v3/profile/account#child--benefit-child-abha,200,CHILD ABHA-Child Details,$.monthOfBirth,type,integer
+M1,PATCH,/abha/api/v3/profile/account#child--benefit-child-abha,200,CHILD ABHA-Child Details,$.dayOfBirth,type,integer
+M1,POST,/abha/api/v3/phr/web/login/abha/search#abha-address-login-mobile-otp,200,ABHA search,$.message,type,string
+M1,POST,/abha/api/v3/phr/web/login/abha/search#abha-address-login-aadhaar-otp,200,ABHA search,$.message,type,string

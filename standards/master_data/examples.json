@@ -1,0 +1,275 @@
+{
+  "/apis/v1/masters/nurse-councils": [
+    {
+      "id": 1,
+      "name": "Andhra Pradesh  Nurses Midwives And Health Visitors Council, Vijayawada",
+      "status": true,
+      "visibleStatus": true,
+      "position": 0,
+      "stateId": 2
+    },
+    {
+      "id": 2,
+      "name": "Arunachal Pradesh Nursing Council",
+      "status": true,
+      "visibleStatus": true,
+      "position": 0,
+      "stateId": 3
+    },
+    {
+      "id": 3,
+      "name": "Assam Nurses Midwives And Health Visitors Council, Guwahati",
+      "status": true,
+      "visibleStatus": true,
+      "position": 0,
+      "stateId": 4
+    }
+  ],
+  "/hpid/get/categories": [
+    {
+      "code": 1,
+      "name": "Doctor",
+      "subCategories": [
+        {
+          "code": "220",
+          "name": "Yoga and Naturopathy"
+        },
+        {
+          "code": "1",
+          "name": "Modern Medicine"
+        },
+        {
+          "code": "2",
+          "name": "Dentist"
+        }
+      ]
+    },
+    {
+      "code": 2,
+      "name": "Nurse",
+      "subCategories": [
+        {
+          "code": "9",
+          "name": "Registered Nurse and Registered Midwife (RN & RM)"
+        },
+        {
+          "code": "10",
+          "name": "Registered Lady Health Visitor (RLHV)"
+        },
+        {
+          "code": "7",
+          "name": "Registered Auxiliary Nurse Midwife(RANM)"
+        }
+      ]
+    },
+    {
+      "code": 6,
+      "name": "Pharmacist",
+      "subCategories": [
+        {
+          "code": "33",
+          "name": "Pharmacy"
+        }
+      ]
+    }
+  ],
+  "/hpid/get/subCategories": [
+    {
+      "code": "220",
+      "name": "Yoga and Naturopathy"
+    },
+    {
+      "code": "1",
+      "name": "Modern Medicine"
+    },
+    {
+      "code": "2",
+      "name": "Dentist"
+    }
+  ],
+  "/v1.5/facility/fetch-facility-Sub-type": {
+    "type": "FACILITY-SUB-TYPE",
+    "data": [
+      {
+        "code": "29",
+        "value": "Any Other"
+      },
+      {
+        "code": "1",
+        "value": "Block Primary Health Centre"
+      },
+      {
+        "code": "40",
+        "value": "Dispensary"
+      }
+    ]
+  },
+  "/v1.5/facility/fetch-facility-type": {
+    "type": "FACILITY-TYPE",
+    "data": [
+      {
+        "code": "9",
+        "value": "Blood Bank"
+      },
+      {
+        "code": "74",
+        "value": "Imaging Center"
+      },
+      {
+        "code": "35",
+        "value": "Day Care center "
+      }
+    ]
+  },
+  "/v1.5/facility/get-master-data": {
+    "type": "MEDICINE",
+    "data": [
+      {
+        "code": "H",
+        "value": "Homeopathy"
+      },
+      {
+        "code": "UN",
+        "value": "Unani"
+      },
+      {
+        "code": "SD",
+        "value": "Siddha"
+      }
+    ]
+  },
+  "/v1.5/facility/get-master-types": {
+    "masterTypes": [
+      {
+        "type": "MEDICINE",
+        "desc": "System Of Medicine"
+      },
+      {
+        "type": "OWNER",
+        "desc": "Ownership Of Facility"
+      },
+      {
+        "type": "OWNER-SUBTYPE",
+        "desc": "Ownership Subtype Of Facility"
+      }
+    ]
+  },
+  "/v1.5/facility/get-owner-subtype": {
+    "type": "CENTRAL-GOVERNMENT",
+    "data": [
+      {
+        "code": "MOHF",
+        "value": "Mo Health and Family Welfare"
+      },
+      {
+        "code": "MOR",
+        "value": "Mo Railways"
+      },
+      {
+        "code": "MOP",
+        "value": "Mo Power"
+      }
+    ]
+  },
+  "/v1.5/facility/get-specialities": {
+    "type": "SPECIALITIES",
+    "data": [
+      {
+        "code": "D-S44",
+        "value": "OralMedicine and Radiology"
+      },
+      {
+        "code": "D-S46",
+        "value": "Oral& Maxillofacial Surgery"
+      },
+      {
+        "code": "D-S45",
+        "value": "Periodontology"
+      }
+    ]
+  },
+  "/v1.5/facility/lgd/districts": [
+    {
+      "code": "1",
+      "name": "Anantnag"
+    },
+    {
+      "code": "623",
+      "name": "Bandipora"
+    },
+    {
+      "code": "3",
+      "name": "Baramulla"
+    }
+  ],
+  "/v1.5/facility/lgd/states": [
+    {
+      "code": "35",
+      "name": "Andaman And Nicobar Islands",
+      "districts": [
+        {
+          "code": "603",
+          "name": "Nicobars"
+        },
+        {
+          "code": "632",
+          "name": "North And Middle Andaman"
+        },
+        {
+          "code": "602",
+          "name": "South Andamans"
+        }
+      ]
+    },
+    {
+      "code": "28",
+      "name": "Andhra Pradesh",
+      "districts": [
+        {
+          "code": "745",
+          "name": "<NAME>"
+        },
+        {
+          "code": "744",
+          "name": "Anakapalli"
+        },
+        {
+          "code": "502",
+          "name": "Ananthapuramu"
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "name": "Arunachal Pradesh",
+      "districts": [
+        {
+          "code": "628",
+          "name": "Anjaw"
+        },
+        {
+          "code": "229",
+          "name": "Changlang"
+        },
+        {
+          "code": "230",
+          "name": "Dibang Valley"
+        }
+      ]
+    }
+  ],
+  "/v1.5/facility/lgd/subdistricts": [
+    {
+      "code": "6752",
+      "name": "Assar"
+    },
+    {
+      "code": "65",
+      "name": "Bhaderwah"
+    },
+    {
+      "code": "6747",
+      "name": "Bhagwah"
+    }
+  ]
+}
