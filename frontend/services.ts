@@ -9,7 +9,7 @@ export const scenarios:Record<string,string> = {
   pregnancy:"Pregnancy-related emergency", other:"Other critical emergency"
 }
 export const time = (value:string) => new Date(value).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'})
-export const ref = (item:Case) => item.id.slice(0,8).toUpperCase()
+export const ref = (item:{id:string}) => item.id.slice(0,8).toUpperCase()
 
 export async function api<T>(path:string, body?:object, poll=false):Promise<T> {
   const response = await fetch(path, {

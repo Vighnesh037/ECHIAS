@@ -1,5 +1,6 @@
 import {useState, useEffect, type FormEvent} from 'react'
 import {api, type Case, ref, scenarios, time} from './services'
+import {Identity} from './identity'
 
 export function Doctor(){
   const [active,setActive] = useState<Case|null>(null)
@@ -70,7 +71,7 @@ export function Doctor(){
       </div>:active.status==='approved'?<div className="rounded-xl p-5 bg-teal-50 text-teal-950">
         <h2>Hospital approved</h2>
         <p className="my-3">Approval expires at {time(active.expires_at)}.</p>
-        {ready?<p>Identification authorized. Fingerprint capture is not connected yet.</p>:
+        {ready?<Identity id={active.id}/>:
           <button className="primary" disabled={busy || !!error} onClick={async()=>{
             try{await api('/cases/'+active.id+'/identification');setReady(true)}
             catch(e){setError((e as Error).message)}

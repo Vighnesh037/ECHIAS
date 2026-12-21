@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react'
 import {api, type Case, scenarios, ref, time} from './services'
+import {IndependentChecks} from './identity'
 
 function Review({item,done}:{item:Case,done:(message:string)=>void}){
   const [busy,setBusy]=useState(false)
@@ -54,6 +55,7 @@ export function Hospital(){
       <p className="muted">Confirm the request with the emergency department before approving. Approval enables patient identification only.</p>
     </div>
     <p role="status" className="text-teal-900 font-semibold mb-4">{message}</p>
+    <IndependentChecks/>
     {error ? <div role="alert" className="card">Queue unavailable. Reconnecting…</div>:
       !items ? 'Loading…' : items.length===0 ?
       <div className="card text-center"><h2>No pending requests</h2><p className="muted">New cases appear here automatically.</p></div>:

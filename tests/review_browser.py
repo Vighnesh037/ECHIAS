@@ -11,8 +11,10 @@ def main():
         raise SystemExit("Use the isolated echias-test database")
     processes = []
     try:
-        for port, args, path in [(8181, [], "/"), (8182, ["--hospital"], "/hospital")]:
-            service = subprocess.Popen([sys.executable, "-m", "deployment.review", *args])
+        for port, args, path in [(8281, [], "/"), (8282, ["--hospital"], "/hospital"),
+                                 (8283, ["--scanner"], "/scanner")]:
+            service = subprocess.Popen([sys.executable, "-m", "deployment.review", *args],
+                                       env=dict(os.environ, ECHIAS_DEMO_PORT=str(port)))
             processes.append(service)
             for _ in range(50):
                 if service.poll() is not None:

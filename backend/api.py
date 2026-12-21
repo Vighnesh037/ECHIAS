@@ -1,6 +1,6 @@
 from fastapi import Depends
 
-from backend import auth, emergency
+from backend import auth, emergency, identification
 from backend.web import service
 from backend.registry import affiliations
 from backend.storage import connect
@@ -8,6 +8,7 @@ from backend.storage import connect
 app = service("ECHIAS")
 app.include_router(auth.router)
 app.include_router(emergency.router)
+app.include_router(identification.router)
 
 
 @app.get("/auth/me")

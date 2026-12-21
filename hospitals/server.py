@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from backend import auth
 from backend.emergency import event
+from backend.identification import independent
 from backend.registry import permitted
 from backend.storage import connect
 from backend.web import service
@@ -80,3 +81,26 @@ def decide(case_id: UUID, body: Decision, user=Depends(reviewer)):
             raise HTTPException(409, "Case no longer awaiting review")
         event(db, user, case_id, "hospital_" + body.decision, doctor=doctor, note=body.note)
         return dict(id=case_id, status=body.decision, reviewed_at=updated[0])
+
+
+@app.get("/checks")
+def checks(user=Depends(reviewer)):
+    with connect() as db, db.cursor(row_factory=dict_row) as cur:
+        return cur.execute("""SELECT s.id,s.doctor,i.deadline FROM case_status s
+                              JOIN identification i ON s.id=i.case_id
+                              WHERE s.hospital=%s AND s.status='approved'
+                              AND i.candidate IS NOT NULL AND i.outcome='review_requested'
+                              AND i.deadline>clock_timestamp()
+                              ORDER BY i.deadline""", (user.hospital,)).fetchall()
+
+
+class IndependentCheck(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    reference: str = Field(pattern="^ABHA[0-9]{6}$")
+    record_checked: Literal[True]
+
+
+@app.post("/checks/{case_id}")
+def check(case_id: UUID, body: IndependentCheck, user=Depends(reviewer)):
+    result = independent(case_id, user, body.reference)
+    return dict(status=result["status"])

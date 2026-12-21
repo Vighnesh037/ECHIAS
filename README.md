@@ -58,7 +58,33 @@ cd ..
 5. Match the case reference with the requesting department independently.
    Approve or reject the request in Hospital. Both screens refresh automatically.
    An approval unlocks the identification step only in the originating session.
-   Fingerprint capture and retrieval are still pending in this workflow.
+   Continue to identification and select **Start fingerprint scan**.
+
+### Synthetic fingerprint capture
+
+Run `python -m deployment.review --scanner` separately and open the
+[scanner simulator](http://127.0.0.1:8183/scanner). Enter the pairing code
+from the approved case. This code expires in three minutes. Try patient 1.
+
+* Choose **Simulate scan** and send the left index sample to search the
+  synthetic registry using the vector matcher.
+* Alternatively, download the generated left index PNG, choose **Upload PNG**
+  and send the file unmodified. Only simulator-generated samples are accepted.
+  The image matcher compares gradient templates against a separate enrollment
+  impression. Ambiguous or low-confidence images can fail even for a known fixture.
+* Confirm with a right index scan for the same patient, the fixture's DOB on
+  the doctor screen, or **Request hospital check**. For the latter, the hospital
+  reviewer must independently check a record and enter its ABHA reference.
+  For patient 1 the synthetic reference is ABHA000001. This check relies on
+  the reviewer's attestation. There is no external identity service.
+
+Failed attempts clear the candidate. Three failures leave the case unidentified.
+Verification alone does not release medical records. Keep the simulator private.
+It exposes synthetic fixtures and has no hardware liveness or device authentication.
+To disable synthetic capture, stop the scanner process and omit `--scanner`.
+The doctor and hospital APIs have no sample generation or upload routes.
+When hardware is available, replace the research scanner with a trusted adapter
+calling `backend.identification.receive` and validate it separately.
 
 The hospital server uses a shared PostgreSQL queue filtered by the signed-in
 hospital. Set ECHIAS_HOSPITAL_ID on the hospital process to restrict the server
@@ -111,7 +137,7 @@ registration status and authentication state in the test project.
 $env:COMPOSE_PROJECT_NAME = 'echias-test'
 $env:ECHIAS_PG_PORT = '55433'
 python -m database.setup
-python -m pytest -q tests/auth_postgres.py tests/foundation_postgres.py tests/review_postgres.py
+python -m pytest -q tests/auth_postgres.py tests/foundation_postgres.py tests/review_postgres.py tests/identity_postgres.py
 python tests/review_browser.py
 docker compose --env-file .env.foundation -f compose.foundation.yaml down
 ```
@@ -137,7 +163,7 @@ The [fingerprint demo](docs/fingerprint-research.md) uses synthetic samples. No 
 
 This branch keeps the working Streamlit clinician workflow and independent approval during the redesign. The patient and reviewer screens, raw Bundle display and simulator controls have been removed from the dashboard. The existing accountability and risk APIs remain available for regression testing.
 
-The separate React demo covers doctor login through hospital review. The Super Admin interface, patient verification, rule decisions, clinical retrieval and SMS delivery remain pending in that workflow. This prototype has no government connection or clinical authorization.
+The separate React demo covers doctor login through hospital review and synthetic patient verification. The Super Admin interface, rule decisions, clinical retrieval and SMS delivery remain pending in that workflow. This prototype has no government connection or clinical authorization.
 
 ## Development
 
