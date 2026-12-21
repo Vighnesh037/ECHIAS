@@ -18,13 +18,13 @@ applies versioned migrations. Set ECHIAS_PG_PORT consistently for setup and
 tests if the default port is busy. Repeating setup preserves existing data.
 Keep the generated, ignored .env.foundation file private and retain it alongside
 the Docker volume. Only provisioning and integration tests need the owner
-password. Supply only ECHIAS_APP_PASSWORD to backend processes.
+password. Supply ECHIAS_APP_PASSWORD and ECHIAS_OTP_KEY to backend processes.
 
 The registry holds 1,000 synthetic patients with two simulated fingerprints
 each, 100 doctors and 10 hospitals. DR10001 has two affiliations, DR10099 is
 suspended and DR10100 is expired. Patient contacts use simulated addresses.
-The operations database holds doctor and admin accounts without active
-passwords, 56 test scenarios and tables for cases, events and notifications.
+The operations database holds doctor and admin accounts, 56 test scenarios
+and tables for cases, events and notifications.
 These scenarios are registry references. The existing FHIR demo still uses
 its separate five-patient dataset.
 
@@ -35,6 +35,34 @@ New service code lives in backend/, synthetic registry generation in government/
 and migrations and seeds in database/. Research programs live in research/.
 The evaluation/ package keeps existing commands and archived results available.
 Run `python -m research.check` for the isolated four-provider regression suite.
+
+### Authentication API
+
+Setup creates private local demo credentials under .echias_state/enrollment/.
+Keep this directory outside the web root. For a synthetic account such as
+DR10001 or ADMIN01, use the password from its JSON file and import its otp
+value as a time-based authenticator secret. Both factors are provisioned on
+the same machine for simulation. Use separate trusted devices for real MFA.
+Supply the contents of otp.key as ECHIAS_OTP_KEY. Serve backend.api:app
+behind same-origin HTTPS for Secure cookies.
+
+Send X-ECHIAS set to 1 on POST requests. POST /auth/login accepts account
+and password and returns a three-minute challenge and eligible hospital IDs.
+POST /auth/verify accepts challenge, hospital (null for ADMIN01) and a six-digit
+code. Sessions expire after 15 idle minutes or eight hours. POST /auth/logout
+revokes the session. GET /doctor/profile shows the selected HFR affiliation.
+GET /admin/hpr and /admin/hfr expose the simulated directories to admins.
+
+Run integration tests in a separate PowerShell session. These tests change
+registration status and authentication state in the test project.
+
+```powershell
+$env:COMPOSE_PROJECT_NAME = 'echias-test'
+$env:ECHIAS_PG_PORT = '55433'
+python -m database.setup
+python -m pytest -q tests/auth_postgres.py tests/foundation_postgres.py
+docker compose --env-file .env.foundation -f compose.foundation.yaml down
+```
 
 ## Run the existing demo
 

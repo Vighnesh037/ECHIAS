@@ -9,6 +9,7 @@ import psycopg
 from psycopg import sql
 
 from database.seeds import operations
+from database.enroll import enroll
 from government.fixtures import registry
 
 CONFIG = Path(".env.foundation")
@@ -62,6 +63,8 @@ def main():
             db.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO echias_app").format(sql.Identifier(name)))
     migrate("registry", registry)
     migrate("operations", operations)
+    with owner("operations") as db, db.transaction():
+        enroll(db)
 
 
 if __name__ == "__main__":
