@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 import emergency_store
 import main
 from audit.journal import initialize, reconcile, status
-from audit_checkpoint import CheckpointError, create_checkpoint, init_keys, verify_checkpoints
+from audit.checkpoint import CheckpointError, create_checkpoint, init_keys, verify_checkpoints
 from emergency_store import case_history, state_directory, transaction
 from tests.test_emergency_access import critical, issue, new_case
 from tests.test_emergency_cases import CASE, auth, client

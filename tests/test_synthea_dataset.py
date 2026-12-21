@@ -3,7 +3,7 @@ import json
 import pytest
 
 from emergency_store import state_directory
-from synthea_dataset import build_dataset
+from patient_generation.synthea import build_dataset
 from tests.test_synthea_import import fixture_rows, save
 
 

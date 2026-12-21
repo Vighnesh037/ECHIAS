@@ -1,1 +1,1 @@
-"""Streamlit views for emergency access, patients and institutional reviewers."""
+"""Interim Streamlit views for the synthetic emergency workflow."""

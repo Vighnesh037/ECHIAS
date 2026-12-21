@@ -1,4 +1,4 @@
-"""Evaluate the Module 2 matcher with generated, non-biometric reference vectors."""
+"""Evaluate the synthetic matcher with generated vectors or procedural images."""
 import argparse
 import json
 from collections import Counter

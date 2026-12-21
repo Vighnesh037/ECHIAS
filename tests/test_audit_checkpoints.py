@@ -7,8 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-import audit_checkpoint
-from audit_checkpoint import CheckpointError, create_checkpoint, init_keys, verify_checkpoints
+from audit import checkpoint as audit_checkpoint
+from audit.checkpoint import CheckpointError, create_checkpoint, init_keys, verify_checkpoints
 from emergency_store import audit_digest, canonical, case_history, record_event, save_case, transaction
 from risk.discovery import append as append_discovery, record_search
 
@@ -188,7 +188,7 @@ def test_missing_latest_anchor_is_detected_with_external_sequence_floor(paths):
 def test_periodic_operator_signs_new_events_and_stops_on_rollback(paths, monkeypatch, capsys):
     archive, private, public = paths
     seed_events()
-    monkeypatch.setattr(sys, "argv", ["audit_checkpoint.py", "watch", "--archive", str(archive),
+    monkeypatch.setattr(sys, "argv", ["audit.checkpoint", "watch", "--archive", str(archive),
                         "--private-key", str(private), "--public-key", str(public), "--interval-seconds", "5"])
     ticks = []
 
@@ -213,7 +213,7 @@ def test_periodic_operator_signs_new_events_and_stops_on_rollback(paths, monkeyp
 
 def test_interrupted_verification_exits_unsuccessfully(paths, monkeypatch):
     archive, _, public = paths
-    monkeypatch.setattr(sys, "argv", ["audit_checkpoint.py", "verify", "--archive", str(archive),
+    monkeypatch.setattr(sys, "argv", ["audit.checkpoint", "verify", "--archive", str(archive),
                                       "--public-key", str(public)])
 
     def interrupt(*args, **kwargs):

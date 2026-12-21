@@ -18,7 +18,7 @@ def test_dashboard_checks_services_concurrently_and_shows_actual_availability(mo
     second_started = Event()
     healthy = {"status": "healthy"}
     responses = {
-        "http://api/": (200, {}),
+        "http://api/": (200, {"raw_demo_enabled": True, "simulation_auth_required": True}),
         "http://api/health": (200, healthy),
         "http://hip1/health": (200, {**healthy, "hip_id": "HIP-1"}),
         "http://hip2/health": (200, {**healthy, "hip_id": "HIP-2", "simulation": {"outage_enabled": True}}),
@@ -44,6 +44,10 @@ def test_dashboard_checks_services_concurrently_and_shows_actual_availability(mo
     monkeypatch.setattr(requests, "get", get)
     screen = AppTest.from_file(str(DASHBOARD)).run(timeout=10)
     assert not screen.exception
+    assert [tab.label for tab in screen.tabs] == ["Request and retrieve", "Review and approve"]
+    assert not screen.sidebar.selectbox and not screen.sidebar.text_input and not screen.sidebar.button
+    assert not screen.get("link_button") and not screen.get("json")
+    assert not any(item.label == "Retrieve raw demo Bundles" for item in screen.button)
     assert [(metric.label, metric.value) for metric in screen.metric] == [
         ("ECHIAS API", "ONLINE"),
         ("HIP-1", "ONLINE"),
@@ -55,3 +59,17 @@ def test_dashboard_checks_services_concurrently_and_shows_actual_availability(mo
         ("HIP-7", "UNHEALTHY"),
         ("HIP-8", "OFFLINE"),
     ]
+
+
+def test_retired_views_clear_clinical_session_without_requesting_data(monkeypatch):
+    get = Mock(side_effect=AssertionError("A retired view must not call the API"))
+    monkeypatch.setattr(requests, "get", get)
+    for view in ("patient", "reviewer"):
+        screen = AppTest.from_file(str(DASHBOARD))
+        screen.session_state["emergency_clinician"] = "old-session"
+        screen.query_params["view"] = view
+        screen.run(timeout=10)
+        assert not screen.exception and not screen.text_input
+        assert screen.error[0].value == "This dashboard view is unavailable."
+        assert "emergency_clinician" not in screen.session_state
+    get.assert_not_called()

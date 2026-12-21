@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 import httpx
 from fastapi import HTTPException
 
-from oidc_auth import config, trusted_url, verify_access_token
+from oidc.auth import config, trusted_url, verify_access_token
 
 CALLBACK_HOST = "127.0.0.1"
 CALLBACK_PORT = 8765

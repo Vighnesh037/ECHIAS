@@ -1,6 +1,6 @@
 import pytest
 
-from fingerprint_lab import build_gallery, evaluate, percentile_latency
+from evaluation.fingerprints import build_gallery, evaluate, percentile_latency
 from fingerprints.matching import FEATURE_COUNT, Match, Matcher, Probe
 
 

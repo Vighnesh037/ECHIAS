@@ -1,4 +1,4 @@
-"""Verify access tokens and signed MFA claims from the configured OIDC issuer."""
+"""Verify access tokens and signed MFA claims from the configured issuer."""
 import json
 import os
 import re

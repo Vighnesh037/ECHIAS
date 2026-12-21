@@ -1,6 +1,8 @@
-# Phase 2 decisions
+# Archived Phase 2 decisions
 
-Recorded 21 December 2026 for the synthetic prototype. The November 20 architecture determines module ownership and the 63 capability IDs. The December 17 handbook supplies implementation guidance, acceptance tests and proposed experiments. The [capability tracker](../phase2-capabilities.md) connects each ID to code and evidence.
+These decisions document the earlier prototype. See the [current scope](../../README.md#branch-scope) for the redesign.
+
+Recorded 21 December 2026 for the synthetic prototype. The November 20 architecture determines module ownership and the 63 capability IDs. The December 17 handbook supplies implementation guidance, acceptance tests and proposed experiments. The [capability tracker](phase2-capabilities.md) connects each ID to code and evidence.
 
 | Handbook item | Decision | Implementation or evaluation |
 | --- | --- | --- |

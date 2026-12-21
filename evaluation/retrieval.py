@@ -2,19 +2,14 @@
 import argparse
 import json
 import os
-from statistics import fmean, quantiles
+from statistics import fmean
 from uuid import UUID
 
 import httpx
 
+from evaluation.metrics import percentiles
+
 API = "http://127.0.0.1:8000"
-
-
-def percentiles(values):
-    if not values:
-        return None
-    cuts = quantiles(values, n=100, method="inclusive") if len(values) > 1 else [values[0]] * 99
-    return {f"p{p}": round(cuts[p - 1], 2) for p in (50, 95, 99)}
 
 
 def measure(case_id, samples, credential):

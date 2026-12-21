@@ -9,7 +9,7 @@ from providers.config import BUNDLED_HIPS, ROOT, data_directory
 from patient_generation.consultation import Consultation
 from patient_generation.observations import build_observation
 
-DATASET = Path(__file__).resolve().parent / "patient_generation"
+DATASET = Path(__file__).resolve().parent
 
 
 def bundles():

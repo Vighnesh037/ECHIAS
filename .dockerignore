@@ -18,3 +18,5 @@ patient_generation
 care_contexts.json
 tests
 docs
+evaluation
+**/node_modules

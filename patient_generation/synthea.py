@@ -7,11 +7,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from clinical.evidence import CATEGORIES, source_evidence
-from gen_all import DATASET, bundles, generate, write_json
+from patient_generation.generate import DATASET, bundles, generate, write_json
 from patient_generation.faults import apply_faults
 from patient_generation.synthea_import import MAPPING_VERSION, import_population
 from providers.config import BUNDLED_HIPS
-from testbed_manifest import build_manifest
+from patient_generation.inventory import build_manifest
 
 SYNTHEA_VERSION = "3.4.0"
 SYNTHEA_SHA256 = "38678aab1e667d26671163824aad60ee5e30fa366f3d59d5ea5765ebb5702432"

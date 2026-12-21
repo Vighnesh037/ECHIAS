@@ -24,7 +24,7 @@ audit events. The facility risk monitor counts distinct searched captures.
 ## Reproduce the image study
 
 ```powershell
-python fingerprint_lab.py --images --seed 42 --trials 100 --gallery-sizes 5 100 500 1000 --no-timing
+python -m evaluation.fingerprints --images --seed 42 --trials 100 --gallery-sizes 5 100 500 1000 --no-timing
 ```
 
 The image study generates its own 64×64 grayscale ridge fields in memory. Each identity

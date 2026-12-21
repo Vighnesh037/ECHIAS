@@ -1,6 +1,6 @@
 # ECHIAS synthetic prototype evaluation
 
-The integrated path starts with identity corroboration, opens a pending case, obtains independent approval, and retrieves only the authorized evidence categories. The dashboard can show evidence as providers respond. A separate patient portal and facility reviewer queue support inspection and correction after the event. See the [Phase 2 tracker](phase2-capabilities.md) for each capability's evidence and remaining validation.
+The integrated path starts with identity corroboration, opens a pending case, obtains independent approval, and retrieves only the authorized evidence categories. The dashboard can show evidence as providers respond. The accountability and facility review APIs remain covered by regression tests. The [archived Phase 2 matrix](archive/phase2-capabilities.md) records the earlier scope.
 
 ## Nine modules
 
@@ -11,9 +11,9 @@ The integrated path starts with identity corroboration, opens a pending case, ob
 | 3 · Authorization | Independent decisions, scoped emergency tokens, expiry, replay checks, revocation and reviewed emergency fallback | [Authorization comparison](../evaluation/results/authorization.json) |
 | 4 · Federation | Scoped requests, concurrent providers and progressive evidence with per-source status | [Retrieval trials](../evaluation/results/federation.json) |
 | 5 · Clinical evidence | Source attribution, record freshness, duplicate grouping, conflicts and distinct missing-data states | [Clinical comparison](../evaluation/results/clinical.json) |
-| 6 · Audit and patient accountability | Verifiable case and discovery histories, separately signed checkpoints, outage recovery, patient notices and concern review | [Audit operator commands](../README.md#module-6-audit-checkpoints) |
-| 7 · Facility review | Audited observations, facility-scoped reviewer queues and reasoned decisions that can be overturned | [Review workflow](../README.md#module-7-risk-monitoring-and-review) · [Risk comparison](../evaluation/results/risk.json) |
-| 8 · Dashboard and deployment | Requester, approver, reviewer and patient interfaces, Compose startup and protected metrics | [Deployment smoke test](platform.md) · [Scripted interface checks](../evaluation/results/dashboard.json) |
+| 6 · Audit and patient accountability | Verifiable case and discovery histories, separately signed checkpoints, outage recovery, patient notices and concern review | [Audit operator commands](operations.md#audit-checkpoints) |
+| 7 · Facility review | Audited observations, facility-scoped reviewer queues and reasoned decisions that can be overturned | [Review workflow](operations.md#risk-monitoring-and-review) · [Risk comparison](../evaluation/results/risk.json) |
+| 8 · Dashboard and deployment | Requester and approval workflow, Compose startup and protected metrics | [Deployment smoke test](platform.md) · [Scripted interface checks](../evaluation/results/dashboard.json) |
 | 9 · Evaluation | An isolated full-suite launcher and repeatable comparisons with aggregate results and redacted retrieval trials | [Experiment code](../evaluation/) |
 
 ## Identity and authorization
@@ -76,12 +76,14 @@ The offline HL7 validator returned zero errors and 3,770 warnings on the 332-doc
 
 ## Reproduce
 
-Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers. The Step 1 run at `742b337` passed 345 tests in 227 seconds and emitted one Starlette test-client deprecation warning.
+Install the repository requirements in a Python virtual environment. The regression launcher and timing comparison start their own API and HIP processes on dynamically allocated loopback ports with temporary SQLite state. The dashboard can keep running while the tests exercise their own providers.
+
+The cleanup run passed 337 tests in 219 seconds with one Starlette test-client deprecation warning. The earlier run at `742b337` passed 345 tests. We removed placeholder checks and tests for retired portal workflows. A new test verifies that retired dashboard links clear the session without requesting data.
 
 ```shell
 python -m evaluation.check
-python fingerprint_lab.py --images --seed 42 --trials 100 --gallery-sizes 5 100 500 1000 --no-timing
-python benchmark_authorization.py --samples 5
+python -m evaluation.fingerprints --images --seed 42 --trials 100 --gallery-sizes 5 100 500 1000 --no-timing
+python -m evaluation.authorization --samples 5
 python -m evaluation.federation --batches 5 --concurrency 3 --seed 42
 python -m evaluation.clinical
 python -m evaluation.risk --seed 42

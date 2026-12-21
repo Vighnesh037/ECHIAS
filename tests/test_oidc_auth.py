@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 from jwt.algorithms import RSAAlgorithm
 
-import oidc_auth
+from oidc import auth as oidc_auth
 from main import app
 
 ISSUER = "http://127.0.0.1:8080/realms/echias"

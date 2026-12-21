@@ -8,6 +8,14 @@ from deployment.provision import initialize
 from deployment.setup import ACCOUNTS, generate
 from deployment.telemetry import MeasuredService
 from emergency_tokens import key_directory
+from main import app
+
+
+def test_api_health_probe_does_not_require_credentials():
+    with TestClient(app) as client:
+        response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "healthy"
 
 
 def test_reprovision_keeps_identity_and_publishes_only_public_keys(tmp_path, monkeypatch):

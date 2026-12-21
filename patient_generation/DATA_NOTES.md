@@ -1,7 +1,7 @@
 # Synthetic ABDM FHIR bundles - data notes
 
 All patients, doctors, facilities and IDs are fictitious (ABHA `00-0000-0000-000N`; bundles carry the HL7 `HTEST` security label).
-Basis: ABDM FHIR IG **ndhm.in 7.0.0** on FHIR **R4 4.0.1**; template `OPConsultNote-example-05`. Generator: `gen_all.py` (deterministic).
+The synthetic fixtures use ABDM FHIR IG **ndhm.in 7.0.0** on FHIR **R4 4.0.1** and the `OPConsultNote-example-05` template. Run `python -m patient_generation.generate` to regenerate them deterministically.
 
 | Patient | HIP1 | HIP2 | Planted case |
 |---|---|---|---|

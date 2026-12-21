@@ -1,5 +1,5 @@
 {
-  "generated_with": "gen_all.py",
+  "generated_with": "python -m patient_generation.generate",
   "ig": "ndhm.in#7.0.0",
   "fhir": "R4 4.0.1",
   "bundles": [

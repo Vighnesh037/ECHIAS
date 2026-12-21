@@ -12,8 +12,8 @@ from time import perf_counter
 
 import httpx
 
-from benchmark_federation import percentiles
 from evaluation.local import environment, providers, service
+from evaluation.metrics import percentiles
 
 
 ARMS = ("sequential", "parallel_wait", "parallel_progressive")

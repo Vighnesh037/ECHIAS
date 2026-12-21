@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from clinical.summary import clinical_summary
 from clinical.evidence import source_evidence
-from gen_all import bundles
+from patient_generation.generate import bundles
 from patient_generation.faults import INVALID_DOCUMENT, STALE_DOCUMENT, apply_faults
 
 NOW = datetime(2026, 11, 26, tzinfo=timezone.utc)

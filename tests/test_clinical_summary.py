@@ -4,7 +4,7 @@ import pytest
 
 from clinical.summary import clinical_summary
 from clinical.evidence import source_evidence, validate_provider_evidence
-from gen_all import bundles
+from patient_generation.generate import bundles
 
 NOW = datetime(2026, 11, 26, tzinfo=timezone.utc)
 SCOPES = ["allergies", "active_medications", "critical_conditions"]

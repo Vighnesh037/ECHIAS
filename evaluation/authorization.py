@@ -11,8 +11,8 @@ from unittest.mock import patch
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from benchmark_federation import percentiles
 from emergency_tokens import provision_key, verify_token
+from evaluation.metrics import percentiles
 from fallback_policy import record_outage, restore_coverage
 from main import app
 from providers.config import ROOT

@@ -32,6 +32,6 @@ Mapping version 3 generates an XHTML summary for each imported resource from the
 Rebuild into a new directory to reproduce the corrected cohort. Older datasets keep their original inventories and can still be read. Seed 4273 produced 100 Synthea patients plus the five reference patients and 332 documents. Nine of the 18 reference bundles declare the ABDM consultation profiles. The others and the Synthea extracts receive applicable base R4 checks. The cached study guide identifies itself as `ndhm.in#7.0.0` and marks its package as `notForPublication`. Validation here establishes behavior against that package version. External terminology validation and independent ABDM certification remain open.
 
 ```powershell
-python synthea_dataset.py .echias_datasets/study-v3 --jar .echias_datasets/synthea-3.4.0.jar
+python -m patient_generation.synthea .echias_datasets/study-v3 --jar .echias_datasets/synthea-3.4.0.jar
 python -m clinical.validate_dataset .echias_datasets/study-v3 --schema .echias_datasets/fhir-r4.schema.zip --validator-jar .echias_datasets/validator_cli-7.0.1.jar
 ```

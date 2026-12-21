@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 
 from providers.app import create_app
 from providers.config import HIP_NUMBERS
-from testbed_manifest import build_manifest
+from patient_generation.inventory import build_manifest
 
 
 @pytest.fixture(params=HIP_NUMBERS)

@@ -22,10 +22,10 @@ For a five-provider dataset, set the following environment in each native termin
 ```powershell
 $env:ECHIAS_HIP_COUNT = "5"
 $env:ECHIAS_DATASET_ROOT = "C:\path\to\synthetic-dataset"
-python testbed_manifest.py
+python -m patient_generation.inventory
 ```
 
-Use the existing native authentication and signing-key setup. Run `python run_hip.py 1` through `python run_hip.py 5`, each in its own terminal, then start the API and dashboard. The API's `GET /` lists its configured providers. The dashboard shows their health and simulator controls. [Native launch instructions](../README.md)
+Use the existing native authentication and signing-key setup. Run `python -m deployment.service hip1` through `python -m deployment.service hip5`, each in its own terminal, then start the API and dashboard. The API's `GET /` lists its configured providers. The dashboard shows their health. [Native launch instructions](native.md)
 
 ## One-use grants
 
@@ -43,3 +43,106 @@ All workers for the same HIP must share one writable local state directory. Each
 The next successful consumption removes markers that expired at least 30 seconds ago. That retention interval never extends grant validity. For a retry, the federation API must issue a fresh grant. Preserve the state directory across worker restarts. Deleting or restoring an old copy of the store loses replay history. Before resetting a test environment, stop issuance and let outstanding grants expire. The current design covers processes sharing a local SQLite file on one host. Multi-host replicas require a shared transactional store.
 
 Run the replay test with `python -m pytest -q tests/test_provider_scope.py`. It races two independent HIP processes on loopback, verifies a single successful disclosure and checks the same grant again after both processes have stopped and a replacement starts.
+
+## Care-context discovery
+
+Emergency retrieval uses the synthetic patient key to look up provider and
+document IDs in `care_contexts.json`. The raw Bundle demo route
+`GET /federated/patients/{patient_key}/records` also uses these links when enabled. The federation API reads the directory for each lookup and resolves provider
+IDs using configured HIP URLs. Each provider response must match the linked
+document ID.
+
+| Lookup | HTTP | Result |
+| --- | --- | --- |
+| P1 through P4, all linked HIPs online | 200 | `complete`, four sources |
+| P5, HIP-1 and HIP-3 online | 200 | `complete`, two sources |
+| P5, HIP-3 offline | 200 | `partial`, one of two sources successful |
+| P5, both linked HIPs offline | 503 | Two individual source outcomes |
+| Key absent from the directory | 404 | `unknown_patient`, zero provider requests |
+| Directory missing or invalid | 503 | `discovery_unavailable`, zero provider requests |
+
+Completeness is relative to the links in the local directory. The demo supports
+one document per patient per HIP. Case and surrounding whitespace in the
+synthetic key are ignored. Emergency retrieval sends one scoped request per linked provider. The raw demo
+uses separate record and metadata requests and supports HIP-local patient IDs.
+
+### Regenerate the demo patients
+
+From the repository root, run `python -m patient_generation.generate` to regenerate the 18
+provider documents and their care-context links. To build a separate copy, pass an output
+root, for example `python -m patient_generation.generate .echias_datasets/demo-output`. Both commands use the same
+provider directory layout. Restart any running HIP after changing its files
+because each simulator loads its records at startup.
+
+| File | Purpose |
+| --- | --- |
+| `patient_generation/scenarios.json` | Synthetic patient profiles, consultations and provider assignments |
+| `patient_generation/consultation.py` | Builds the HIP-1 and HIP-2 consultation documents with deterministic IDs |
+| `patient_generation/observations.py` | Builds the HIP-3 and HIP-4 vital-sign documents for those patients |
+| `patient_generation/manifest.json` | Case descriptions, expected retrieval evidence, terminology notes and historical validation status for the eight original consultation fixtures |
+| `patient_generation/DATA_NOTES.md` | Source notes on synthetic data and validation limits |
+| `python -m patient_generation.inventory` | Prints the inventory and SHA-256 hashes of the files currently installed in all four HIPs |
+
+The live federation tests read each consultation's `expected_evidence` from the manifest. They check the returned source file, Bundle ID and scenario-specific allergy or prescription fields. The P2 outage case verifies that HIP-2 still returns its recorded dose when HIP-1 is unavailable.
+
+The supplied scenarios deliberately include annotations inside clinical text.
+P3 also carries an oral route code alongside an inhaled dosage description in
+the supplied consultation data. These fixture details matter when evaluating
+conflict detection. The generation checks compare fixtures and resolve local
+references. Formal FHIR profile and terminology validation is separate.
+
+Run `python -m pytest tests/test_patient_generation.py tests/test_testbed.py` for the generation and local HIP
+checks. For the full live suite, run `python -m evaluation.check`.
+It starts its own local API and four HIPs, runs pytest and cleans up their temporary state.
+
+## Synthea research dataset
+
+Download the pinned [Synthea 3.4.0 release JAR](https://github.com/synthetichealth/synthea/releases/tag/v3.4.0) and use Java 21 to build the local cohort. The generated corpus includes 100 Synthea patients (`P101` through `P200`) and the five reference scenarios already used in the dashboard.
+
+```powershell
+python -m patient_generation.synthea .echias_datasets/m1-100 --jar path/to/synthea-with-dependencies.jar
+python -m patient_generation.synthea .echias_datasets/m1-faults --jar path/to/synthea-with-dependencies.jar --faults
+```
+
+The builder pins the JAR SHA-256, seed 4273, simulation date of 1 October
+2026, and versioned export settings. It records the configuration digest and
+SHA-256 of every published dataset file in `dataset_manifest.json`. To check
+reproducibility, repeat the build into a second directory and compare the
+manifests. A repeat into the same directory succeeds only when the generated
+manifest and existing data files agree. Use `--export-dir` to import existing
+native Synthea R4 transaction exports.
+
+Synthea extracts are assigned by resource type and encounter context.
+HIP-1 holds the patient anchor plus conditions and allergies, HIP-2 holds
+medications, HIP-3 holds routine supported observations, and HIP-4 holds
+supported acute encounter observations. Each HIP owns its own files and local
+references. The generated identity directory uses synthetic patient keys and
+birth dates and includes no raw source narratives or captured fingerprints.
+The builder checks scoped document structure, reference associations and
+inventory ownership. Full external FHIR profile validation remains separate.
+
+In every API, HIP and dashboard terminal, set the same dataset selection
+before launching the services.
+
+```powershell
+$env:ECHIAS_DATASET_ROOT = (Resolve-Path .echias_datasets/m1-100).Path
+```
+
+Set `ECHIAS_TEST_ADMIN_TOKEN` in each HIP terminal if you want to change
+simulated outages or delays in this dataset. Pass the value as a bearer credential on simulation API requests. The API and HIPs default to a state directory
+inside the selected dataset. Provision its signing key with
+`python emergency_tokens.py`. If you set `ECHIAS_STATE_DIR` explicitly, use
+a separate directory for each dataset to keep case IDs and grants isolated.
+
+Use the generated `patient_registry.json` for synthetic birth dates. P101
+has lookup identifier `00-0000-0000-0101`. The optional fault dataset includes
+an offline `fault_scenarios.json` answer key with 12 labeled cases, including
+duplicate and conflicting evidence, stale data, a deliberately wrong-patient
+resource, missing evidence, and simulated provider failures. The answer key
+and pseudonymous evaluation IDs stay outside the API and dashboard responses.
+
+In the verified mapping v3 run, 100 Synthea patients contributed 314 provider
+documents and 3,326 clinical entries. The clean dataset contained 332 documents
+including the reference fixtures. All passed offline schema and profile checks.
+The fault overlay includes a wrong-patient reference that the live projection
+checks quarantine. [Validation details](clinical-validation.md)

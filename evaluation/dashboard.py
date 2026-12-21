@@ -8,10 +8,10 @@ from time import perf_counter
 
 from streamlit.testing.v1 import AppTest
 
-from benchmark_federation import percentiles
 from clinical.evidence import source_evidence
 from clinical.summary import clinical_summary
-from gen_all import bundles
+from evaluation.metrics import percentiles
+from patient_generation.generate import bundles
 
 
 def partial_result():

@@ -47,7 +47,7 @@ def test_configured_twelfth_provider_serves_only_approved_sparse_context(tmp_pat
     }), encoding="utf-8")
     env = environment(tmp_path)
     env.update(ECHIAS_HIP_COUNT="12", ECHIAS_DATASET_ROOT=str(dataset))
-    manifest = subprocess.run([sys.executable, "-B", "testbed_manifest.py"], cwd=ROOT, env=env,
+    manifest = subprocess.run([sys.executable, "-B", "-m", "patient_generation.inventory"], cwd=ROOT, env=env,
                               capture_output=True, check=True, text=True, timeout=30)
     assert json.loads(manifest.stdout)["providers"]["HIP-12"]["P5"]["bundle_id"] == document
     with service("hip12", tmp_path, env) as provider:

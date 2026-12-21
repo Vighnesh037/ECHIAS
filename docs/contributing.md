@@ -1,6 +1,8 @@
 # Run ECHIAS from a fresh clone
 
-Share the [dev1 branch](https://github.com/Vighnesh037/ECHIAS/tree/dev1). If the repository is private, each contributor needs access through their own GitHub account. A clone includes the four provider inventories, 18 synthetic records for five patients, and all setup scripts. No hidden files need to be sent separately.
+The [dev1 branch](https://github.com/Vighnesh037/ECHIAS/tree/dev1) is the shared baseline. Once the cleaned branch is published, replace `dev1` in the clone command with `feature/core-flow` to get this version. Follow the instructions in the checked-out branch because the dashboard and command names differ between versions.
+
+If the repository is private, each contributor needs access through their own GitHub account. A clone includes the four provider inventories, 18 synthetic records for five patients, and the setup scripts. No hidden files need to be sent separately.
 
 ## Start the local demo
 
@@ -32,4 +34,4 @@ For local tests, create a virtual environment with `python -m venv .venv`. Use i
 
 On macOS/Linux, use `.venv/bin/python` for each command. The regression suite starts temporary services with isolated state. The smoke test creates a synthetic case in the running Compose stack.
 
-Stage only the intended files. Check `git status --short` and `git diff --cached` before committing. Push your feature branch to a repository you can write to and open a pull request targeting `dev1`. Include the tests you ran and any remaining limitations.
+Stage only the intended files. Check `git status --short` and `git diff --cached` before committing. Push your feature branch to a repository you can write to and open a pull request targeting the branch you started from. Include the tests you ran and any remaining limitations.

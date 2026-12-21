@@ -1,4 +1,7 @@
-"""Check the selected synthetic provider inventories against their care-context links."""
+"""Check the selected synthetic provider inventories against their care-context links.
+
+Run from the repository root with python -m patient_generation.inventory.
+"""
 import hashlib
 import json
 from pathlib import Path

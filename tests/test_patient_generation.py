@@ -1,10 +1,10 @@
 import json
 
-from gen_all import DATASET, generate
 import pytest
 
+from patient_generation.generate import DATASET, generate
+from patient_generation.inventory import build_manifest
 from providers.config import HIP_NUMBERS, ROOT, data_directory
-from testbed_manifest import build_manifest
 
 
 def references(node):

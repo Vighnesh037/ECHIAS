@@ -8,7 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from oidc_auth import verify_access_token
+from oidc.auth import verify_access_token
 from patients.registry import load_patients
 from staff_registry import current, registry
 

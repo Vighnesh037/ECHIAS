@@ -7,9 +7,9 @@ python -m deployment.setup
 docker compose --env-file .echias_state/compose.env up --build --wait
 ```
 
-Open the [clinician dashboard](http://127.0.0.1:8501), [patient portal](http://127.0.0.1:8501/?view=patient), [reviewer portal](http://127.0.0.1:8501/?view=reviewer), or [API docs](http://127.0.0.1:8000/docs).
+Open the [clinician dashboard](http://127.0.0.1:8501) or [API docs](http://127.0.0.1:8000/docs).
 
-The setup command generates separate random credentials in the ignored file `.echias_state/compose.env` and preserves them on repeat runs. Use the `CLINICIAN_1`, `APPROVER_1`, `PATIENT_1`, and `REVIEWER_1` token entries in their respective dashboard forms. Use separate browser sessions for requester and approver. Patient P1's synthetic identifier is `00-0000-0000-0001` and the date of birth is `1974-03-15`.
+The setup command generates separate random credentials in the ignored file `.echias_state/compose.env` and preserves them on repeat runs. Use `ECHIAS_CLINICIAN_1_TOKEN` and `ECHIAS_APPROVER_1_TOKEN` in the dashboard. Use separate browser sessions for requester and approver. Patient P1's synthetic identifier is `00-0000-0000-0001` and the date of birth is `1974-03-15`.
 
 If the default ports are occupied, append `ECHIAS_API_PORT=18470` and `ECHIAS_DASHBOARD_PORT=18471` on separate lines in the credentials file before starting Compose. Then use the corresponding ports in your browser.
 

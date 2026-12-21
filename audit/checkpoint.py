@@ -1,4 +1,4 @@
-"""Sign and verify external checkpoints of the SQLite emergency audit history."""
+"""Sign and verify external checkpoints of the case and discovery audit histories."""
 import argparse
 import base64
 import hashlib
