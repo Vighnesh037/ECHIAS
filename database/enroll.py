@@ -20,7 +20,8 @@ def enroll(db):
             file.write(Fernet.generate_key())
     cipher = Fernet(key.read_bytes())
     hasher = PasswordHasher()
-    for account, in db.execute("SELECT id FROM accounts WHERE password_hash IS NULL FOR UPDATE").fetchall():
+    for account, in db.execute("""SELECT id FROM accounts WHERE role='super_admin'
+                                  AND password_hash IS NULL FOR UPDATE""").fetchall():
         path = DIRECTORY / f"{account}.json"
         if not path.exists():
             with path.open("x") as file:

@@ -18,7 +18,8 @@ applies versioned migrations. Set ECHIAS_PG_PORT consistently for setup and
 tests if the default port is busy. Repeating setup preserves existing data.
 Keep the generated, ignored .env.foundation file private and retain it alongside
 the Docker volume. Only provisioning and integration tests need the owner
-password. Supply ECHIAS_APP_PASSWORD and ECHIAS_OTP_KEY to backend processes.
+password. Supply ECHIAS_APP_PASSWORD to the backend. Only Super Admin
+verification also needs ECHIAS_OTP_KEY.
 
 The registry holds 1,000 synthetic patients with two simulated fingerprints
 each, 100 doctors and 10 hospitals. DR10001 has two affiliations, DR10099 is
@@ -38,18 +39,32 @@ Run `python -m research.check` for the isolated four-provider regression suite.
 
 ### Authentication API
 
-Setup creates private local demo credentials under .echias_state/enrollment/.
-Keep this directory outside the web root. For a synthetic account such as
-DR10001 or ADMIN01, use the password from its JSON file and import its otp
-value as a time-based authenticator secret. Both factors are provisioned on
-the same machine for simulation. Use separate trusted devices for real MFA.
-Supply the contents of otp.key as ECHIAS_OTP_KEY. Serve backend.api:app
-behind same-origin HTTPS for Secure cookies.
+Serve backend.api:app behind same-origin HTTPS for Secure cookies. Send
+`X-ECHIAS: 1` on POST requests.
 
-Send X-ECHIAS set to 1 on POST requests. POST /auth/login accepts account
-and password and returns a three-minute challenge and eligible hospital IDs.
-POST /auth/verify accepts challenge, hospital (null for ADMIN01) and a six-digit
-code. Sessions expire after 15 idle minutes or eight hours. POST /auth/logout
+**Doctors** enter a doctor ID and hospital ID only. Send this JSON to
+`POST /auth/login` to start a session immediately.
+
+```json
+{"account": "DR10001", "hospital": "HFR002"}
+```
+
+ECHIAS checks active HPR and HFR registrations and the affiliation on login
+and on subsequent authenticated requests. DR10001 can also use HFR001.
+No doctor password or OTP is issued. The migration disables previously
+generated doctor credentials. Old DR*.json files are ignored.
+
+**Synthetic demo only.** Anyone who knows a valid pair of IDs can sign in.
+Registry checks establish eligibility but cannot verify the caller's identity.
+Keep this service private and use only synthetic data.
+
+**Super Admin** uses the account ADMIN01 and password from
+`.echias_state/enrollment/ADMIN01.json` at `POST /auth/login`. Import the otp
+value into an authenticator. Supply the contents of enrollment/otp.key as
+ECHIAS_OTP_KEY. Keep enrollment files private. Send the returned three-minute
+challenge and the six-digit code to `POST /auth/verify`.
+
+Sessions expire after 15 idle minutes or eight hours. POST /auth/logout
 revokes the session. GET /doctor/profile shows the selected HFR affiliation.
 GET /admin/hpr and /admin/hfr expose the simulated directories to admins.
 

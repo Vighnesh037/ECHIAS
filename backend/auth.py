@@ -10,9 +10,10 @@ from argon2.exceptions import VerifyMismatchError
 from cryptography.fernet import Fernet
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from psycopg.types.json import Jsonb
+from pydantic import BaseModel, ConfigDict, Field
 
-from backend.registry import affiliations, permitted
+from backend.registry import permitted
 from backend.storage import connect
 
 router = APIRouter(prefix="/auth")
@@ -21,7 +22,14 @@ hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex(32))
 
 
-class Login(BaseModel):
+class DoctorLogin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    account: str = Field(pattern="^[A-Z0-9]{3,24}$")
+    hospital: str = Field(pattern="^[A-Z0-9]{3,32}$")
+
+
+class AdminLogin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     account: str = Field(pattern="^[A-Z0-9]{3,24}$")
     password: str = Field(min_length=1, max_length=128)
 
@@ -36,16 +44,17 @@ def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def record(db, account, action):
-    db.execute("INSERT INTO events(actor,action,details) VALUES (%s,%s,'{}')", (account, action))
+def record(db, account, action, **details):
+    db.execute("INSERT INTO events(actor,action,details) VALUES (%s,%s,%s)",
+               (account, action, Jsonb(details)))
 
 
-def reject(db, account, action, increment=False):
+def reject(db, account, action, increment=False, **details):
     if increment:
         db.execute("""UPDATE login_state SET failures=CASE WHEN last_failure >
                       now()-interval '10 minutes' THEN failures+1 ELSE 1 END,
                       last_failure=now() WHERE account=%s""", (account,))
-    record(db, account, action)
+    record(db, account, action, **details)
     return JSONResponse({"detail": "Authentication failed"}, status_code=401)
 
 
@@ -53,13 +62,32 @@ def state(db, account):
     return db.execute("""SELECT role,password_hash,otp_secret,last_step,
                          failures>=5 AND last_failure>now()-interval '10 minutes'
                          FROM accounts JOIN login_state ON account=id
-                         WHERE id=%s FOR UPDATE OF login_state""", (account,)).fetchone()
+                         WHERE id=%s AND role='super_admin' FOR UPDATE OF login_state""",
+                      (account,)).fetchone()
+
+
+def start_session(db, request, response, account, role, hospital):
+    db.execute("DELETE FROM sessions WHERE digest=%s OR deadline<=now() OR idle_until<=now()",
+               (digest(request.cookies.get(COOKIE, "")),))
+    session = secrets.token_urlsafe(32)
+    db.execute("INSERT INTO sessions(digest,account,hospital) VALUES (%s,%s,%s)",
+               (digest(session), account, hospital))
+    response.set_cookie(COOKIE, session, secure=True, httponly=True, samesite="strict", max_age=28800)
+    return dict(account=account, role=role, hospital=hospital)
 
 
 @router.post("/login")
-def login(body: Login):
+def login(body: DoctorLogin | AdminLogin, request: Request, response: Response):
     account = body.account
     with connect() as db:
+        if isinstance(body, DoctorLogin):
+            if not permitted("doctor", account, body.hospital):
+                return reject(db, account, "registration_rejected", hospital=body.hospital)
+            if not db.execute("SELECT ensure_doctor(%s)", (account,)).fetchone()[0]:
+                return reject(db, account, "role_conflict", hospital=body.hospital)
+            record(db, account, "registry_login", hospital=body.hospital)
+            return start_session(db, request, response, account, "doctor", body.hospital)
+
         row = state(db, account)
         try:
             hasher.verify(row[1] if row and row[1] else dummy, body.password)
@@ -67,15 +95,12 @@ def login(body: Login):
             return reject(db, account, "password_failed", bool(row and not row[4]))
         if not row or row[4]:
             return reject(db, account, "login_locked")
-        hospitals = affiliations(account) if row[0] == "doctor" else {}
-        if row[0] == "doctor" and not hospitals:
-            return reject(db, account, "registration_rejected")
         challenge = secrets.token_urlsafe(32)
         db.execute("""INSERT INTO challenges(digest,account) VALUES (%s,%s)
                       ON CONFLICT(account) DO UPDATE SET digest=excluded.digest,
                       deadline=excluded.deadline""", (digest(challenge), account))
         record(db, account, "password_verified")
-        return dict(challenge=challenge, hospitals=hospitals)
+        return dict(challenge=challenge)
 
 
 @router.post("/verify")
@@ -86,7 +111,10 @@ def verify(body: Verification, response: Response, request: Request):
         if not match:
             return reject(db, "unknown", "challenge_invalid")
         account, = match
-        role, _, encrypted, previous, locked = state(db, account)
+        row = state(db, account)
+        if not row:
+            return reject(db, account, "challenge_rejected")
+        role, _, encrypted, previous, locked = row
         if locked or not db.execute("""SELECT 1 FROM challenges WHERE digest=%s
                                        AND deadline>clock_timestamp()""", (token,)).fetchone():
             return reject(db, account, "challenge_rejected")
@@ -98,14 +126,8 @@ def verify(body: Verification, response: Response, request: Request):
             return reject(db, account, "otp_rejected", True)
         db.execute("UPDATE login_state SET failures=0,last_step=%s WHERE account=%s", (now // 30, account))
         db.execute("DELETE FROM challenges WHERE account=%s", (account,))
-        db.execute("DELETE FROM sessions WHERE digest=%s OR deadline<=now() OR idle_until<=now()",
-                   (digest(request.cookies.get(COOKIE, "")),))
-        session = secrets.token_urlsafe(32)
-        db.execute("INSERT INTO sessions(digest,account,hospital) VALUES (%s,%s,%s)",
-                   (digest(session), account, body.hospital))
         record(db, account, "mfa_verified")
-        response.set_cookie(COOKIE, session, secure=True, httponly=True, samesite="strict", max_age=28800)
-        return dict(account=account, role=role, hospital=body.hospital)
+        return start_session(db, request, response, account, role, None)
 
 
 @dataclass(frozen=True)
