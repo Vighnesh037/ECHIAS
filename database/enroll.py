@@ -20,12 +20,18 @@ def enroll(db):
             file.write(Fernet.generate_key())
     cipher = Fernet(key.read_bytes())
     hasher = PasswordHasher()
-    for account, in db.execute("""SELECT id FROM accounts WHERE role='super_admin'
-                                  AND password_hash IS NULL FOR UPDATE""").fetchall():
+    for account, role in db.execute("""SELECT id,role FROM accounts WHERE role IN ('super_admin','hospital')
+                                      AND password_hash IS NULL FOR UPDATE""").fetchall():
+        if not account.isascii() or not account.isalnum():
+            raise ValueError("Invalid enrollment identifier")
         path = DIRECTORY / f"{account}.json"
         if not path.exists():
             with path.open("x") as file:
-                json.dump(dict(password=secrets.token_urlsafe(18), otp=pyotp.random_base32()), file)
+                credentials = dict(password=secrets.token_urlsafe(18))
+                if role == "super_admin":
+                    credentials["otp"] = pyotp.random_base32()
+                json.dump(credentials, file)
         data = json.loads(path.read_text())
         db.execute("UPDATE accounts SET password_hash=%s,otp_secret=%s WHERE id=%s",
-                   (hasher.hash(data["password"]), cipher.encrypt(data["otp"].encode()), account))
+                   (hasher.hash(data["password"]),
+                    cipher.encrypt(data["otp"].encode()) if role == "super_admin" else None, account))

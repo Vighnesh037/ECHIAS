@@ -24,7 +24,7 @@ verification also needs ECHIAS_OTP_KEY.
 The registry holds 1,000 synthetic patients with two simulated fingerprints
 each, 100 doctors and 10 hospitals. DR10001 has two affiliations, DR10099 is
 suspended and DR10100 is expired. Patient contacts use simulated addresses.
-The operations database holds doctor and admin accounts, 56 test scenarios
+The operations database holds doctor, hospital and admin accounts, 56 test scenarios
 and tables for cases, events and notifications.
 These scenarios are registry references. The existing FHIR demo still uses
 its separate five-patient dataset.
@@ -36,6 +36,42 @@ New service code lives in backend/, synthetic registry generation in government/
 and migrations and seeds in database/. Research programs live in research/.
 The evaluation/ package keeps existing commands and archived results available.
 Run `python -m research.check` for the isolated four-provider regression suite.
+
+### Doctor and hospital review demo
+
+After database setup, build the React screens with Node 22.19 or a compatible version.
+
+```shell
+cd frontend
+npm ci
+npm run build
+cd ..
+```
+
+1. Run `python -m deployment.review` and open [Doctor](http://127.0.0.1:8181/) in Chrome.
+2. In another terminal run `python -m deployment.review --hospital` and open
+   [Hospital](http://127.0.0.1:8182/hospital) in a separate browser profile.
+3. Sign in to Hospital with HFR002 and its generated password in
+   `.echias_state/enrollment/HFR002.json`. Keep this credential private.
+4. Sign in to Doctor with DR10001 and HFR002. Choose an emergency type,
+   enter a short synthetic reason without patient identifiers and submit.
+5. Match the case reference with the requesting department independently.
+   Approve or reject the request in Hospital. Both screens refresh automatically.
+   An approval unlocks the identification step only in the originating session.
+   Fingerprint capture and retrieval are still pending in this workflow.
+
+The hospital server uses a shared PostgreSQL queue filtered by the signed-in
+hospital. Set ECHIAS_HOSPITAL_ID on the hospital process to restrict the server
+to one HFR ID. The default simulates all ten hospitals on one server. These
+services share a database role in the prototype. Use only on local loopback.
+The demo has one reviewer account per hospital, so its audit records identify
+the institution. Individual reviewer identities would be needed for staff accountability.
+
+The prototype treats all cases as critical. Pending requests expire in five
+minutes and approvals in fifteen. Rejection, expiry, closure or loss of the
+original session prevents identification. There is no automatic approval.
+The queue refreshes every 2.5 seconds without extending session idle time.
+Stop the servers with Ctrl+C.
 
 ### Authentication API
 
@@ -75,7 +111,8 @@ registration status and authentication state in the test project.
 $env:COMPOSE_PROJECT_NAME = 'echias-test'
 $env:ECHIAS_PG_PORT = '55433'
 python -m database.setup
-python -m pytest -q tests/auth_postgres.py tests/foundation_postgres.py
+python -m pytest -q tests/auth_postgres.py tests/foundation_postgres.py tests/review_postgres.py
+python tests/review_browser.py
 docker compose --env-file .env.foundation -f compose.foundation.yaml down
 ```
 
@@ -100,7 +137,7 @@ The [fingerprint demo](docs/fingerprint-research.md) uses synthetic samples. No 
 
 This branch keeps the working Streamlit clinician workflow and independent approval during the redesign. The patient and reviewer screens, raw Bundle display and simulator controls have been removed from the dashboard. The existing accountability and risk APIs remain available for regression testing.
 
-The planned doctor and Super Admin web interfaces, automatic rule decisions, registry integration with the clinical workflow and SMS delivery are still pending. This prototype has no government connection or clinical authorization.
+The separate React demo covers doctor login through hospital review. The Super Admin interface, patient verification, rule decisions, clinical retrieval and SMS delivery remain pending in that workflow. This prototype has no government connection or clinical authorization.
 
 ## Development
 

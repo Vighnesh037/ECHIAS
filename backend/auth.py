@@ -18,6 +18,7 @@ from backend.storage import connect
 
 router = APIRouter(prefix="/auth")
 COOKIE = "__Host-echias"
+HOSPITAL_COOKIE = "__Host-echias-hospital"
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex(32))
 
@@ -28,7 +29,7 @@ class DoctorLogin(BaseModel):
     hospital: str = Field(pattern="^[A-Z0-9]{3,32}$")
 
 
-class AdminLogin(BaseModel):
+class PasswordLogin(BaseModel):
     model_config = ConfigDict(extra="forbid")
     account: str = Field(pattern="^[A-Z0-9]{3,24}$")
     password: str = Field(min_length=1, max_length=128)
@@ -58,26 +59,37 @@ def reject(db, account, action, increment=False, **details):
     return JSONResponse({"detail": "Authentication failed"}, status_code=401)
 
 
-def state(db, account):
+def state(db, account, role="super_admin"):
     return db.execute("""SELECT role,password_hash,otp_secret,last_step,
                          failures>=5 AND last_failure>now()-interval '10 minutes'
                          FROM accounts JOIN login_state ON account=id
-                         WHERE id=%s AND role='super_admin' FOR UPDATE OF login_state""",
-                      (account,)).fetchone()
+                         WHERE id=%s AND role=%s FOR UPDATE OF login_state""",
+                      (account, role)).fetchone()
+
+
+def check_password(db, body, role):
+    row = state(db, body.account, role)
+    try:
+        hasher.verify(row[1] if row and row[1] else dummy, body.password)
+    except VerifyMismatchError:
+        return reject(db, body.account, "password_failed", bool(row and not row[4]))
+    if not row or row[4]:
+        return reject(db, body.account, "login_locked")
 
 
 def start_session(db, request, response, account, role, hospital):
+    cookie = HOSPITAL_COOKIE if role == "hospital" else COOKIE
     db.execute("DELETE FROM sessions WHERE digest=%s OR deadline<=now() OR idle_until<=now()",
-               (digest(request.cookies.get(COOKIE, "")),))
+               (digest(request.cookies.get(cookie, "")),))
     session = secrets.token_urlsafe(32)
     db.execute("INSERT INTO sessions(digest,account,hospital) VALUES (%s,%s,%s)",
                (digest(session), account, hospital))
-    response.set_cookie(COOKIE, session, secure=True, httponly=True, samesite="strict", max_age=28800)
+    response.set_cookie(cookie, session, secure=True, httponly=True, samesite="strict", max_age=28800)
     return dict(account=account, role=role, hospital=hospital)
 
 
 @router.post("/login")
-def login(body: DoctorLogin | AdminLogin, request: Request, response: Response):
+def login(body: DoctorLogin | PasswordLogin, request: Request, response: Response):
     account = body.account
     with connect() as db:
         if isinstance(body, DoctorLogin):
@@ -88,13 +100,8 @@ def login(body: DoctorLogin | AdminLogin, request: Request, response: Response):
             record(db, account, "registry_login", hospital=body.hospital)
             return start_session(db, request, response, account, "doctor", body.hospital)
 
-        row = state(db, account)
-        try:
-            hasher.verify(row[1] if row and row[1] else dummy, body.password)
-        except VerifyMismatchError:
-            return reject(db, account, "password_failed", bool(row and not row[4]))
-        if not row or row[4]:
-            return reject(db, account, "login_locked")
+        if failure := check_password(db, body, "super_admin"):
+            return failure
         challenge = secrets.token_urlsafe(32)
         db.execute("""INSERT INTO challenges(digest,account) VALUES (%s,%s)
                       ON CONFLICT(account) DO UPDATE SET digest=excluded.digest,
@@ -142,14 +149,21 @@ class Principal:
 
 
 def current(request: Request):
-    token = digest(request.cookies.get(COOKIE, ""))
+    return read_session(request, COOKIE)
+
+
+def read_session(request, cookie):
+    token = digest(request.cookies.get(cookie, ""))
     with connect() as db:
-        row = db.execute("""UPDATE sessions s SET idle_until=now()+interval '15 minutes'
+        row = db.execute("""UPDATE sessions s SET idle_until=CASE WHEN %s THEN idle_until
+                            ELSE now()+interval '15 minutes' END
                             FROM accounts a WHERE s.account=a.id AND s.digest=%s
                             AND s.deadline>now() AND s.idle_until>now()
-                            RETURNING s.account,a.role,s.hospital""", (token,)).fetchone()
+                            RETURNING s.account,a.role,s.hospital,s.session_id""",
+                         (request.headers.get("x-echias-poll") == "1", token)).fetchone()
         if row and permitted(row[1], row[0], row[2]):
-            return Principal(*row)
+            request.state.session_id = row[3]
+            return Principal(*row[:3])
         db.execute("DELETE FROM sessions WHERE digest=%s", (token,))
         if row:
             record(db, row[0], "registration_revoked")
@@ -171,10 +185,14 @@ admin = require("super_admin")
 
 @router.post("/logout")
 def logout(request: Request, response: Response):
+    return end_session(request, response, COOKIE)
+
+
+def end_session(request, response, cookie):
     with connect() as db:
         row = db.execute("DELETE FROM sessions WHERE digest=%s RETURNING account",
-                         (digest(request.cookies.get(COOKIE, "")),)).fetchone()
+                         (digest(request.cookies.get(cookie, "")),)).fetchone()
         if row:
             record(db, row[0], "logout")
-    response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
+    response.delete_cookie(cookie, secure=True, httponly=True, samesite="strict")
     return {"signed_out": True}

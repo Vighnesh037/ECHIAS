@@ -15,3 +15,5 @@ __pycache__/
 *.db-wal
 .echias_state/
 .echias_datasets/
+frontend/node_modules/
+frontend/dist/

@@ -46,7 +46,7 @@ def test_scenarios():
 def test_operations():
     with connect() as db, db.transaction(force_rollback=True):
         assert dict(db.execute("SELECT role,count(*) FROM accounts GROUP BY role")) == {
-            "super_admin": 1, "doctor": 100}
+            "super_admin": 1, "doctor": 100, "hospital": 10}
         case = uuid4()
         db.execute("""INSERT INTO cases(id,doctor,hospital,scenario,justification,urgency)
                       VALUES (%s,'DR10001','HFR001','accident','simulation','high')""", (case,))

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-[#f1f5f5] text-slate-900 antialiased; font-family: "Segoe UI", sans-serif }
+  button, input, select, textarea { font: inherit }
+  button { @apply cursor-pointer transition-colors disabled:cursor-wait disabled:opacity-60 }
+  h1 { @apply text-3xl tracking-tight font-semibold }
+  h2 { @apply text-xl font-semibold tracking-tight }
+  label { @apply block text-sm font-semibold }
+  input, textarea, select { @apply w-full mt-2 p-3 rounded-lg border border-slate-300 bg-white font-normal text-base }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-600 }
+}
+@layer components {
+  .card { @apply bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 }
+  .primary { @apply bg-teal-800 text-white rounded-lg font-semibold px-5 py-3 hover:bg-teal-900 }
+  .outline-btn { @apply border border-slate-300 text-slate-700 rounded-lg font-semibold px-5 py-3 hover:bg-slate-100 }
+  .kicker { @apply text-xs text-teal-800 uppercase tracking-widest font-bold }
+  .muted { @apply text-slate-600 text-sm leading-6 }
+  .tag { @apply text-xs rounded-full px-3 py-1 font-semibold capitalize bg-slate-100 text-slate-700 }
+}

@@ -18,4 +18,9 @@ def affiliations(account):
 def permitted(role, account, hospital):
     if role == "super_admin":
         return hospital is None
+    if role == "hospital":
+        with connect("registry") as registry:
+            return account == hospital and registry.execute(
+                "SELECT 1 FROM hospitals WHERE id=%s AND valid_until>=current_date",
+                (hospital,)).fetchone() is not None
     return role == "doctor" and hospital in affiliations(account)

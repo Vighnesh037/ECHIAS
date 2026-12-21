@@ -1,27 +1,13 @@
-from fastapi import Depends, FastAPI, Request
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi import Depends
 
-from backend import auth
+from backend import auth, emergency
+from backend.web import service
 from backend.registry import affiliations
 from backend.storage import connect
 
-app = FastAPI(title="ECHIAS")
+app = service("ECHIAS")
 app.include_router(auth.router)
-
-
-@app.middleware("http")
-async def private(request: Request, call_next):
-    if request.method not in ("GET", "HEAD") and request.headers.get("x-echias") != "1":
-        return JSONResponse({"detail": "Missing request header"}, status_code=403)
-    response = await call_next(request)
-    response.headers["Cache-Control"] = "no-store"
-    return response
-
-
-@app.exception_handler(RequestValidationError)
-async def invalid(request, exc):
-    return JSONResponse({"detail": "Invalid input"}, status_code=422)
+app.include_router(emergency.router)
 
 
 @app.get("/auth/me")

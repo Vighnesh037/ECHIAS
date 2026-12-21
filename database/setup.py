@@ -63,7 +63,15 @@ def main():
             db.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO echias_app").format(sql.Identifier(name)))
     migrate("registry", registry)
     migrate("operations", operations)
+    with owner("registry") as registry_db:
+        hospitals = registry_db.execute("SELECT id FROM hospitals").fetchall()
     with owner("operations") as db, db.transaction():
+        for hospital, in hospitals:
+            db.execute("INSERT INTO accounts(id,role) VALUES (%s,'hospital') ON CONFLICT DO NOTHING",
+                       (hospital,))
+            db.execute("""INSERT INTO login_state(account)
+                          SELECT id FROM accounts WHERE id=%s AND role='hospital'
+                          ON CONFLICT DO NOTHING""", (hospital,))
         enroll(db)
 
 
