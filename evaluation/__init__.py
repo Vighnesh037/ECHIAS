@@ -1,1 +1,2 @@
-"""Reproducible local experiments for the synthetic ECHIAS prototype."""
+"""Keep existing python -m evaluation.* commands working during migration."""
+from research import __path__

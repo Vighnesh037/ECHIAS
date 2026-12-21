@@ -2,7 +2,41 @@
 
 Emergency Critical Health Information Access System is a local prototype for testing emergency access to **synthetic records** across independent healthcare providers. The bundled dataset contains five patients and 18 FHIR documents across four providers.
 
-## Run the demo
+## Revised workflow foundation
+
+With Docker Compose v2 running and a Python 3.12 virtual environment active, run
+these commands from the repository root.
+
+```shell
+python -m pip install -r requirements.txt
+python -m database.setup
+python -m pytest -q tests/foundation_postgres.py
+```
+
+Setup starts a separate PostgreSQL 17 container on loopback port 55432 and
+applies versioned migrations. Set ECHIAS_PG_PORT consistently for setup and
+tests if the default port is busy. Repeating setup preserves existing data.
+Keep the generated, ignored .env.foundation file private and retain it alongside
+the Docker volume. Only provisioning and integration tests need the owner
+password. Supply only ECHIAS_APP_PASSWORD to backend processes.
+
+The registry holds 1,000 synthetic patients with two simulated fingerprints
+each, 100 doctors and 10 hospitals. DR10001 has two affiliations, DR10099 is
+suspended and DR10100 is expired. Patient contacts use simulated addresses.
+The operations database holds doctor and admin accounts without active
+passwords, 56 test scenarios and tables for cases, events and notifications.
+These scenarios are registry references. The existing FHIR demo still uses
+its separate five-patient dataset.
+
+To stop the foundation while retaining its volume, run
+`docker compose --env-file .env.foundation -f compose.foundation.yaml down`.
+
+New service code lives in backend/, synthetic registry generation in government/
+and migrations and seeds in database/. Research programs live in research/.
+The evaluation/ package keeps existing commands and archived results available.
+Run `python -m research.check` for the isolated four-provider regression suite.
+
+## Run the existing demo
 
 Start Docker and run these commands from the repository root with Python 3.12 and Docker Compose v2.
 
@@ -23,7 +57,7 @@ The [fingerprint demo](docs/fingerprint-research.md) uses synthetic samples. No 
 
 This branch keeps the working Streamlit clinician workflow and independent approval during the redesign. The patient and reviewer screens, raw Bundle display and simulator controls have been removed from the dashboard. The existing accountability and risk APIs remain available for regression testing.
 
-The planned doctor and Super Admin web interfaces, automatic rule decisions, PostgreSQL registry and SMS delivery are still pending. This prototype has no government connection or clinical authorization.
+The planned doctor and Super Admin web interfaces, automatic rule decisions, registry integration with the clinical workflow and SMS delivery are still pending. This prototype has no government connection or clinical authorization.
 
 ## Development
 
