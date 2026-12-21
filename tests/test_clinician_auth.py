@@ -8,7 +8,8 @@ from main import app
 
 
 @pytest.fixture
-def client(monkeypatch):
+def client(monkeypatch, tmp_path):
+    monkeypatch.setenv("ECHIAS_STATE_DIR", str(tmp_path))
     monkeypatch.setenv("ECHIAS_CLINICIAN_1_TOKEN", "test-token")
     monkeypatch.setenv("ECHIAS_CLINICIAN_2_TOKEN", "other-token")
     with TestClient(app) as test_client:

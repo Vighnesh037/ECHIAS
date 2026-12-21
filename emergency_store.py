@@ -14,6 +14,14 @@ from providers.config import dataset_root
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS case_openings (
+    key_digest TEXT PRIMARY KEY, request_digest TEXT NOT NULL,
+    case_id TEXT NOT NULL UNIQUE REFERENCES cases(id)
+);
+CREATE INDEX IF NOT EXISTS cases_by_requester ON cases (
+    json_extract(body, '$.facility_id'), json_extract(body, '$.requester_id'),
+    json_extract(body, '$.created_at') DESC
+);
 CREATE TABLE IF NOT EXISTS fingerprint_handoffs (
     handle_hash TEXT PRIMARY KEY, facility_id TEXT NOT NULL, requester_id TEXT NOT NULL,
     dataset_binding TEXT NOT NULL, patient_key TEXT NOT NULL, purpose TEXT NOT NULL, expires_at REAL NOT NULL,

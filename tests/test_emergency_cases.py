@@ -1,6 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+import emergency_cases
 from main import app
 
 CASE = {
@@ -71,3 +72,33 @@ def test_pending_queue_is_private_ordered_and_tracks_decisions(client, monkeypat
     assert client.post(f"/cases/{second['case_id']}/revoke", json={"reason": "No longer needed"},
                        headers=auth("requester")).is_success
     assert client.get(path, headers=auth("approver")).json() == {"requests": []}
+
+
+def test_revocation_retry_requires_same_actor_and_reason(client):
+    case = client.post("/emergency-cases", headers=auth("requester"), json=CASE).json()
+    path = f"/cases/{case['case_id']}/revoke"
+    payload = {"reason": "Request withdrawn", "expected_version": case["case_version"]}
+    revoked = client.post(path, headers=auth("requester"), json=payload)
+    assert revoked.status_code == 200
+    assert client.post(path, headers=auth("requester"), json=payload).json() == revoked.json()
+    assert client.post(path, headers=auth("approver"), json=payload).status_code == 409
+    assert client.post(path, headers=auth("requester"), json={"reason": "Other justification"}).status_code == 409
+
+
+def test_recent_cases_show_current_access_status(client, monkeypatch):
+    from tests.test_emergency_fallback import start_fallback
+
+    requester = auth("requester")
+    first = client.post("/emergency-cases", headers=requester, json=CASE).json()
+    path = f"/cases/{first['case_id']}"
+    approval = client.post(path + "/approval", headers=auth("approver"), json=DECISION).json()
+    child = client.post(path + "/scope", headers=requester, json={
+        "categories": ["recent_findings"], "reason": "Check recent observations",
+    }).json()
+    _, fallback = start_fallback(client)
+    monkeypatch.setattr(emergency_cases, "time", lambda: approval["approved_until"])
+    recent = client.get("/my-cases", headers=requester).json()["cases"]
+    assert {row["case_id"]: row["status"] for row in recent} == {
+        first["case_id"]: "approval_expired", child["case_id"]: "parent_inactive",
+        fallback["case_id"]: "mandatory_review",
+    }

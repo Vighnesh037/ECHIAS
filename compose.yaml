@@ -9,6 +9,7 @@ x-hip: &hip
   <<: *runtime
   environment:
     ECHIAS_DATASET_ROOT: /dataset
+    ECHIAS_STATE_DIR: /var/lib/echias-state
     ECHIAS_PROVIDER_PUBLIC_KEYS_DIR: /var/lib/echias-trust
     ECHIAS_TEST_ADMIN_TOKEN: ${ECHIAS_TEST_ADMIN_TOKEN:?Generate the Compose credentials}
     ECHIAS_METRICS_TOKEN: ${ECHIAS_METRICS_TOKEN:?Generate the Compose credentials}
@@ -47,6 +48,7 @@ services:
     command: ["python", "-m", "deployment.service", "hip1", "--host", "0.0.0.0"]
     volumes:
       - ./providers/hip1/data:/dataset/providers/hip1/data:ro
+      - hip1-replay:/var/lib/echias-state
       - trust:/var/lib/echias-trust:ro
     healthcheck:
       <<: *health
@@ -57,6 +59,7 @@ services:
     command: ["python", "-m", "deployment.service", "hip2", "--host", "0.0.0.0"]
     volumes:
       - ./providers/hip2/data:/dataset/providers/hip2/data:ro
+      - hip2-replay:/var/lib/echias-state
       - trust:/var/lib/echias-trust:ro
     healthcheck:
       <<: *health
@@ -67,6 +70,7 @@ services:
     command: ["python", "-m", "deployment.service", "hip3", "--host", "0.0.0.0"]
     volumes:
       - ./providers/hip3/data:/dataset/providers/hip3/data:ro
+      - hip3-replay:/var/lib/echias-state
       - trust:/var/lib/echias-trust:ro
     healthcheck:
       <<: *health
@@ -77,6 +81,7 @@ services:
     command: ["python", "-m", "deployment.service", "hip4", "--host", "0.0.0.0"]
     volumes:
       - ./providers/hip4/data:/dataset/providers/hip4/data:ro
+      - hip4-replay:/var/lib/echias-state
       - trust:/var/lib/echias-trust:ro
     healthcheck:
       <<: *health
@@ -123,6 +128,10 @@ services:
       test: ["CMD", "python", "-m", "deployment.health", "8501"]
 
 volumes:
+  hip1-replay:
+  hip2-replay:
+  hip3-replay:
+  hip4-replay:
   state:
   registry:
   trust:

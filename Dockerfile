@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --disable-pip-version-check --no-cache-dir -r requirements.txt
 RUN useradd --create-home --uid 10001 echias && install -d -o echias -g echias /var/lib/echias-state /var/lib/echias-trust /var/lib/echias-registry
-COPY main.py dashboard.py clinician_auth.py oidc_auth.py identity.py emergency_cases.py emergency_store.py emergency_tokens.py fallback_policy.py federation_policy.py audit_checkpoint.py ./
+COPY main.py dashboard.py clinician_auth.py staff_registry.py oidc_auth.py identity.py emergency_cases.py emergency_store.py emergency_tokens.py fallback_policy.py federation_policy.py audit_checkpoint.py ./
 COPY audit/ audit/
 COPY clinical/ clinical/
 COPY deployment/ deployment/

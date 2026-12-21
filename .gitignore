@@ -3,5 +3,15 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
 .echias_state/
 .echias_datasets/

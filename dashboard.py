@@ -326,7 +326,7 @@ st.markdown("""
   <h1>ECHIAS</h1>
   <div>
     <div class="eyebrow">Synthetic data · Local prototype</div>
-    <p>Emergency Clinical History Interoperability &amp; Access System</p>
+    <p>Emergency Critical Health Information Access System</p>
   </div>
 </div>
 """, unsafe_allow_html=True)

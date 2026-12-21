@@ -22,8 +22,9 @@ def signing_key():
 
 
 @pytest.fixture
-def oidc(monkeypatch, signing_key):
+def oidc(monkeypatch, signing_key, tmp_path):
     settings = {
+        "ECHIAS_STATE_DIR": str(tmp_path),
         "ECHIAS_AUTH_MODE": "oidc", "ECHIAS_OIDC_ISSUER": ISSUER, "ECHIAS_OIDC_JWKS_URL": JWKS,
         "ECHIAS_OIDC_AUDIENCE": AUDIENCE, "ECHIAS_OIDC_CLIENT_ID": "echias-client",
         "ECHIAS_OIDC_MFA_ACR": "echias-mfa", "ECHIAS_OIDC_CLINICIAN_1_SUB": "subject-clinician",

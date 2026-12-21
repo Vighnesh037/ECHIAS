@@ -9,11 +9,11 @@ from uuid import UUID
 from urllib.parse import quote
 
 import httpx
-from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Response
 from fastapi.responses import StreamingResponse
 
 from clinical.summary import clinical_summary
-from clinician_auth import Clinician, auth_mode, require_clinician
+from clinician_auth import Clinician, auth_mode, require_clinician, router as registry_router
 from emergency_cases import consume_eot, finish_retrieval, router as emergency_router
 from clinical.evidence import validate_provider_evidence
 from emergency_tokens import public_jwks, sign_provider_token
@@ -28,15 +28,17 @@ from risk.api import router as risk_router
 app = FastAPI(
     title="ECHIAS Integration API",
     description="Prototype federated retrieval from independent synthetic HIPs",
-    version="0.3.0",
+    version="0.4.0",
 )
 
-app.include_router(identity_router)
-app.include_router(fingerprint_router)
-app.include_router(emergency_router)
-app.include_router(patient_history_router)
-app.include_router(patient_concerns_router)
-app.include_router(risk_router)
+api = APIRouter()
+api.include_router(registry_router)
+api.include_router(identity_router)
+api.include_router(fingerprint_router)
+api.include_router(emergency_router)
+api.include_router(patient_history_router)
+api.include_router(patient_concerns_router)
+api.include_router(risk_router)
 
 REQUEST_TIMEOUT = 5.0
 FEDERATION_DEADLINE = 5.0
@@ -493,7 +495,7 @@ def jwks():
     return public_jwks()
 
 
-@app.get("/cases/{case_id}/critical")
+@api.get("/cases/{case_id}/critical")
 async def emergency_records(
     case_id: UUID,
     response: Response,
@@ -567,7 +569,7 @@ async def audited_stream(case, clinician, token_id, expires_at):
             yield stream_event("error", {"detail": str(exc.detail)})
 
 
-@app.get("/cases/{case_id}/critical/stream")
+@api.get("/cases/{case_id}/critical/stream")
 async def stream_emergency_records(
     case_id: UUID,
     clinician: Clinician = Depends(require_clinician),
@@ -577,3 +579,8 @@ async def stream_emergency_records(
     return StreamingResponse(audited_stream(case, clinician, token_id, expires_at),
                              media_type="application/x-ndjson",
                              headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
+
+
+# Both paths share the same dependencies, custom route classes and durable state.
+app.include_router(api, prefix="/v1")
+app.include_router(api, include_in_schema=False)

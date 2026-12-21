@@ -1,6 +1,7 @@
 from datetime import date
 
 import pytest
+import requests
 from streamlit.testing.v1 import AppTest
 
 import emergency_cases
@@ -75,3 +76,53 @@ def test_identifier_case_expires_and_credential_change_clears_drafts(client, das
     assert widget(dashboard.date_input, "Birth date").value is None
     assert widget(dashboard.text_area, "Emergency reason").value == ""
     assert dashboard.text_input(key="emergency_requester_case_id").value == ""
+
+
+def test_recent_case_selection_and_closure(client, dashboard):
+    case = client.post("/emergency-cases", headers=auth("requester"), json=CASE).json()
+    path = "/cases/" + case["case_id"]
+    client.post(path + "/approval", headers=auth("approver"), json=DECISION).raise_for_status()
+    dashboard.text_input(key="emergency_clinician").input("requester").run()
+    dashboard.selectbox(key="recent_case").set_value(case["case_id"]).run()
+    assert dashboard.text_input(key="emergency_requester_case_id").value == case["case_id"]
+    widget(dashboard.button, "Close case").click().run()
+    assert any("closure reason" in item.value for item in dashboard.error)
+    widget(dashboard.text_area, "Closure reason").input("The synthetic emergency has ended")
+    widget(dashboard.button, "Close case").click().run()
+    assert not dashboard.exception and not dashboard.error
+    assert any("Closed by SYN-CLINICIAN-1" in item.value for item in dashboard.text)
+    assert not {"Retrieve approved evidence", "Close case", "Revoke access"} & {b.label for b in dashboard.button}
+    assert client.get(path, headers=auth("requester")).json()["status"] == "closed"
+    dashboard.button(key="sign_out_requester").click().run()
+    assert dashboard.text_input(key="emergency_requester_case_id").value == ""
+    assert "My recent cases" not in [item.label for item in dashboard.selectbox]
+
+
+def test_lost_opening_response_can_be_retried_without_duplicate_case(client, monkeypatch):
+    attempts = []
+
+    def local_request(method, url, *, headers, json, timeout):
+        response = client.request(method, url, headers=headers, json=json)
+        if url.endswith("/emergency-cases"):
+            attempts.append((headers["Idempotency-Key"], response.status_code))
+            if len(attempts) == 1:
+                raise requests.Timeout()
+        response.ok = response.is_success
+        return response
+
+    monkeypatch.setattr(emergency.requests, "request", local_request)
+    dashboard = AppTest.from_string(
+        "from ui.emergency import dashboard\ndashboard('http://testserver')", default_timeout=10
+    ).run()
+    dashboard.text_input(key="emergency_clinician").input("requester").run()
+    widget(dashboard.text_input, "Synthetic patient identifier").input(CASE["identifier"])
+    widget(dashboard.date_input, "Birth date").set_value(date.fromisoformat(CASE["birth_date"]))
+    widget(dashboard.text_area, "Emergency reason").input(CASE["reason"])
+    widget(dashboard.button, "Open case").click().run()
+    assert any("Could not read" in e.value for e in dashboard.error)
+    widget(dashboard.button, "Open case").click().run()
+    assert not dashboard.error and not dashboard.exception
+    assert attempts == [(attempts[0][0], 201), (attempts[0][0], 200)]
+    assert len(client.get("/my-cases", headers=auth("requester")).json()["cases"]) == 1
+    assert widget(dashboard.text_input, "Synthetic patient identifier").value == ""
+    assert "opening_nonce" not in dashboard.session_state

@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 
 BASE = "https://echias.example"
 INITIATED_EVENTS = {
-    "case_created", "case_approved", "case_denied", "case_revoked", "scope_requested", "token_issued",
+    "case_created", "case_approved", "case_denied", "case_revoked", "case_closed", "scope_requested", "token_issued",
     "fallback_activated", "fallback_denied", "fallback_reviewed", "coverage_restored",
     "token_use_denied", "retrieval_started", "audit_export_prepared",
 }

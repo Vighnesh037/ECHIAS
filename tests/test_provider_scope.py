@@ -1,12 +1,20 @@
+import sqlite3
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from hashlib import sha256
 from shutil import copyfile
+from threading import Barrier
 from time import time
 from uuid import uuid4
 
+import httpx
 import jwt
 import pytest
 from fastapi.testclient import TestClient
 
-from emergency_tokens import PROVIDER_TOKEN_TYPE, provision_key, sign_provider_token, sign_token
+from emergency_tokens import PROVIDER_TOKEN_SECONDS, PROVIDER_TOKEN_TYPE, provision_key, sign_provider_token, sign_token
+from evaluation.local import clean_environment, service
 from providers.app import create_app
 
 P1_HIP1 = "SYN-P1-HIP1-OPConsultRecord-01"
@@ -19,7 +27,7 @@ def bearer(token):
 
 
 @pytest.fixture
-def hip(monkeypatch, tmp_path):
+def provider_public_keys(monkeypatch, tmp_path):
     monkeypatch.setenv("ECHIAS_STATE_DIR", str(tmp_path))
     monkeypatch.delenv("ECHIAS_ENABLE_RAW_DEMO", raising=False)
     kid = provision_key()
@@ -28,6 +36,11 @@ def hip(monkeypatch, tmp_path):
     key_name = f"{kid}.pub.pem"
     copyfile(tmp_path / "keys" / key_name, public_keys / key_name)
     monkeypatch.setenv("ECHIAS_PROVIDER_PUBLIC_KEYS_DIR", str(public_keys))
+    return public_keys
+
+
+@pytest.fixture
+def hip(provider_public_keys):
     with TestClient(create_app(1)) as service:
         yield service
 
@@ -64,6 +77,78 @@ def test_hip_returns_only_scoped_evidence_and_consumes_grant(hip, emergency_case
     allergies = body["evidence"]["allergies"]
     assert allergies and all(entry["resource_type"] == "AllergyIntolerance" for entry in allergies)
     assert hip.get(ROUTE, headers=bearer(token)).status_code == 409
+
+
+def test_one_grant_across_competing_hip_processes_and_restart(provider_public_keys, emergency_case, tmp_path):
+    env = dict(clean_environment(), ECHIAS_STATE_DIR=str(tmp_path / "hip-state"),
+               ECHIAS_PROVIDER_PUBLIC_KEYS_DIR=str(provider_public_keys))
+    if sys.platform == "win32":
+        env["__PYVENV_LAUNCHER__"] = sys.executable
+    barrier = Barrier(2)
+
+    def retrieve(url):
+        with httpx.Client(base_url=url, trust_env=False) as client:
+            barrier.wait(timeout=10)
+            return client.get(ROUTE, headers=bearer(token)).status_code
+
+    with service("hip1", tmp_path, env) as first, service("hip1", tmp_path, env) as second:
+        token = grant(emergency_case)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            assert sorted(workers.map(retrieve, (first, second))) == [200, 409]
+    with service("hip1", tmp_path, env) as restarted:
+        response = httpx.get(restarted + ROUTE, headers=bearer(token), trust_env=False)
+        assert response.status_code == 409
+
+
+def test_grant_replay_is_scoped_to_provider_and_state(hip, emergency_case, tmp_path, monkeypatch):
+    token = grant(emergency_case)
+    assert hip.get(ROUTE, headers=bearer(token)).status_code == 200
+    claims = jwt.decode(token, options={"verify_signature": False})
+    reissued = sign_token({**claims, "scope": ["active_medications"]}, token_type=PROVIDER_TOKEN_TYPE)
+    assert hip.get(ROUTE, headers=bearer(reissued)).status_code == 409
+    other_document = P1_HIP1.replace("HIP1", "HIP2")
+    other = sign_token({**claims, "aud": "echias-hip:HIP-2", "document_id": other_document},
+                       token_type=PROVIDER_TOKEN_TYPE)
+    with TestClient(create_app(2)) as second:
+        assert second.get("/emergency-records/" + other_document, headers=bearer(other)).status_code == 200
+    monkeypatch.setenv("ECHIAS_STATE_DIR", str(tmp_path / "independent-test"))
+    with TestClient(create_app(1)) as independent:
+        assert independent.get(ROUTE, headers=bearer(token)).status_code == 200
+    assert hip.get(ROUTE, headers=bearer(token)).status_code == 409
+
+
+def test_hip_purges_only_grant_markers_past_retention(hip, emergency_case, tmp_path):
+    token = grant(emergency_case)
+    assert hip.get(ROUTE, headers=bearer(token)).status_code == 200
+    claims = jwt.decode(token, options={"verify_signature": False})
+    path = tmp_path / "hip1-grants.sqlite3"
+    with closing(sqlite3.connect(path)) as db, db:
+        marker, = db.execute("SELECT * FROM used_grants").fetchall()
+        assert marker[:2] == (claims["iss"], claims["aud"])
+        assert marker[2] == sha256(claims["jti"].encode()).digest()
+        assert marker[3] == claims["exp"]
+        now = int(time())
+        for marker_id, expiry in [(b"old", now - PROVIDER_TOKEN_SECONDS), (b"recent", now - 1)]:
+            db.execute("INSERT INTO used_grants VALUES (?, ?, ?, ?)", (*marker[:2], marker_id, expiry))
+    assert hip.get(ROUTE, headers=bearer(grant(emergency_case))).status_code == 200
+    with closing(sqlite3.connect(path)) as db:
+        markers = {row[0] for row in db.execute("SELECT jti_hash FROM used_grants")}
+        assert len(markers) == 3 and b"old" not in markers and {b"recent", marker[2]} <= markers
+
+
+def test_hip_denies_disclosure_when_grant_store_is_unavailable(hip, emergency_case, tmp_path):
+    (tmp_path / "hip1-grants.sqlite3").write_bytes(b"invalid database")
+    response = hip.get(ROUTE, headers=bearer(grant(emergency_case)))
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Provider grant storage is unavailable"}
+
+
+@pytest.mark.parametrize("clock", ["providers.replay.time", "providers.app.time"])
+def test_hip_rechecks_expiry_before_consumption_and_disclosure(hip, emergency_case, clock, monkeypatch):
+    token = grant(emergency_case)
+    expiry = jwt.decode(token, options={"verify_signature": False})["exp"]
+    monkeypatch.setattr(clock, lambda: expiry)
+    assert hip.get(ROUTE, headers=bearer(token)).status_code == 401
 
 
 def test_hip_rejects_requests_outside_grant(hip, emergency_case):

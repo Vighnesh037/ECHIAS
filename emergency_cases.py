@@ -1,11 +1,12 @@
 """Durable emergency cases, independent approval, and one-use access grants."""
 from hashlib import sha256
+import json
 import logging
 from time import time
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 import clinician_auth
@@ -13,7 +14,7 @@ from audit.fhir import FHIRResponse, audit_bundle
 from clinician_auth import Clinician, require_clinician
 from clinical.evidence import Category
 from emergency_store import canonical, case_binding, case_history, load_case, record_event, save_case, timestamp, transaction
-from emergency_tokens import APPROVAL_SECONDS, AUDIENCE, ISSUER, TOKEN_SECONDS, sign_token, verify_token
+from emergency_tokens import APPROVAL_SECONDS, AUDIENCE, ISSUER, TOKEN_SECONDS, grant_binding, sign_token, verify_token
 from fallback_policy import FALLBACK_CATEGORIES, FALLBACK_SECONDS, URGENCY_CRITERIA, coverage_outage
 from fingerprints.api import CaptureKey, ResearchRoute, registry_context
 from fingerprints.handoff import find_handoff
@@ -22,10 +23,12 @@ from risk.discovery import append as append_discovery
 from risk.rules import outside_duty_window
 
 router = APIRouter(tags=["emergency cases"])
+POLICY_VERSION = "echias-emergency-v1"
 CaseReason = Annotated[str, StringConstraints(strip_whitespace=True, min_length=8, max_length=500)]
 
 
 class CaseRequest(CandidateQuery):
+    model_config = ConfigDict(extra="forbid")
     reason: CaseReason
     categories: set[Category] = Field(min_length=1)
 
@@ -37,38 +40,49 @@ class FingerprintCaseRequest(BaseModel):
     categories: set[Category] = Field(min_length=1)
 
 
-class ApprovalRequest(BaseModel):
-    decision: Literal["approved", "denied"]
-    reason: CaseReason
-
-
-class RevocationRequest(BaseModel):
-    reason: CaseReason
-
-
-class FallbackRequest(BaseModel):
+class CaseMutation(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    reason: CaseReason
+    expected_version: int | None = Field(default=None, strict=True, ge=0)
 
+
+class ApprovalRequest(CaseMutation):
+    decision: Literal["approved", "denied"]
+
+
+class RevocationRequest(CaseMutation):
+    pass
+
+
+class FallbackRequest(CaseMutation):
     criterion: str = Field(max_length=64)
     category: Category
-    reason: CaseReason
 
 
-class ReviewRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class ReviewRequest(CaseMutation):
     decision: Literal["justified", "needs_follow_up"]
-    reason: CaseReason
 
 
-class ScopeRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class ScopeRequest(CaseMutation):
     categories: set[Category] = Field(min_length=1)
-    reason: CaseReason
+
+
+def require_version(case, request):
+    if request.expected_version is not None and request.expected_version != case.get("case_version", 0):
+        raise HTTPException(409, detail="The case changed. Refresh it before submitting a new decision.")
+
+
+def save_transition(db, case, actor, event, **details):
+    case["case_version"] = case.get("case_version", 0) + 1
+    case.setdefault("policy_version", POLICY_VERSION)
+    save_case(db, case)
+    record_event(db, case["case_id"], actor, event, case_version=case["case_version"],
+                 policy_version=case["policy_version"], **details)
 
 
 def visible_case(db, case_id, clinician):
+    if not clinician_auth.staff_active(clinician, db=db):
+        raise HTTPException(403, detail="Account and facility must both be active")
     return visible_record(load_case(db, case_id), clinician)
 
 
@@ -104,6 +118,7 @@ def override_context(case):
         "patient_key": case["patient_key"], "facility_id": case["facility_id"],
         "purpose": case["purpose"], "scope": case["categories"],
         "approval_mode": case.get("approval_mode", "independent"),
+        **grant_binding(case),
     }
 
 
@@ -119,17 +134,41 @@ def revoke_tokens(db, case_id):
 
 
 @router.post("/emergency-cases", status_code=201)
-def create_case(request: CaseRequest, clinician: Clinician = Depends(require_clinician)):
+def create_case(
+    request: CaseRequest,
+    response: Response,
+    clinician: Clinician = Depends(require_clinician),
+    idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key", pattern=r"^[!-~]{1,128}$")] = None,
+):
     if clinician.can_approve:
         raise HTTPException(403, detail="A requesting clinician must create the case")
     candidates = find_candidates(request)["candidates"]
     if len(candidates) != 1 or not candidates[0]["birth_date_corroborated"]:
         raise HTTPException(422, detail="Case creation requires a corroborated synthetic patient")
+    patient_key = candidates[0]["patient_key"]
+    response.headers["Cache-Control"] = "no-store"
     with transaction(write=True) as db:
-        return open_pending_case(db, request, clinician, candidates[0]["patient_key"])
+        if idempotency_key is None:
+            return open_pending_case(db, request, clinician, patient_key)
+        key = [clinician.facility_id, clinician.clinician_id, idempotency_key]
+        key_digest = sha256(canonical(key).encode()).hexdigest()
+        fields = [patient_key, request.reason, sorted(request.categories)]
+        digest = sha256(canonical(fields).encode()).hexdigest()
+        previous = db.execute("SELECT case_id, request_digest FROM case_openings WHERE key_digest = ?",
+                              (key_digest,)).fetchone()
+        if previous:
+            if previous["request_digest"] != digest:
+                raise HTTPException(409, detail="This idempotency key was used for another case request")
+            response.status_code = 200
+            return visible_case(db, previous["case_id"], clinician)
+        case = open_pending_case(db, request, clinician, patient_key)
+        db.execute("INSERT INTO case_openings VALUES (?, ?, ?)", (key_digest, digest, case["case_id"]))
+        return case
 
 
 def open_pending_case(db, request, clinician, patient_key, *, fingerprint=False):
+    if not clinician_auth.staff_active(clinician, db=db):
+        raise HTTPException(403, detail="Account and facility must both be active")
     case = {
         "case_id": str(uuid4()), "patient_key": patient_key,
         "requester_id": clinician.clinician_id, "facility_id": clinician.facility_id,
@@ -139,9 +178,8 @@ def open_pending_case(db, request, clinician, patient_key, *, fingerprint=False)
     }
     identity = {"identity_method": "synthetic_fingerprint_and_birth_date"} if fingerprint else {}
     case.update(identity)
-    save_case(db, case)
-    record_event(db, case["case_id"], clinician.clinician_id, "case_created", categories=case["categories"],
-                 case_binding=case_binding(case), **identity)
+    save_transition(db, case, clinician.clinician_id, "case_created", categories=case["categories"],
+                    case_binding=case_binding(case), **identity)
     duty_window = outside_duty_window(clinician, case["created_at"])
     if duty_window is not None:
         record_event(db, case["case_id"], clinician.clinician_id, "risk_review_outside_duty",
@@ -173,23 +211,46 @@ router.add_api_route("/emergency-cases/from-fingerprint", create_fingerprint_cas
                      route_class_override=ResearchRoute)
 
 
+def case_view(db, case, clinician, now):
+    case = visible_record(case, clinician)
+    if case["status"] == "approved" and not access_deadline(db, case, now):
+        case["access_inactive_reason"] = (
+            "approval_expired" if case.get("approved_until", 0) <= now else "parent_inactive"
+        )
+    elif case["status"] == "pending_approval" and case.get("parent_case_id"):
+        parent = load_case(db, case["parent_case_id"])
+        if not parent or not approval_deadline(db, parent, now):
+            case["access_inactive_reason"] = "parent_inactive"
+    return case
+
+
+@router.get("/my-cases")
+def my_cases(response: Response, clinician: Clinician = Depends(require_clinician)):
+    if clinician.can_approve:
+        raise HTTPException(403, detail="Only requesting clinicians have a personal case list")
+    response.headers["Cache-Control"] = "no-store"
+    with transaction() as db:
+        rows = db.execute("""
+            SELECT body FROM cases
+            WHERE json_extract(body, '$.facility_id') = ? AND json_extract(body, '$.requester_id') = ?
+            ORDER BY json_extract(body, '$.created_at') DESC, rowid DESC LIMIT 20
+        """, (clinician.facility_id, clinician.clinician_id))
+        now = int(time())
+        recent = []
+        for row in rows:
+            case = case_view(db, json.loads(row["body"]), clinician, now)
+            recent.append({"case_id": case["case_id"], "created_at": case["created_at"],
+                           "status": case.get("access_inactive_reason", case["status"])})
+        return {"cases": recent}
+
+
 @router.get("/cases/{case_id}")
 def get_case(case_id: UUID, response: Response, clinician: Clinician = Depends(require_clinician)):
     response.headers["Cache-Control"] = "no-store"
     with transaction() as db:
         case = load_case(db, case_id)
         if case is None or case["facility_id"] == clinician.facility_id:
-            case = visible_record(case, clinician)
-            now = int(time())
-            if case["status"] == "approved" and not access_deadline(db, case, now):
-                case["access_inactive_reason"] = (
-                    "approval_expired" if case.get("approved_until", 0) <= now else "parent_inactive"
-                )
-            elif case["status"] == "pending_approval" and case.get("parent_case_id"):
-                parent = load_case(db, case["parent_case_id"])
-                if not parent or not approval_deadline(db, parent, now):
-                    case["access_inactive_reason"] = "parent_inactive"
-            return case
+            return case_view(db, case, clinician, int(time()))
     # The caller and the caller's reviewers must never receive foreign case identifiers.
     try:
         with transaction(write=True) as db:
@@ -236,6 +297,7 @@ def request_scope(case_id: UUID, request: ScopeRequest, clinician: Clinician = D
         if previous:
             return load_case(db, previous["child_id"])
 
+        require_version(parent, request)
         child = {
             field: parent[field] for field in ("patient_key", "requester_id", "facility_id", "purpose")
         }
@@ -244,14 +306,13 @@ def request_scope(case_id: UUID, request: ScopeRequest, clinician: Clinician = D
             additional_categories=additional, categories=sorted(existing_categories | request.categories),
             reason=request.reason, status="pending_approval", created_at=timestamp(),
         )
-        save_case(db, child)
+        save_transition(db, child, clinician.clinician_id, "case_created",
+                        parent_case_id=parent["case_id"], categories=child["categories"],
+                        additional_categories=additional, case_binding=case_binding(child))
         db.execute("INSERT INTO scope_requests VALUES (?, ?, ?)",
                    (parent["case_id"], fingerprint, child["case_id"]))
         record_event(db, parent["case_id"], clinician.clinician_id, "scope_requested",
                      child_case_id=child["case_id"], additional_categories=additional)
-        record_event(db, child["case_id"], clinician.clinician_id, "case_created",
-                     parent_case_id=parent["case_id"], categories=child["categories"], additional_categories=additional,
-                     case_binding=case_binding(child))
         return child
 
 
@@ -268,6 +329,7 @@ def decide_case(case_id: UUID, request: ApprovalRequest, clinician: Clinician = 
             ):
                 return case
             raise HTTPException(409, detail="Case cannot receive this decision")
+        require_version(case, request)
         case["status"] = request.decision
         case["approval"] = {
             "actor_id": clinician.clinician_id, "reason": request.reason, "decided_at": timestamp(),
@@ -282,9 +344,9 @@ def decide_case(case_id: UUID, request: ApprovalRequest, clinician: Clinician = 
                     raise HTTPException(409, detail="The parent case no longer has an active approval")
                 deadline = min(deadline, parent_deadline)
             case["approval_mode"] = "independent"
+            case["grant_id"] = str(uuid4())
             case["approved_until"] = deadline
-        save_case(db, case)
-        record_event(db, case["case_id"], clinician.clinician_id, "case_" + request.decision)
+        save_transition(db, case, clinician.clinician_id, "case_" + request.decision)
         return case
 
 
@@ -298,7 +360,7 @@ FALLBACK_DENIALS = {
 }
 
 
-def fallback_denial(case, request, clinician, outage):
+def fallback_denial(db, case, request, clinician, outage):
     if clinician.can_approve or case["requester_id"] != clinician.clinician_id:
         return "wrong_actor"
     if request.criterion not in URGENCY_CRITERIA:
@@ -309,8 +371,9 @@ def fallback_denial(case, request, clinician, outage):
         return "scope_not_narrowed"
     if not outage:
         return "unavailability_unconfirmed"
-    if not any(person.active and person.can_approve and person.facility_id == case["facility_id"]
-               and person.clinician_id != clinician.clinician_id for person in clinician_auth.CLINICIANS):
+    if not any(person.can_approve and person.facility_id == case["facility_id"]
+               and person.clinician_id != clinician.clinician_id and clinician_auth.staff_active(person, db=db)
+               for person in clinician_auth.CLINICIANS):
         return "no_registered_reviewer"
     return None
 
@@ -327,12 +390,13 @@ def activate_fallback(case_id: UUID, request: FallbackRequest, clinician: Clinic
                 return case
         now = int(time())
         outage = coverage_outage(db, case["facility_id"], now)
-        denial = fallback_denial(case, request, clinician, outage)
+        denial = fallback_denial(db, case, request, clinician, outage)
         if denial:
             criterion = request.criterion if request.criterion in URGENCY_CRITERIA else "unrecognized"
             record_event(db, case["case_id"], clinician.clinician_id, "fallback_denied",
                          reason=denial, criterion=criterion, category=request.category)
         else:
+            require_version(case, request)
             return grant_fallback(db, case, request, outage, now)
     status, detail = FALLBACK_DENIALS[denial]
     raise HTTPException(status, detail=detail)
@@ -351,10 +415,8 @@ def grant_fallback(db, case, request, outage, now):
         "review_status": "pending", "priority": "high", "requester_fallbacks_24h": recent_count,
     }
     case.update(status="fallback_active", approval_mode="fallback", requested_categories=case["categories"],
-                categories=[request.category], fallback=fallback)
-    save_case(db, case)
-    record_event(db, case["case_id"], case["requester_id"], "fallback_activated",
-                 categories=case["categories"], **fallback)
+                categories=[request.category], fallback=fallback, grant_id=str(uuid4()))
+    save_transition(db, case, case["requester_id"], "fallback_activated", categories=case["categories"], **fallback)
     return case
 
 
@@ -366,9 +428,8 @@ def close_facility_fallbacks(db, facility_id):
         case = load_case(db, row["case_id"])
         if case["status"] == "fallback_active":
             case["status"] = "mandatory_review"
-            save_case(db, case)
             revoke_tokens(db, case["case_id"])
-            record_event(db, case["case_id"], "coverage_operator", "coverage_restored")
+            save_transition(db, case, "coverage_operator", "coverage_restored")
 
 
 @router.get("/fallback-reviews")
@@ -410,16 +471,16 @@ def review_fallback(case_id: UUID, request: ReviewRequest, clinician: Clinician 
             ):
                 return case
             raise HTTPException(409, detail="A review decision is already recorded")
+        require_version(case, request)
         review = {"actor_id": clinician.clinician_id, "decision": request.decision, "reason": request.reason,
                   "reviewed_at": timestamp()}
         fallback.update(review_status="completed", review=review)
-        if case["status"] != "revoked":
+        if case["status"] not in ("revoked", "closed"):
             case["status"] = "fallback_reviewed"
-        save_case(db, case)
         db.execute("UPDATE fallback_reviews SET completed = 1 WHERE case_id = ?", (case["case_id"],))
         revoke_tokens(db, case["case_id"])
-        record_event(db, case["case_id"], clinician.clinician_id, "fallback_reviewed",
-                     decision=request.decision, reason=request.reason)
+        save_transition(db, case, clinician.clinician_id, "fallback_reviewed",
+                        decision=request.decision, reason=request.reason)
         return case
 
 
@@ -452,15 +513,34 @@ def issue_eot(case_id: UUID, response: Response, clinician: Clinician = Depends(
 def revoke_case(case_id: UUID, request: RevocationRequest, clinician: Clinician = Depends(require_clinician)):
     with transaction(write=True) as db:
         case = visible_case(db, case_id, clinician)
-        if case["status"] == "revoked":
+        if (case["status"] == "revoked" and case["revocation"]["actor_id"] == clinician.clinician_id
+                and case["revocation"]["reason"] == request.reason):
             return case
         if case["status"] not in ("pending_approval", "approved", "fallback_active"):
             raise HTTPException(409, detail="Case cannot be revoked in its current state")
+        require_version(case, request)
         case["status"] = "revoked"
         case["revocation"] = {"actor_id": clinician.clinician_id, "reason": request.reason, "revoked_at": timestamp()}
-        save_case(db, case)
         revoke_tokens(db, str(case_id))
-        record_event(db, str(case_id), clinician.clinician_id, "case_revoked")
+        save_transition(db, case, clinician.clinician_id, "case_revoked")
+        return case
+
+
+@router.post("/cases/{case_id}/close")
+def close_case(case_id: UUID, request: CaseMutation, clinician: Clinician = Depends(require_clinician)):
+    with transaction(write=True) as db:
+        case = visible_case(db, case_id, clinician)
+        if clinician.can_approve or case["requester_id"] != clinician.clinician_id:
+            raise HTTPException(403, detail="Only the requester can close the case")
+        if case["status"] == "closed" and case["closure"]["reason"] == request.reason:
+            return case
+        if case["status"] not in ("pending_approval", "approved", "fallback_active", "mandatory_review"):
+            raise HTTPException(409, detail="Case cannot be closed in its current state")
+        require_version(case, request)
+        case["closure"] = {"actor_id": clinician.clinician_id, "reason": request.reason, "closed_at": timestamp()}
+        case["status"] = "closed"
+        revoke_tokens(db, case["case_id"])
+        save_transition(db, case, clinician.clinician_id, "case_closed")
         return case
 
 
@@ -509,14 +589,14 @@ def token_denial(db, case, claims, clinician, now):
         return "invalid_or_expired_token"
     if not claims:
         return "missing_token"
+    if not access_deadline(db, case, now):
+        return "inactive_authorization"
     context = override_context(case)
     # Previously issued independent tokens and cases predate the approval_mode claim.
     if "approval_mode" not in case and "approval_mode" not in claims:
         del context["approval_mode"]
     if any(claims.get(key) != value for key, value in context.items()):
         return "binding_mismatch"
-    if not access_deadline(db, case, now):
-        return "inactive_authorization"
     row = db.execute("SELECT state, expires FROM tokens WHERE id = ? AND case_id = ?",
                      (claims["jti"], case["case_id"])).fetchone()
     if row and row["state"] == "used":
@@ -553,11 +633,13 @@ def consume_eot(case_id, token, clinician):
 def finish_retrieval(case, clinician, token_id, sources, status, *, progress=False):
     case_id = case["case_id"]
     with transaction(write=True) as db:
-        current = visible_case(db, case_id, clinician)
+        # A suspension during retrieval must leave a disclosure_blocked audit event.
+        current = visible_record(load_case(db, case_id), clinician)
         token = db.execute("SELECT state, expires FROM tokens WHERE id = ? AND case_id = ?",
                            (token_id, case_id)).fetchone()
         now = int(time())
-        allowed = (access_deadline(db, current, now) and token
+        allowed = (clinician_auth.staff_active(clinician, db=db) and access_deadline(db, current, now)
+                   and override_context(current) == override_context(case) and token
                    and token["state"] == "used" and token["expires"] > now)
         event = "retrieval_progress" if progress else "retrieval_finished"
         record_event(db, case_id, clinician.clinician_id,

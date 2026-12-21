@@ -12,9 +12,11 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from clinical.evidence import objects, source_evidence
+from emergency_store import state_directory
 from emergency_tokens import verify_provider_token
 
 from .config import HIP_NUMBERS, ROOT, data_directory, dataset_root, document_ids
+from .replay import consume_grant
 
 
 provider_bearer = HTTPBearer(auto_error=False)
@@ -77,7 +79,7 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
         records, invalid_documents, data_error = [], set(), str(exc)
 
     local_documents = {bundle["id"]: (filename, bundle) for filename, bundle, _ in records}
-    used_grants: dict[str, int] = {}
+    grant_store = state_directory() / f"hip{number}-grants.sqlite3"
     simulation = {"latency_ms": 0, "outage_enabled": False}
     lock = Lock()
 
@@ -203,17 +205,7 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
         if claims["patient_key"] != filename.split("-")[2]:
             raise HTTPException(403, detail="Provider grant does not authorize this patient")
 
-        with lock:
-            now = int(time())
-            for jti, expiration in list(used_grants.items()):
-                if expiration <= now:
-                    del used_grants[jti]
-            if claims["exp"] <= now:
-                raise HTTPException(401, detail="Provider grant expired")
-            if claims["jti"] in used_grants:
-                raise HTTPException(409, detail="Provider grant has already been used")
-            used_grants[claims["jti"]] = claims["exp"]
-
+        consume_grant(grant_store, claims)
         try:
             scoped = source_evidence({
                 "hip_id": hip_id, "status": "success", "metadata_status": "verified",
@@ -221,6 +213,8 @@ def create_app(number: int, directory: Path | None = None) -> FastAPI:
             }, claims["scope"], patient_key=claims["patient_key"])
         except ValueError as exc:
             raise HTTPException(422, detail="Provider document failed scoped validation") from exc
+        if claims["exp"] <= int(time()):
+            raise HTTPException(401, detail="Provider grant expired")
         return JSONResponse(content=scoped, headers={"Cache-Control": "no-store"})
 
     return app

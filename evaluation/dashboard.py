@@ -35,7 +35,7 @@ def measure(repetitions):
 import streamlit as st
 from ui.emergency import request_additional_categories, show_evidence
 show_evidence(st.session_state["fixture"])
-request_additional_categories("", "", "", {"case_id": "ui-fixture", "categories": ["allergies"]})
+request_additional_categories("", "", "", {"case_id": "ui-fixture", "categories": ["allergies"]}, "ui-fixture")
 """
     for _ in range(repetitions):
         screen = AppTest.from_string(script)

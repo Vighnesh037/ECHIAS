@@ -124,11 +124,21 @@ def verify_token(token):
     return claims
 
 
+GRANT_FIELDS = ("grant_id", "case_version", "policy_version")
+
+
+def valid_binding(fields):
+    return (type(fields.get("case_version")) is int and fields["case_version"] >= 1
+            and all(isinstance(fields.get(key), str) and fields[key] for key in ("grant_id", "policy_version")))
+
+
 def validate_access_claims(claims, max_seconds):
     # Independently approved grants issued before approval_mode was added may
     # still be in flight. The API also checks the mode against its saved case.
     mode = claims.get("approval_mode", "independent")
     scope = claims["scope"]
+    if any(key in claims for key in GRANT_FIELDS) and not valid_binding(claims):
+        raise HTTPException(401, detail="Invalid emergency grant binding")
     if (mode not in ("independent", "fallback")
             or claims["purpose"] != "emergency_care"
             or not all(isinstance(claims[key], str) and claims[key] for key in
@@ -149,6 +159,15 @@ def provider_audience(hip_id):
     return f"echias-hip:{hip_id}"
 
 
+def grant_binding(case):
+    # Legacy approvals predate revision tracking and keep their original deadline.
+    if not any(key in case for key in GRANT_FIELDS):
+        return {}
+    if not valid_binding(case):
+        raise HTTPException(503, detail="Emergency grant binding is incomplete")
+    return {key: case[key] for key in GRANT_FIELDS}
+
+
 def sign_provider_token(case, hip_id, document_id, deadline):
     now = int(time())
     expiry = min(deadline, now + PROVIDER_TOKEN_SECONDS)
@@ -160,6 +179,7 @@ def sign_provider_token(case, hip_id, document_id, deadline):
         "case_id": case["case_id"], "patient_key": case["patient_key"], "document_id": document_id,
         "facility_id": case["facility_id"], "purpose": case["purpose"], "scope": case["categories"],
         "approval_mode": case.get("approval_mode", "independent"),
+        **grant_binding(case),
     }
     return sign_token(claims, token_type=PROVIDER_TOKEN_TYPE)
 

@@ -6,6 +6,10 @@
 **/__pycache__
 **/*.pyc
 .env*
+**/*.env
+**/.env*
+**/*.db
+**/*.db-*
 **/*.key
 **/*.pem
 **/*.sqlite*

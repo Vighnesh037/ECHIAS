@@ -5,7 +5,7 @@ from time import time
 
 from fastapi import HTTPException
 
-from clinician_auth import FACILITY_ACTIVE
+from clinician_auth import FACILITY_ACTIVE, facility_active
 from emergency_store import transaction
 
 URGENCY_CRITERIA = ("immediate_threat_to_life", "imminent_serious_harm")
@@ -23,14 +23,14 @@ def coverage_outage(db, facility_id, now):
 
 
 def record_outage(facility_id, minutes, reason):
-    if not FACILITY_ACTIVE.get(facility_id):
-        raise ValueError("Choose an active synthetic facility.")
     if type(minutes) is not int or not 1 <= minutes <= MAX_OUTAGE_MINUTES:
         raise ValueError(f"Coverage windows must be between 1 and {MAX_OUTAGE_MINUTES} minutes.")
     reason = reason.strip()
     if not 8 <= len(reason) <= 500:
         raise ValueError("Provide a coverage reason between 8 and 500 characters.")
     with transaction(write=True) as db:
+        if not facility_active(facility_id, db=db):
+            raise ValueError("Choose an active synthetic facility.")
         now = int(time())
         active = coverage_outage(db, facility_id, now)
         if active:
