@@ -1,0 +1,4 @@
+hospital_id,hospital_name,kit_facility_id,facility_id,hip_id,ownership_subtype,beds,valid_until,validity,eligible_for_access
+HFR9003,SIM Coimbatore Hospital,SIM-F003,IN0000000003,HIP3,P,180,,UNRESOLVED,False
+HFR9004,SIM Ernakulam Hospital,SIM-F004,IN0000000004,HIP4,NP,165,,UNRESOLVED,False
+HFR9005,SIM Chennai Hospital,SIM-F005,IN0000000005,HIP5,P,154,,UNRESOLVED,False

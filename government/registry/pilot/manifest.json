@@ -1,0 +1,73 @@
+{
+  "dataset": "echias-kit-42-v2",
+  "selection": "pilot",
+  "synthetic": true,
+  "live_registry_verified": false,
+  "contains_fhir_documents": false,
+  "counts": {
+    "patients": 10,
+    "doctors": 10,
+    "hospitals": 3,
+    "affiliations": 10,
+    "visits": 50
+  },
+  "hospitals": [
+    {
+      "hospital_name": "SIM Coimbatore Hospital",
+      "hospital_id": "HFR9003",
+      "primary_doctors": 3,
+      "visits": 15
+    },
+    {
+      "hospital_name": "SIM Ernakulam Hospital",
+      "hospital_id": "HFR9004",
+      "primary_doctors": 5,
+      "visits": 25
+    },
+    {
+      "hospital_name": "SIM Chennai Hospital",
+      "hospital_id": "HFR9005",
+      "primary_doctors": 2,
+      "visits": 10
+    }
+  ],
+  "openapi_checks": {
+    "abha.json": "GET /abha/api/v3/profile/account 200",
+    "hpr.json": "GET /v1/account/information 200",
+    "registration.json": "POST /apis/v1/doctors/register-professional-new request",
+    "hfr.json": "POST /FacilityManagement/v1.5/facility/search 200"
+  },
+  "unresolved": {
+    "abha": [
+      "location master codes",
+      "mobile verification"
+    ],
+    "hpr": [
+      "registration validity",
+      "categories",
+      "medicine systems",
+      "councils",
+      "courses",
+      "institutions",
+      "specialties"
+    ],
+    "hfr": [
+      "facility managers",
+      "LGD reconfirmation",
+      "facility types",
+      "services",
+      "operational and registry status"
+    ]
+  },
+  "sha256": {
+    "patients.csv": "8f0adfa909473aac9b778cdfa24206a247e6703e2f8938ce7ff856fa43b03cb9",
+    "doctors.csv": "60a32367382a59cf8d2dfd26d9dc9d0e00d80f74ef10ac8ad03e23d7626f7995",
+    "hospitals.csv": "c205da8f96f1d09f78555fd837305bd91d183afab8973c15b2539d710e2c22c8",
+    "affiliations.csv": "92933ea4ac1a440c4d9e7606e80e3070dd8758ff7852e6a3bef195db76128952",
+    "visits.csv": "06f6097a869dc958e5ec78095186e5d74230e518ff5e20ece1107d86df18dd37",
+    "abha.json": "364ba2493d46d8b4bdbd7e62207ef2a9f46a74314b3cb7a5ebfd4d3936d3f25b",
+    "hpr.json": "48d642496d7d178e91b7058650cf6ff40ba154606523d00f4c521118051aa9ae",
+    "registration.json": "1b1d4edeab9cf7b8af763bba5a0150c890a9e380beea2c3d150b5a7300461cca",
+    "hfr.json": "64b9f4b29a8729cf5eea99c605d4235c12371cc4396f3ffb729ea4a22b3e55af"
+  }
+}

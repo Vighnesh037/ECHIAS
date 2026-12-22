@@ -1,0 +1,11 @@
+doctor_id,kit_doctor_id,doctor_name,hpid,registration,primary_hospital_id,hospital_name,council_label,qualification_label,specialty_label,valid_until,validity,eligible_for_access
+DR90014,SIM-D0014,Sneha Joshi,00-1000-0000-0014,SIM-REG-14,HFR9004,SIM Ernakulam Hospital,"Travancore Cochin Medical Council, Trivandrum",MD,Pathology,,UNRESOLVED,False
+DR90015,SIM-D0015,Sameer Kumar,00-1000-0000-0015,SIM-REG-15,HFR9005,SIM Chennai Hospital,Tamil Nadu Medical Council,MD,Respiratory Medicine,,UNRESOLVED,False
+DR90024,SIM-D0024,Neha Jain,00-1000-0000-0024,SIM-REG-24,HFR9004,SIM Ernakulam Hospital,"Travancore Cochin Medical Council, Trivandrum",MD,Pharmacology,,UNRESOLVED,False
+DR90043,SIM-D0043,Nikhil Khan,00-1000-0000-0043,SIM-REG-43,HFR9003,SIM Coimbatore Hospital,Tamil Nadu Medical Council,MD,Microbiology,,UNRESOLVED,False
+DR90044,SIM-D0044,Kiran Rao,00-1000-0000-0044,SIM-REG-44,HFR9004,SIM Ernakulam Hospital,"Travancore Cochin Medical Council, Trivandrum",MD,Physiology,,UNRESOLVED,False
+DR90053,SIM-D0053,Arun Roy,00-1000-0000-0053,SIM-REG-53,HFR9003,SIM Coimbatore Hospital,Tamil Nadu Medical Council,MD,Nuclear Medicine,,UNRESOLVED,False
+DR90064,SIM-D0064,Arun Nair,00-1000-0000-0064,SIM-REG-64,HFR9004,SIM Ernakulam Hospital,"Travancore Cochin Medical Council, Trivandrum",MD,Radiation Oncology,,UNRESOLVED,False
+DR90075,SIM-D0075,Aditi Pillai,00-1000-0000-0075,SIM-REG-75,HFR9005,SIM Chennai Hospital,Tamil Nadu Medical Council,MS,Orthopedics,,UNRESOLVED,False
+DR90083,SIM-D0083,Rohan Roy,00-1000-0000-0083,SIM-REG-83,HFR9003,SIM Coimbatore Hospital,Tamil Nadu Medical Council,MD,Pathology,,UNRESOLVED,False
+DR90094,SIM-D0094,Pranav Shah,00-1000-0000-0094,SIM-REG-94,HFR9004,SIM Ernakulam Hospital,"Travancore Cochin Medical Council, Trivandrum",MD,Sports Medicine,,UNRESOLVED,False

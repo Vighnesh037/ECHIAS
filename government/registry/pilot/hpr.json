@@ -1,0 +1,112 @@
+[
+  {
+    "hprIdNumber": "00-1000-0000-0014",
+    "hprId": "echiasdoc000014@hpr.abdm",
+    "name": "Sneha Joshi",
+    "firstName": "Sneha",
+    "lastName": "Joshi",
+    "gender": "F",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc14@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0015",
+    "hprId": "echiasdoc000015@hpr.abdm",
+    "name": "Sameer Kumar",
+    "firstName": "Sameer",
+    "lastName": "Kumar",
+    "gender": "M",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc15@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0024",
+    "hprId": "echiasdoc000024@hpr.abdm",
+    "name": "Neha Jain",
+    "firstName": "Neha",
+    "lastName": "Jain",
+    "gender": "F",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc24@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0043",
+    "hprId": "echiasdoc000043@hpr.abdm",
+    "name": "Nikhil Khan",
+    "firstName": "Nikhil",
+    "lastName": "Khan",
+    "gender": "M",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc43@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0044",
+    "hprId": "echiasdoc000044@hpr.abdm",
+    "name": "Kiran Rao",
+    "firstName": "Kiran",
+    "lastName": "Rao",
+    "gender": "M",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc44@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0053",
+    "hprId": "echiasdoc000053@hpr.abdm",
+    "name": "Arun Roy",
+    "firstName": "Arun",
+    "lastName": "Roy",
+    "gender": "M",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc53@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0064",
+    "hprId": "echiasdoc000064@hpr.abdm",
+    "name": "Arun Nair",
+    "firstName": "Arun",
+    "lastName": "Nair",
+    "gender": "M",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc64@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0075",
+    "hprId": "echiasdoc000075@hpr.abdm",
+    "name": "Aditi Pillai",
+    "firstName": "Aditi",
+    "lastName": "Pillai",
+    "gender": "F",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc75@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0083",
+    "hprId": "echiasdoc000083@hpr.abdm",
+    "name": "Rohan Roy",
+    "firstName": "Rohan",
+    "lastName": "Roy",
+    "gender": "M",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc83@example.invalid"
+  },
+  {
+    "hprIdNumber": "00-1000-0000-0094",
+    "hprId": "echiasdoc000094@hpr.abdm",
+    "name": "Pranav Shah",
+    "firstName": "Pranav",
+    "lastName": "Shah",
+    "gender": "M",
+    "role": 1,
+    "kycVerified": false,
+    "email": "doc94@example.invalid"
+  }
+]

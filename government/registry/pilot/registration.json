@@ -1,0 +1,252 @@
+[
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Sneha",
+        "lastName": "Joshi",
+        "gender": "F"
+      },
+      "contactInformation": {
+        "publicEmail": "doc14@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-14"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000004",
+          "facilityName": "SIM Ernakulam Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Sameer",
+        "lastName": "Kumar",
+        "gender": "M"
+      },
+      "contactInformation": {
+        "publicEmail": "doc15@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-15"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000005",
+          "facilityName": "SIM Chennai Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Neha",
+        "lastName": "Jain",
+        "gender": "F"
+      },
+      "contactInformation": {
+        "publicEmail": "doc24@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-24"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000004",
+          "facilityName": "SIM Ernakulam Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Nikhil",
+        "lastName": "Khan",
+        "gender": "M"
+      },
+      "contactInformation": {
+        "publicEmail": "doc43@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-43"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000003",
+          "facilityName": "SIM Coimbatore Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Kiran",
+        "lastName": "Rao",
+        "gender": "M"
+      },
+      "contactInformation": {
+        "publicEmail": "doc44@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-44"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000004",
+          "facilityName": "SIM Ernakulam Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Arun",
+        "lastName": "Roy",
+        "gender": "M"
+      },
+      "contactInformation": {
+        "publicEmail": "doc53@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-53"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000003",
+          "facilityName": "SIM Coimbatore Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Arun",
+        "lastName": "Nair",
+        "gender": "M"
+      },
+      "contactInformation": {
+        "publicEmail": "doc64@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-64"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000004",
+          "facilityName": "SIM Ernakulam Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Aditi",
+        "lastName": "Pillai",
+        "gender": "F"
+      },
+      "contactInformation": {
+        "publicEmail": "doc75@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-75"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000005",
+          "facilityName": "SIM Chennai Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Rohan",
+        "lastName": "Roy",
+        "gender": "M"
+      },
+      "contactInformation": {
+        "publicEmail": "doc83@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-83"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000003",
+          "facilityName": "SIM Coimbatore Hospital"
+        }
+      }
+    }
+  },
+  {
+    "practitioner": {
+      "personalInformation": {
+        "firstName": "Pranav",
+        "lastName": "Shah",
+        "gender": "M"
+      },
+      "contactInformation": {
+        "publicEmail": "doc94@example.invalid"
+      },
+      "registrationAcademic": {
+        "registrationData": [
+          {
+            "registrationNumber": "SIM-REG-94"
+          }
+        ]
+      },
+      "currentWorkDetails": {
+        "facilityDeclarationData": {
+          "facilityId": "IN0000000004",
+          "facilityName": "SIM Ernakulam Hospital"
+        }
+      }
+    }
+  }
+]

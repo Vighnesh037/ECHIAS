@@ -1,0 +1,11 @@
+doctor_id,doctor_name,hospital_id,hospital_name,source,status
+DR90014,Sneha Joshi,HFR9004,SIM Ernakulam Hospital,kit_primary,ACTIVE
+DR90015,Sameer Kumar,HFR9005,SIM Chennai Hospital,kit_primary,ACTIVE
+DR90024,Neha Jain,HFR9004,SIM Ernakulam Hospital,kit_primary,ACTIVE
+DR90043,Nikhil Khan,HFR9003,SIM Coimbatore Hospital,kit_primary,ACTIVE
+DR90044,Kiran Rao,HFR9004,SIM Ernakulam Hospital,kit_primary,ACTIVE
+DR90053,Arun Roy,HFR9003,SIM Coimbatore Hospital,kit_primary,ACTIVE
+DR90064,Arun Nair,HFR9004,SIM Ernakulam Hospital,kit_primary,ACTIVE
+DR90075,Aditi Pillai,HFR9005,SIM Chennai Hospital,kit_primary,ACTIVE
+DR90083,Rohan Roy,HFR9003,SIM Coimbatore Hospital,kit_primary,ACTIVE
+DR90094,Pranav Shah,HFR9004,SIM Ernakulam Hospital,kit_primary,ACTIVE

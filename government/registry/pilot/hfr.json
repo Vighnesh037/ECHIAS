@@ -1,0 +1,33 @@
+{
+  "facilities": [
+    {
+      "facilityId": "IN0000000003",
+      "facilityName": "SIM Coimbatore Hospital",
+      "stateName": "Tamil Nadu",
+      "stateLGDCode": "33",
+      "districtName": "Coimbatore",
+      "districtLGDCode": "569",
+      "ownershipCode": "P"
+    },
+    {
+      "facilityId": "IN0000000004",
+      "facilityName": "SIM Ernakulam Hospital",
+      "stateName": "Kerala",
+      "stateLGDCode": "32",
+      "districtName": "Ernakulam",
+      "districtLGDCode": "555",
+      "ownershipCode": "P"
+    },
+    {
+      "facilityId": "IN0000000005",
+      "facilityName": "SIM Chennai Hospital",
+      "stateName": "Tamil Nadu",
+      "stateLGDCode": "33",
+      "districtName": "Chennai",
+      "districtLGDCode": "568",
+      "ownershipCode": "PP"
+    }
+  ],
+  "totalFacilities": 3,
+  "numberOfPages": 1
+}
