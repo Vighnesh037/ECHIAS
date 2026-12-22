@@ -1,0 +1,918 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000567",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-06-25T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0000567"
+  },
+  "type": "document",
+  "timestamp": "2025-06-25T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:0cb63fc3-cfaa-5de6-a726-0f7403597e95",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "0cb63fc3-cfaa-5de6-a726-0f7403597e95",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-06-25T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "fdd3e9e7-a869-5b8c-bc18-d326b6f2f6ba"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:4c8e0695-d334-5df9-85ab-c1ad10196819",
+          "display": "Encounter"
+        },
+        "date": "2025-06-25T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:8e131936-dfae-53ed-b237-25b81f053a1c",
+            "display": "Neha Jain"
+          }
+        ],
+        "title": "Medication reconciliation after ankle swelling",
+        "custodian": {
+          "reference": "urn:uuid:d2a6c811-35bb-5972-9cb0-431f84bb39ba",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>The old medicine list still shows amlodipine after a change in primary care.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:40fb25f1-4b48-5090-9cdb-f3c6671dfacf",
+                "display": "Blood pressure 134/78 mmHg"
+              },
+              {
+                "reference": "urn:uuid:39c50c82-af60-5992-b633-8725117c2dce",
+                "display": "Pulse 78 bpm"
+              },
+              {
+                "reference": "urn:uuid:97866f75-055c-5192-8db0-657b748183b2",
+                "display": "SpO2 97 %"
+              },
+              {
+                "reference": "urn:uuid:ded2d005-7ed1-5cac-9c0b-332e076d4da9",
+                "display": "Temperature 36.6 degC"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 134/78 mmHg</p><p>Pulse 78 bpm</p><p>SpO2 97 %</p><p>Temperature 36.6 degC</p></div>"
+            }
+          },
+          {
+            "title": "Medication history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:b4abd312-f9bb-598c-a824-1237d206db11",
+                "display": "Amlodipine (stopped). Withdrawn by the primary care clinician."
+              },
+              {
+                "reference": "urn:uuid:d5cbbe9c-6a2e-5682-9cbc-da7e9c6c1e20",
+                "display": "Losartan (active). Replacement antihypertensive."
+              },
+              {
+                "reference": "urn:uuid:81f66962-5f46-5c8d-8896-196dc0669a6b",
+                "display": "Metformin (active). Current packet reviewed."
+              },
+              {
+                "reference": "urn:uuid:4300c92b-2846-5d6d-a24e-1f3a51af495d",
+                "display": "Budesonide/formoterol (active). Inhaler reviewed."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Amlodipine (stopped). Withdrawn by the primary care clinician.</p><p>Losartan (active). Replacement antihypertensive.</p><p>Metformin (active). Current packet reviewed.</p><p>Budesonide/formoterol (active). Inhaler reviewed.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:1f4420e5-c009-5a58-afa7-66d67f743d5c",
+                "display": "Reviewed result. Report HbA1c 7.2 %"
+              },
+              {
+                "reference": "urn:uuid:e316d45b-6a8d-52ce-98fd-4d3d39d497ad",
+                "display": "Amlodipine (suspected). Ankle swelling, improving after withdrawal."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Report HbA1c 7.2 %</p><p>Amlodipine (suspected). Ankle swelling, improving after withdrawal.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Aditi Das on 2025-06-25</p><p>SIM Ernakulam Hospital / Neha Jain (Pharmacology)</p><p>Medication reconciliation after ankle swelling</p><p>The old medicine list still shows amlodipine after a change in primary care.</p><p>Current packets show losartan, metformin and the maintenance inhaler. Ankle swelling diminished after amlodipine was withdrawn. The diclofenac reaction is recorded separately.</p><p>Medication list corrected. The old tablet was recorded as stopped.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8e131936-dfae-53ed-b237-25b81f053a1c",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "8e131936-dfae-53ed-b237-25b81f053a1c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0024"
+          }
+        ],
+        "name": [
+          {
+            "text": "Neha Jain"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Neha Jain</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d2a6c811-35bb-5972-9cb0-431f84bb39ba",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "d2a6c811-35bb-5972-9cb0-431f84bb39ba",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0114"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000114"
+          }
+        ],
+        "name": [
+          {
+            "text": "Aditi Das"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1952-05-05",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Aditi Das</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4c8e0695-d334-5df9-85ab-c1ad10196819",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "4c8e0695-d334-5df9-85ab-c1ad10196819",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0000567"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:8e131936-dfae-53ed-b237-25b81f053a1c",
+              "display": "Neha Jain"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:d2a6c811-35bb-5972-9cb0-431f84bb39ba",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2025-06-25T10:00:00+05:30",
+          "end": "2025-06-25T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-06-25</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:40fb25f1-4b48-5090-9cdb-f3c6671dfacf",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "40fb25f1-4b48-5090-9cdb-f3c6671dfacf",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0000567-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 134,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0000567-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 78,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:4c8e0695-d334-5df9-85ab-c1ad10196819",
+          "display": "Outpatient visit 2025-06-25"
+        },
+        "effectiveDateTime": "2025-06-25",
+        "performer": [
+          {
+            "reference": "urn:uuid:8e131936-dfae-53ed-b237-25b81f053a1c",
+            "display": "Neha Jain"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 134/78 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:39c50c82-af60-5992-b633-8725117c2dce",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "39c50c82-af60-5992-b633-8725117c2dce",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 78,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:4c8e0695-d334-5df9-85ab-c1ad10196819",
+          "display": "Outpatient visit 2025-06-25"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000567-O03"
+          }
+        ],
+        "effectiveDateTime": "2025-06-25",
+        "performer": [
+          {
+            "reference": "urn:uuid:8e131936-dfae-53ed-b237-25b81f053a1c",
+            "display": "Neha Jain"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 78 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:97866f75-055c-5192-8db0-657b748183b2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "97866f75-055c-5192-8db0-657b748183b2",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 97,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:4c8e0695-d334-5df9-85ab-c1ad10196819",
+          "display": "Outpatient visit 2025-06-25"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000567-O04"
+          }
+        ],
+        "effectiveDateTime": "2025-06-25",
+        "performer": [
+          {
+            "reference": "urn:uuid:8e131936-dfae-53ed-b237-25b81f053a1c",
+            "display": "Neha Jain"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 97 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ded2d005-7ed1-5cac-9c0b-332e076d4da9",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "ded2d005-7ed1-5cac-9c0b-332e076d4da9",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.6,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:4c8e0695-d334-5df9-85ab-c1ad10196819",
+          "display": "Outpatient visit 2025-06-25"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000567-O05"
+          }
+        ],
+        "effectiveDateTime": "2025-06-25",
+        "performer": [
+          {
+            "reference": "urn:uuid:8e131936-dfae-53ed-b237-25b81f053a1c",
+            "display": "Neha Jain"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.6 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1f4420e5-c009-5a58-afa7-66d67f743d5c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "1f4420e5-c009-5a58-afa7-66d67f743d5c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 7.2,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:4c8e0695-d334-5df9-85ab-c1ad10196819",
+          "display": "Outpatient visit 2025-06-25"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000567-O06"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-06-25. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Report HbA1c 7.2 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b4abd312-f9bb-598c-a824-1237d206db11",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "b4abd312-f9bb-598c-a824-1237d206db11",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Amlodipine (stopped). Withdrawn by the primary care clinician. Source outside prescription. Recorded 2025-06-25. Reported event or status date 2025-06-03."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "status": "stopped",
+        "dateAsserted": "2025-06-25",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "386864001",
+              "display": "Amlodipine (substance)"
+            }
+          ],
+          "text": "Amlodipine"
+        },
+        "effectivePeriod": {
+          "end": "2025-06-03"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000567-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Amlodipine (stopped). Withdrawn by the primary care clinician.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e316d45b-6a8d-52ce-98fd-4d3d39d497ad",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e316d45b-6a8d-52ce-98fd-4d3d39d497ad",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Amlodipine (suspected). Ankle swelling, improving after withdrawal. Source patient report. Recorded 2025-06-25. Reported event or status date 2025-05."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "status": "final",
+        "performer": [
+          {
+            "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+            "display": "Aditi Das"
+          }
+        ],
+        "effectiveDateTime": "2025-06-25",
+        "code": {
+          "text": "Suspected adverse effect"
+        },
+        "valueString": "Amlodipine (suspected). Ankle swelling, improving after withdrawal.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000567-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Amlodipine (suspected). Ankle swelling, improving after withdrawal.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d5cbbe9c-6a2e-5682-9cbc-da7e9c6c1e20",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "d5cbbe9c-6a2e-5682-9cbc-da7e9c6c1e20",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Losartan (active). Replacement antihypertensive. Source outside prescription. Recorded 2025-06-25. Reported event or status date 2025-06-03."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "status": "active",
+        "dateAsserted": "2025-06-25",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "373567002",
+              "display": "Losartan (substance)"
+            }
+          ],
+          "text": "Losartan"
+        },
+        "effectivePeriod": {
+          "start": "2025-06-03"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000567-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Losartan (active). Replacement antihypertensive.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:81f66962-5f46-5c8d-8896-196dc0669a6b",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "81f66962-5f46-5c8d-8896-196dc0669a6b",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Metformin (active). Current packet reviewed. Source medicine review. Recorded 2025-06-25."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "status": "active",
+        "dateAsserted": "2025-06-25",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "372567009",
+              "display": "Metformin (substance)"
+            }
+          ],
+          "text": "Metformin"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000567-F04"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Metformin (active). Current packet reviewed.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4300c92b-2846-5d6d-a24e-1f3a51af495d",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "4300c92b-2846-5d6d-a24e-1f3a51af495d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Budesonide/formoterol (active). Inhaler reviewed. Source medicine review. Recorded 2025-06-25."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:1e76c572-4f9e-5cc3-b360-1a72e28d1b92",
+          "display": "Aditi Das"
+        },
+        "status": "active",
+        "dateAsserted": "2025-06-25",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "413717007",
+              "display": "Product containing budesonide and formoterol (medicinal product)"
+            }
+          ],
+          "text": "Budesonide/formoterol"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000567-F05"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Budesonide/formoterol (active). Inhaler reviewed.</div>"
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Construct the supplied HIP-1 and HIP-2 outpatient consultation documents."""
+"""Build ABDM outpatient consultations, including the original HIP-1 and HIP-2 examples."""
 from uuid import UUID, uuid5
 from xml.sax.saxutils import escape
 
@@ -15,9 +15,9 @@ def snomed(code, display):
     return {"coding": [coding("http://snomed.info/sct", code, display)]}
 
 
-def identifier(code, label, system, value):
+def identifier(code, label, system, value, *, type_system=TERMINOLOGY + "v2-0203"):
     return {
-        "type": {"coding": [coding(TERMINOLOGY + "v2-0203", code, label)]},
+        "type": {"coding": [coding(type_system, code, label)]},
         "system": system,
         "value": value,
     }
@@ -32,14 +32,14 @@ def indexed_key(base, index):
 
 
 class Consultation:
-    def __init__(self, record, patient, hospital):
+    def __init__(self, record, patient, hospital, *, prefix=None):
         self.record = record
         self.patient = patient
         self.hospital = hospital
         self.patient_name = record.get("name", patient["name"])
         self.date = record["date"]
         self.timestamp = self.date + "T10:30:00+05:30"
-        self.prefix = f"P{record['patient_number']}-HIP{record['provider_number']}"
+        self.prefix = prefix or f"P{record['patient_number']}-HIP{record['provider_number']}"
         self.entries = []
 
     def uid(self, key):
@@ -138,9 +138,7 @@ class Consultation:
             references.append(self.reference(key, f"{medication_label(item['display'])} ({item.get('label', 'ordered')})"))
         return references
 
-    def build(self):
-        self.entries = []
-        self.add_visit()
+    def sections(self):
         allergies = self.allergies()
         complaints = [self.condition(f"cond_cc{i + 1}", *row) for i, row in enumerate(self.record["chief_complaints"])]
         history = [self.condition(indexed_key("cond_hx", i), *row) for i, row in enumerate(self.record["medical_history"])]
@@ -150,6 +148,13 @@ class Consultation:
             ("Medical History", "371529009", "History and physical report", history),
             ("Medications", "721912009", "Medication summary document", self.medications(history)),
         ]
+        return [{"title": title, "code": snomed(code, display), "entry": refs}
+                for title, code, display, refs in sections if refs]
+
+    def build(self):
+        self.entries = []
+        self.add_visit()
+        sections = self.sections()
         meta = {"versionId": "1", "lastUpdated": self.timestamp}
         self.add("comp", "Composition", "Consultation Report", {
             "meta": {**meta, "profile": [PROFILE + "OPConsultRecord"]}, "language": "en-IN",
@@ -158,8 +163,7 @@ class Consultation:
             "type": {**snomed("371530004", "Clinical consultation report"), "text": "Clinical Consultation report"},
             "subject": self.subject, "encounter": self.reference("enc", "Encounter"), "date": self.timestamp,
             "author": [self.clinician], "title": "Consultation Report", "custodian": self.facility,
-            "section": [{"title": title, "code": snomed(code, display), "entry": refs}
-                        for title, code, display, refs in sections if refs],
+            "section": sections,
         })
         self.entries.insert(0, self.entries.pop())
         return {

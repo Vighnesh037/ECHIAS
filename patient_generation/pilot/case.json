@@ -1,0 +1,622 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000114",
+    "name": "Aditi Das",
+    "gender": "F",
+    "birth_date": "1952-05-05",
+    "home_district_code": "555",
+    "ABHANumber": "00-0000-0000-0114",
+    "preferredAbhaAddress": "echiastest000114@abdm"
+  },
+  "theme": "Asthma and left knee osteoarthritis",
+  "retrospective_summary": "An inhaler history and reported diclofenac reaction accompany two knee visits. A stopped blood pressure medicine remains visible in the history.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000114",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1952-05-05",
+        "ABHANumber": "00-0000-0000-0114",
+        "visit_date": "2025-01-05",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0044",
+        "synthetic_doctor": "Kiran Rao",
+        "qualification": "MD",
+        "specialty": "Physiology",
+        "hprIdNumber": "00-1000-0000-0044",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000566",
+        "local_patient_ref": "HIP4-P000114",
+        "planned_document_id": "DOC-SIM-C0000566",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000566.json",
+        "preferredAbhaAddress": "echiastest000114@abdm"
+      },
+      "age_years": 72,
+      "visit_kind": "external_function_test_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Variable airflow obstruction",
+      "reason": "Wheeze with house dust exposure and stairs prompted lung function testing.",
+      "assessment": "The outside tracing shows airflow obstruction with an increase in FEV1 after bronchodilator. The referral lists asthma, hypertension and type 2 diabetes.",
+      "follow_up_or_disposition": "The report was returned to the referring clinician for symptom review.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000566-O01",
+          "name": "Pre-bronchodilator FEV1",
+          "value": 1.33,
+          "unit": "L",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000566-O02",
+          "name": "Post-bronchodilator FEV1",
+          "value": 1.6,
+          "unit": "L",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000566-O03",
+          "name": "Pre-bronchodilator FVC",
+          "value": 2.12,
+          "unit": "L",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000566-F01",
+          "kind": "condition",
+          "label": "Asthma",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Episodes of wheeze with dust exposure.",
+          "event_date": "2017",
+          "recorded_on": "2025-01-05"
+        },
+        {
+          "fact_id": "SIM-C0000566-F02",
+          "kind": "condition",
+          "label": "Hypertension",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Treated in primary care.",
+          "event_date": "2012",
+          "recorded_on": "2025-01-05"
+        },
+        {
+          "fact_id": "SIM-C0000566-F03",
+          "kind": "condition",
+          "label": "Type 2 diabetes",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Managed outside the respiratory service.",
+          "event_date": "2018",
+          "recorded_on": "2025-01-05"
+        },
+        {
+          "fact_id": "SIM-C0000566-F04",
+          "kind": "medication",
+          "label": "Amlodipine",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Listed for hypertension.",
+          "event_date": null,
+          "recorded_on": "2025-01-05",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000566-F05",
+          "kind": "medication",
+          "label": "Metformin",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Listed for diabetes.",
+          "event_date": null,
+          "recorded_on": "2025-01-05",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000566-F06",
+          "kind": "medication",
+          "label": "Budesonide/formoterol",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Maintenance inhaler.",
+          "event_date": null,
+          "recorded_on": "2025-01-05",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000566-F07",
+          "kind": "allergy",
+          "label": "Diclofenac",
+          "status": "reported",
+          "evidence": "patient_report",
+          "detail": "Generalised hives after an oral tablet.",
+          "event_date": "2022",
+          "recorded_on": "2025-01-05"
+        },
+        {
+          "fact_id": "SIM-C0000566-F08",
+          "kind": "procedure",
+          "label": "Right cataract surgery",
+          "status": "completed",
+          "evidence": "patient_report",
+          "detail": "Lens replacement.",
+          "event_date": "2021",
+          "recorded_on": "2025-01-05"
+        },
+        {
+          "fact_id": "SIM-C0000566-F09",
+          "kind": "device",
+          "label": "Right intraocular lens",
+          "status": "in_place",
+          "evidence": "patient_report",
+          "detail": "Lens type not recorded.",
+          "event_date": "2021",
+          "recorded_on": "2025-01-05"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000114",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1952-05-05",
+        "ABHANumber": "00-0000-0000-0114",
+        "visit_date": "2025-06-25",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0024",
+        "synthetic_doctor": "Neha Jain",
+        "qualification": "MD",
+        "specialty": "Pharmacology",
+        "hprIdNumber": "00-1000-0000-0024",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000567",
+        "local_patient_ref": "HIP4-P000114",
+        "planned_document_id": "DOC-SIM-C0000567",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000567.json",
+        "preferredAbhaAddress": "echiastest000114@abdm"
+      },
+      "age_years": 73,
+      "visit_kind": "medication_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Medication reconciliation after ankle swelling",
+      "reason": "The old medicine list still shows amlodipine after a change in primary care.",
+      "assessment": "Current packets show losartan, metformin and the maintenance inhaler. Ankle swelling diminished after amlodipine was withdrawn. The diclofenac reaction is recorded separately.",
+      "follow_up_or_disposition": "Medication list corrected. The old tablet was recorded as stopped.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000567-O01",
+          "name": "Systolic BP",
+          "value": 134,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000567-O02",
+          "name": "Diastolic BP",
+          "value": 78,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000567-O03",
+          "name": "Pulse",
+          "value": 78,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000567-O04",
+          "name": "SpO2",
+          "value": 97,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000567-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000567-O06",
+          "name": "Report HbA1c",
+          "value": 7.2,
+          "unit": "%",
+          "source": "reviewed_result"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000567-F01",
+          "kind": "medication",
+          "label": "Amlodipine",
+          "status": "stopped",
+          "evidence": "outside_prescription",
+          "detail": "Withdrawn by the primary care clinician.",
+          "event_date": "2025-06-03",
+          "recorded_on": "2025-06-25",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000567-F02",
+          "kind": "adverse_effect",
+          "label": "Amlodipine",
+          "status": "suspected",
+          "evidence": "patient_report",
+          "detail": "Ankle swelling, improving after withdrawal.",
+          "event_date": "2025-05",
+          "recorded_on": "2025-06-25"
+        },
+        {
+          "fact_id": "SIM-C0000567-F03",
+          "kind": "medication",
+          "label": "Losartan",
+          "status": "active",
+          "evidence": "outside_prescription",
+          "detail": "Replacement antihypertensive.",
+          "event_date": "2025-06-03",
+          "recorded_on": "2025-06-25",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000567-F04",
+          "kind": "medication",
+          "label": "Metformin",
+          "status": "active",
+          "evidence": "medicine_review",
+          "detail": "Current packet reviewed.",
+          "event_date": null,
+          "recorded_on": "2025-06-25",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000567-F05",
+          "kind": "medication",
+          "label": "Budesonide/formoterol",
+          "status": "active",
+          "evidence": "medicine_review",
+          "detail": "Inhaler reviewed.",
+          "event_date": null,
+          "recorded_on": "2025-06-25",
+          "dose": null,
+          "frequency": null
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000114",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1952-05-05",
+        "ABHANumber": "00-0000-0000-0114",
+        "visit_date": "2025-11-24",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0075",
+        "synthetic_doctor": "Aditi Pillai",
+        "qualification": "MS",
+        "specialty": "Orthopedics",
+        "hprIdNumber": "00-1000-0000-0075",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0000568",
+        "local_patient_ref": "HIP5-P000114",
+        "planned_document_id": "DOC-SIM-C0000568",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0000568.json",
+        "preferredAbhaAddress": "echiastest000114@abdm"
+      },
+      "age_years": 73,
+      "visit_kind": "musculoskeletal_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Left knee pain on stairs",
+      "reason": "Months of medial knee pain now limit walking to the bus stop.",
+      "assessment": "Examination shows medial joint tenderness and crepitus. An outside weight-bearing film describes medial joint space narrowing. She again reports hives with diclofenac.",
+      "follow_up_or_disposition": "The orthopaedic note records a referral for supervised strengthening.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000568-O01",
+          "name": "Systolic BP",
+          "value": 138,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000568-O02",
+          "name": "Diastolic BP",
+          "value": 80,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000568-O03",
+          "name": "Pulse",
+          "value": 76,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000568-O04",
+          "name": "SpO2",
+          "value": 97,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000568-O05",
+          "name": "Temperature",
+          "value": 36.7,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000568-O06",
+          "name": "Left knee flexion",
+          "value": 112,
+          "unit": "deg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000568-O07",
+          "name": "Pain on stairs",
+          "value": 6,
+          "unit": "/10",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000568-F01",
+          "kind": "condition",
+          "label": "Left knee osteoarthritis",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Mechanical pain with medial joint space narrowing.",
+          "event_date": "2025-11",
+          "recorded_on": "2025-11-24"
+        },
+        {
+          "fact_id": "SIM-C0000568-F02",
+          "kind": "allergy",
+          "label": "Diclofenac",
+          "status": "reported",
+          "evidence": "patient_report",
+          "detail": "Hives after tablets. Reported directly at the Chennai visit.",
+          "event_date": "2022",
+          "recorded_on": "2025-11-24"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000114",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1952-05-05",
+        "ABHANumber": "00-0000-0000-0114",
+        "visit_date": "2026-02-07",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0094",
+        "synthetic_doctor": "Pranav Shah",
+        "qualification": "MD",
+        "specialty": "Sports Medicine",
+        "hprIdNumber": "00-1000-0000-0094",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000569",
+        "local_patient_ref": "HIP4-P000114",
+        "planned_document_id": "DOC-SIM-C0000569",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000569.json",
+        "preferredAbhaAddress": "echiastest000114@abdm"
+      },
+      "age_years": 73,
+      "visit_kind": "rehabilitation_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Knee function after rehabilitation",
+      "reason": "Review of walking distance and stair tolerance after the exercise programme.",
+      "assessment": "She now walks to the bus stop without a rest. Flexion and stair pain have improved, with intermittent discomfort after longer walks.",
+      "follow_up_or_disposition": "The rehabilitation record documents transition to a home programme.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000569-O01",
+          "name": "Systolic BP",
+          "value": 132,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000569-O02",
+          "name": "Diastolic BP",
+          "value": 76,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000569-O03",
+          "name": "Pulse",
+          "value": 74,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000569-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000569-O05",
+          "name": "Temperature",
+          "value": 36.7,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000569-O06",
+          "name": "Left knee flexion",
+          "value": 122,
+          "unit": "deg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000569-O07",
+          "name": "Pain on stairs",
+          "value": 3,
+          "unit": "/10",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000569-F01",
+          "kind": "condition",
+          "label": "Left knee osteoarthritis",
+          "status": "improving",
+          "evidence": "consult",
+          "detail": "Symptoms improved. The degenerative history remains relevant.",
+          "event_date": "2026-02",
+          "recorded_on": "2026-02-07"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000114",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1952-05-05",
+        "ABHANumber": "00-0000-0000-0114",
+        "visit_date": "2026-04-06",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0015",
+        "synthetic_doctor": "Sameer Kumar",
+        "qualification": "MD",
+        "specialty": "Respiratory Medicine",
+        "hprIdNumber": "00-1000-0000-0015",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0000570",
+        "local_patient_ref": "HIP5-P000114",
+        "planned_document_id": "DOC-SIM-C0000570",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0000570.json",
+        "preferredAbhaAddress": "echiastest000114@abdm"
+      },
+      "age_years": 73,
+      "visit_kind": "respiratory_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Asthma review after a dusty journey",
+      "reason": "Intermittent cough recurred during travel, without an emergency visit.",
+      "assessment": "She reports regular controller use. Current resting oxygen saturation is preserved. A repeat external spirometry report is available.",
+      "follow_up_or_disposition": "Inhaler technique and the existing respiratory follow-up plan were reviewed.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000570-O01",
+          "name": "Systolic BP",
+          "value": 130,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000570-O02",
+          "name": "Diastolic BP",
+          "value": 76,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000570-O03",
+          "name": "Pulse",
+          "value": 78,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000570-O04",
+          "name": "SpO2",
+          "value": 97,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000570-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000570-O06",
+          "name": "Report pre-bronchodilator FEV1",
+          "value": 1.55,
+          "unit": "L",
+          "source": "reviewed_result"
+        },
+        {
+          "observation_id": "SIM-C0000570-O07",
+          "name": "Report post-bronchodilator FEV1",
+          "value": 1.7,
+          "unit": "L",
+          "source": "reviewed_result"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000570-F01",
+          "kind": "medication",
+          "label": "Budesonide/formoterol",
+          "status": "active",
+          "evidence": "medicine_review",
+          "detail": "Controller inhaler still in use.",
+          "event_date": null,
+          "recorded_on": "2026-04-06",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000570-F02",
+          "kind": "condition",
+          "label": "Asthma",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Intermittent symptoms remain.",
+          "event_date": "2017",
+          "recorded_on": "2026-04-06"
+        }
+      ]
+    }
+  ]
+}

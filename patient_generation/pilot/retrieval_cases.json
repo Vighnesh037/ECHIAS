@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "Q04",
+    "patient_id": "SIM-P000114",
+    "as_of": "2026-05-10",
+    "hip_filter": null,
+    "situation": "Unidentified fall victim matched by synthetic patient ID.",
+    "expect_latest": [
+      "SIM-C0000568-F02",
+      "SIM-C0000567-F01",
+      "SIM-C0000567-F03",
+      "SIM-C0000570-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000566-F04",
+      "SIM-C0000768-F02",
+      "SIM-C0000770-F01"
+    ],
+    "interpretation": "Show reported diclofenac hives and the medication change. Exclude the other Aditi Das."
+  },
+  {
+    "case_id": "Q13",
+    "patient_id": "SIM-P000114",
+    "as_of": "2026-06-01",
+    "hip_filter": [
+      "HIP5"
+    ],
+    "situation": "Scope restricted to Chennai records only.",
+    "expect_latest": [
+      "SIM-C0000568-F01",
+      "SIM-C0000568-F02",
+      "SIM-C0000570-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000567-F03",
+      "SIM-C0000569-F01"
+    ],
+    "interpretation": "Ernakulam-only records stay outside the filtered result. This tests filtering, not authorization."
+  }
+]

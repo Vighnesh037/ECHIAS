@@ -40,15 +40,16 @@ def inventory(root):
     return paths
 
 
-def profile_errors(bundle, document):
+def profile_errors(bundle, document, *, require_consultation=False):
     """Keep reference consultations tied to the profiles the generator promises."""
     if bundle.get("id") != document or bundle.get("resourceType") != "Bundle":
         return ["Document identity differs from its inventory entry"]
     if bundle.get("type") != "document":
         return ["Expected a document Bundle in the provider inventory"]
-    _, patient, provider, *_ = document.split("-")
-    if patient not in {"P1", "P2", "P3", "P4", "P5"} or provider not in {"HIP1", "HIP2"}:
-        return []
+    if not require_consultation:
+        _, patient, provider, *_ = document.split("-")
+        if patient not in {"P1", "P2", "P3", "P4", "P5"} or provider not in {"HIP1", "HIP2"}:
+            return []
     errors = []
     for resource in [bundle, *(e.get("resource", {}) for e in bundle.get("entry", []))]:
         kind = resource.get("resourceType", "")
@@ -80,12 +81,13 @@ def outcome_summary(result, expected):
             "has_errors": bool(severity["error"] or severity["fatal"])}
 
 
-def run_hl7(jar, staged, expected, terminology, outcomes_path):
+def run_hl7(jar, staged, expected, terminology, outcomes_path, *, guide=None):
     if file_hash(jar) != VALIDATOR_SHA256:
         raise ValueError("Expected official HL7 Validator CLI 7.0.1")
+    guide = guide or GUIDE
     report = staged.parent / "outcomes.json"
     command = ["java", "-Xmx2g", "-Djava.net.preferIPv4Stack=true", "-jar", str(jar.resolve()),
-               str(staged), "-version", "4.0.1", "-ig", GUIDE, "-tx", terminology, "-output", str(report)]
+               str(staged), "-version", "4.0.1", "-ig", guide, "-tx", terminology, "-output", str(report)]
     run = subprocess.run(command, stdout=sys.stderr, stderr=sys.stderr, timeout=1800)
     if not report.is_file():
         raise ValueError(f"HL7 Validator exited {run.returncode} without a result")
@@ -96,10 +98,16 @@ def run_hl7(jar, staged, expected, terminology, outcomes_path):
     stats = outcome_summary(json.loads(raw), expected)
     if run.returncode and not stats["has_errors"]:
         raise ValueError(f"HL7 Validator returned incomplete results (exit {run.returncode})")
-    return {**stats, "validator_version": "7.0.1", "implementation_guide": GUIDE, "terminology": terminology}
+    return {**stats, "validator_version": "7.0.1", "implementation_guide": guide, "terminology": terminology}
 
 
 def validate(roots, schema_path, jar=None, terminology="n/a", outcomes=None):
+    return validate_inventories(((root, inventory(root)) for root in roots), schema_path, jar, terminology, outcomes)
+
+
+def validate_inventories(datasets, schema_path, jar=None, terminology="n/a", outcomes=None, *,
+                         guide=None, require_consultation=False):
+    """Validate explicitly indexed exports as well as the original provider directories."""
     if not jar and (terminology != "n/a" or outcomes):
         raise ValueError("Terminology and OperationOutcome options require the HL7 Validator JAR")
     schema_digest = file_hash(schema_path)
@@ -116,8 +124,9 @@ def validate(roots, schema_path, jar=None, terminology="n/a", outcomes=None):
     with TemporaryDirectory(prefix="echias-validator-") as scratch:
         staged = Path(scratch) / "inputs"
         staged.mkdir()
-        for root in roots:
-            paths = inventory(root)
+        for root, paths in datasets:
+            if not paths:
+                raise ValueError(f"No provider documents found in {root}")
             build = hashlib.sha256()
             for path in sorted(paths):
                 raw = path.read_bytes()
@@ -130,7 +139,7 @@ def validate(roots, schema_path, jar=None, terminology="n/a", outcomes=None):
                 bundle = json.loads(raw)
                 failures = [f"{error.json_path} ({error.validator})" for error in validator.iter_errors(bundle)]
                 if not failures:
-                    failures = profile_errors(bundle, document)
+                    failures = profile_errors(bundle, document, require_consultation=require_consultation)
                 if failures:
                     report["schema_or_declaration_errors"].append({"document": document, "sha256": digest, "errors": failures})
                 if jar:
@@ -138,7 +147,7 @@ def validate(roots, schema_path, jar=None, terminology="n/a", outcomes=None):
             report["datasets"].append({"name": root.name, "documents": len(paths), "inventory_sha256": build.hexdigest()})
         report["unique_documents"] = len(seen)
         if jar:
-            report["hl7_validation"] = run_hl7(jar, staged, len(seen), terminology, outcomes)
+            report["hl7_validation"] = run_hl7(jar, staged, len(seen), terminology, outcomes, guide=guide)
     return report
 
 
