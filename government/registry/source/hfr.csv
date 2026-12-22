@@ -1,0 +1,11 @@
+facility_id,facilityName,state_code,state,district_code,district,ownershipCode,ownershipSubTypeCode,beds
+SIM-F001,SIM Palakkad Hospital,32,Kerala,563,Palakkad,G,C,97
+SIM-F002,SIM Bengaluru Urban Hospital,29,Karnataka,525,Bengaluru Urban,G,S,52
+SIM-F003,SIM Coimbatore Hospital,33,Tamil Nadu,569,Coimbatore,P,P,180
+SIM-F004,SIM Ernakulam Hospital,32,Kerala,555,Ernakulam,P,NP,165
+SIM-F005,SIM Chennai Hospital,33,Tamil Nadu,568,Chennai,PP,P,154
+SIM-F006,SIM Pune Hospital,27,Maharashtra,490,Pune,PP,NP,111
+SIM-F007,SIM Hyderabad Hospital,36,Telangana,507,Hyderabad,G,C,92
+SIM-F008,SIM Kolkata Hospital,19,West Bengal,315,Kolkata,G,S,319
+SIM-F009,SIM Jaipur Hospital,8,Rajasthan,102,Jaipur,P,P,84
+SIM-F010,SIM Lucknow Hospital,9,Uttar Pradesh,162,Lucknow,P,NP,342

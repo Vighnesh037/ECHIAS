@@ -1,0 +1,101 @@
+doctor_id,name,gender,council,registration,qualification,specialty
+SIM-D0001,Anjali Rao,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-1,MD,Aerospace Medicine
+SIM-D0002,Vivek Iyer,M,Karnataka Medical Council,SIM-REG-2,MD,Emergency Medicine
+SIM-D0003,Ajay Sen,M,Tamil Nadu Medical Council,SIM-REG-3,MD,Immunohematology and Blood Transfusion
+SIM-D0004,Kavya Patil,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-4,MD,Palliative Medicine
+SIM-D0005,Aditi Rao,F,Tamil Nadu Medical Council,SIM-REG-5,MD,Radio-diagnosis
+SIM-D0006,Sameer Khan,M,Maharashtra Medical Council,SIM-REG-6,MS,Orthopedics
+SIM-D0007,Neha Das,F,Telangana State Medical Council,SIM-REG-7,MD,Biophysics
+SIM-D0008,Dev Thomas,M,West Bengal Medical Council,SIM-REG-8,MD,Geriatrics
+SIM-D0009,Arun Sharma,M,Rajasthan Medical Council,SIM-REG-9,MD,Microbiology
+SIM-D0010,Adil Joshi,M,Uttar Pradesh Medical Council,SIM-REG-10,MD,Physiology
+SIM-D0011,Aditi Nair,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-11,MD,Anatomy
+SIM-D0012,Sara Pillai,F,Karnataka Medical Council,SIM-REG-12,MD,Family Medicine
+SIM-D0013,Meera Jain,F,Tamil Nadu Medical Council,SIM-REG-13,MD,Laboratory Medicine
+SIM-D0014,Sneha Joshi,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-14,MD,Pathology
+SIM-D0015,Sameer Kumar,M,Tamil Nadu Medical Council,SIM-REG-15,MD,Respiratory Medicine
+SIM-D0016,Akash Iyer,M,Maharashtra Medical Council,SIM-REG-16,MS,Otorhinolaryngology - Head and Neck
+SIM-D0017,Meera Iyer,F,Telangana State Medical Council,SIM-REG-17,MD,Community Medicine
+SIM-D0018,Rohan Menon,M,West Bengal Medical Council,SIM-REG-18,MD,Health Administration
+SIM-D0019,Priya Joshi,F,Rajasthan Medical Council,SIM-REG-19,MD,Nuclear Medicine
+SIM-D0020,Adil Joshi,M,Uttar Pradesh Medical Council,SIM-REG-20,MD,Psychiatry
+SIM-D0021,Akash Menon,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-21,MD,Anesthesiology
+SIM-D0022,Harish Shah,M,Karnataka Medical Council,SIM-REG-22,MD,Forensic Medicine and Toxicology
+SIM-D0023,Rahul Patil,M,Tamil Nadu Medical Council,SIM-REG-23,MD,Marine Medicine
+SIM-D0024,Neha Jain,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-24,MD,Pharmacology
+SIM-D0025,Akash Thomas,M,Tamil Nadu Medical Council,SIM-REG-25,MD,Sports Medicine
+SIM-D0026,Vivek Nair,M,Maharashtra Medical Council,SIM-REG-26,MS,Traumatology and Surgery
+SIM-D0027,Nisha Menon,F,Telangana State Medical Council,SIM-REG-27,MD,"Dermatology, Venereology and Leprosy"
+SIM-D0028,Vivek Gupta,M,West Bengal Medical Council,SIM-REG-28,MD,Hospital Administration
+SIM-D0029,Kavya Roy,F,Rajasthan Medical Council,SIM-REG-29,MD,Paediatrics
+SIM-D0030,Priya Patil,F,Uttar Pradesh Medical Council,SIM-REG-30,MD,Radiation Oncology
+SIM-D0031,Nikhil Das,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-31,MD,Biochemistry
+SIM-D0032,Sameer Jain,M,Karnataka Medical Council,SIM-REG-32,MD,General Medicine
+SIM-D0033,Diya Gupta,F,Tamil Nadu Medical Council,SIM-REG-33,MD,Master of Public Health (Epidemiology)
+SIM-D0034,Lakshmi Sharma,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-34,MD,Physical Medicine and Rehabilitation
+SIM-D0035,Kavya Das,F,Tamil Nadu Medical Council,SIM-REG-35,MD,Tropical Medicine
+SIM-D0036,Meera Nair,F,Maharashtra Medical Council,SIM-REG-36,MD,Aerospace Medicine
+SIM-D0037,Rahul Shah,M,Telangana State Medical Council,SIM-REG-37,MD,Emergency Medicine
+SIM-D0038,Lakshmi Kumar,F,West Bengal Medical Council,SIM-REG-38,MD,Immunohematology and Blood Transfusion
+SIM-D0039,Nisha Patil,F,Rajasthan Medical Council,SIM-REG-39,MD,Palliative Medicine
+SIM-D0040,Sara Rao,F,Uttar Pradesh Medical Council,SIM-REG-40,MD,Radio-diagnosis
+SIM-D0041,Akash Jain,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-41,MD,Biophysics
+SIM-D0042,Aditi Thomas,F,Karnataka Medical Council,SIM-REG-42,MD,Geriatrics
+SIM-D0043,Nikhil Khan,M,Tamil Nadu Medical Council,SIM-REG-43,MD,Microbiology
+SIM-D0044,Kiran Rao,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-44,MD,Physiology
+SIM-D0045,Sara Shah,F,Tamil Nadu Medical Council,SIM-REG-45,MS,General Surgery
+SIM-D0046,Pranav Singh,M,Maharashtra Medical Council,SIM-REG-46,MD,Anatomy
+SIM-D0047,Rahul Joshi,M,Telangana State Medical Council,SIM-REG-47,MD,Family Medicine
+SIM-D0048,Ajay Reddy,M,West Bengal Medical Council,SIM-REG-48,MD,Laboratory Medicine
+SIM-D0049,Harish Thomas,M,Rajasthan Medical Council,SIM-REG-49,MD,Pathology
+SIM-D0050,Anjali Pillai,F,Uttar Pradesh Medical Council,SIM-REG-50,MD,Respiratory Medicine
+SIM-D0051,Sneha Singh,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-51,MD,Community Medicine
+SIM-D0052,Anil Iyer,M,Karnataka Medical Council,SIM-REG-52,MD,Health Administration
+SIM-D0053,Arun Roy,M,Tamil Nadu Medical Council,SIM-REG-53,MD,Nuclear Medicine
+SIM-D0054,Dev Jain,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-54,MD,Psychiatry
+SIM-D0055,Rahul Roy,M,Tamil Nadu Medical Council,SIM-REG-55,MS,Obstetrics & Gynecology
+SIM-D0056,Nikhil Reddy,M,Maharashtra Medical Council,SIM-REG-56,MD,Anesthesiology
+SIM-D0057,Kavya Jain,F,Telangana State Medical Council,SIM-REG-57,MD,Forensic Medicine and Toxicology
+SIM-D0058,Sameer Singh,M,West Bengal Medical Council,SIM-REG-58,MD,Marine Medicine
+SIM-D0059,Priya Joshi,F,Rajasthan Medical Council,SIM-REG-59,MD,Pharmacology
+SIM-D0060,Sara Patil,F,Uttar Pradesh Medical Council,SIM-REG-60,MD,Sports Medicine
+SIM-D0061,Vivek Iyer,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-61,MD,"Dermatology, Venereology and Leprosy"
+SIM-D0062,Adil Rao,M,Karnataka Medical Council,SIM-REG-62,MD,Hospital Administration
+SIM-D0063,Harish Iyer,M,Tamil Nadu Medical Council,SIM-REG-63,MD,Paediatrics
+SIM-D0064,Arun Nair,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-64,MD,Radiation Oncology
+SIM-D0065,Arun Nair,M,Tamil Nadu Medical Council,SIM-REG-65,MS,Ophthalmology
+SIM-D0066,Meera Reddy,F,Maharashtra Medical Council,SIM-REG-66,MD,Biochemistry
+SIM-D0067,Nikhil Roy,M,Telangana State Medical Council,SIM-REG-67,MD,General Medicine
+SIM-D0068,Ajay Das,M,West Bengal Medical Council,SIM-REG-68,MD,Master of Public Health (Epidemiology)
+SIM-D0069,Kavya Roy,F,Rajasthan Medical Council,SIM-REG-69,MD,Physical Medicine and Rehabilitation
+SIM-D0070,Kavya Pillai,F,Uttar Pradesh Medical Council,SIM-REG-70,MD,Tropical Medicine
+SIM-D0071,Akash Khan,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-71,MD,Emergency Medicine
+SIM-D0072,Nisha Khan,F,Karnataka Medical Council,SIM-REG-72,MD,Immunohematology and Blood Transfusion
+SIM-D0073,Sneha Nair,F,Tamil Nadu Medical Council,SIM-REG-73,MD,Palliative Medicine
+SIM-D0074,Anil Sharma,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-74,MD,Radio-diagnosis
+SIM-D0075,Aditi Pillai,F,Tamil Nadu Medical Council,SIM-REG-75,MS,Orthopedics
+SIM-D0076,Vivek Sen,M,Maharashtra Medical Council,SIM-REG-76,MD,Biophysics
+SIM-D0077,Asha Khan,F,Telangana State Medical Council,SIM-REG-77,MD,Geriatrics
+SIM-D0078,Nikhil Patil,M,West Bengal Medical Council,SIM-REG-78,MD,Microbiology
+SIM-D0079,Pranav Kumar,M,Rajasthan Medical Council,SIM-REG-79,MD,Physiology
+SIM-D0080,Aditi Jain,F,Uttar Pradesh Medical Council,SIM-REG-80,MS,General Surgery
+SIM-D0081,Anil Jain,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-81,MD,Family Medicine
+SIM-D0082,Arun Iyer,M,Karnataka Medical Council,SIM-REG-82,MD,Laboratory Medicine
+SIM-D0083,Rohan Roy,M,Tamil Nadu Medical Council,SIM-REG-83,MD,Pathology
+SIM-D0084,Kavya Sharma,F,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-84,MD,Respiratory Medicine
+SIM-D0085,Rahul Sharma,M,Tamil Nadu Medical Council,SIM-REG-85,MS,Otorhinolaryngology - Head and Neck
+SIM-D0086,Rohan Menon,M,Maharashtra Medical Council,SIM-REG-86,MD,Community Medicine
+SIM-D0087,Neha Khan,F,Telangana State Medical Council,SIM-REG-87,MD,Health Administration
+SIM-D0088,Asha Sen,F,West Bengal Medical Council,SIM-REG-88,MD,Nuclear Medicine
+SIM-D0089,Kavya Nair,F,Rajasthan Medical Council,SIM-REG-89,MD,Psychiatry
+SIM-D0090,Sameer Thomas,M,Uttar Pradesh Medical Council,SIM-REG-90,MS,Obstetrics & Gynecology
+SIM-D0091,Anil Gupta,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-91,MD,Forensic Medicine and Toxicology
+SIM-D0092,Sara Reddy,F,Karnataka Medical Council,SIM-REG-92,MD,Marine Medicine
+SIM-D0093,Anil Reddy,M,Tamil Nadu Medical Council,SIM-REG-93,MD,Pharmacology
+SIM-D0094,Pranav Shah,M,"Travancore Cochin Medical Council, Trivandrum",SIM-REG-94,MD,Sports Medicine
+SIM-D0095,Harish Kumar,M,Tamil Nadu Medical Council,SIM-REG-95,MS,Traumatology and Surgery
+SIM-D0096,Rohan Pillai,M,Maharashtra Medical Council,SIM-REG-96,MD,"Dermatology, Venereology and Leprosy"
+SIM-D0097,Harish Nair,M,Telangana State Medical Council,SIM-REG-97,MD,Hospital Administration
+SIM-D0098,Rohan Gupta,M,West Bengal Medical Council,SIM-REG-98,MD,Paediatrics
+SIM-D0099,Neha Sen,F,Rajasthan Medical Council,SIM-REG-99,MD,Radiation Oncology
+SIM-D0100,Kavya Menon,F,Uttar Pradesh Medical Council,SIM-REG-100,MS,Ophthalmology
