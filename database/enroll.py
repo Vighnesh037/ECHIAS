@@ -10,9 +10,9 @@ from cryptography.fernet import Fernet
 DIRECTORY = Path(".echias_state/enrollment")
 
 
-def enroll(db):
-    DIRECTORY.mkdir(parents=True, exist_ok=True)
-    key = DIRECTORY / "otp.key"
+def enroll(db, directory=DIRECTORY):
+    directory.mkdir(parents=True, exist_ok=True)
+    key = directory / "otp.key"
     if not key.exists():
         if db.execute("SELECT 1 FROM accounts WHERE otp_secret IS NOT NULL").fetchone():
             raise RuntimeError("Restore the original enrollment/otp.key before starting")
@@ -24,7 +24,7 @@ def enroll(db):
                                       AND password_hash IS NULL FOR UPDATE""").fetchall():
         if not account.isascii() or not account.isalnum():
             raise ValueError("Invalid enrollment identifier")
-        path = DIRECTORY / f"{account}.json"
+        path = directory / f"{account}.json"
         if not path.exists():
             with path.open("x") as file:
                 credentials = dict(password=secrets.token_urlsafe(18))

@@ -47,12 +47,29 @@ def reviewer(request: Request):
     return user
 
 
+@app.get("/profile")
+def profile(user=Depends(reviewer)):
+    with connect("registry") as db:
+        row = db.execute("SELECT name FROM hospitals WHERE id=%s", (user.hospital,)).fetchone()
+        if not row:
+            raise HTTPException(403, "Hospital unavailable")
+        return dict(hospital=row[0])
+
+
 @app.get("/queue")
 def queue(user=Depends(reviewer)):
     with connect() as db, db.cursor(row_factory=dict_row) as cur:
-        return cur.execute("""SELECT id,doctor,hospital,scenario,justification,urgency,opened_at,review_until
+        cases = cur.execute("""SELECT id,doctor,hospital,scenario,justification,urgency,opened_at,review_until
                               FROM case_status WHERE hospital=%s AND status='pending'
                               ORDER BY opened_at LIMIT 100""", (user.hospital,)).fetchall()
+    if cases:
+        with connect("registry") as registry:
+            names = dict(registry.execute("""SELECT d.id,d.name FROM doctors d
+                JOIN affiliations a ON d.id=a.doctor WHERE a.hospital=%s AND d.id=ANY(%s)""",
+                (user.hospital, [c["doctor"] for c in cases])))
+        for case in cases:
+            case["doctor_name"] = names.get(case["doctor"])
+    return cases
 
 
 class Decision(BaseModel):

@@ -21,6 +21,12 @@ from fingerprints.matching import Matcher, Probe
 app = service("Synthetic scanner")
 FINGERS = ("left_index", "right_index")
 Finger = Literal["left_index", "right_index"]
+# V2 uses seed 42. Its sparse sample numbers overlap the original simulator,
+# so generate a separate set of prints and include the mapping in the cache key.
+ENROLLMENTS = """
+    SELECT s.scan_index,s.patient,b.finger,a.patient IS NOT NULL
+      FROM scan_indices s JOIN biometrics b ON b.patient=s.patient
+      LEFT JOIN abha_profiles a ON a.patient=s.patient"""
 
 
 def enabled():
@@ -28,26 +34,30 @@ def enabled():
         raise HTTPException(404, "Synthetic device disabled")
 
 
-def png(index, side):
+def png(index, side, pilot):
     out = BytesIO()
-    Image.fromarray(impression(5492, side, index, 1)).save(out, format="PNG")
+    Image.fromarray(impression(42 if pilot else 5492, side, index, 1)).save(out, format="PNG")
     return out.getvalue()
 
 
 @lru_cache(maxsize=1)
-def gallery():
+def gallery(enrollments):
+    """Cache only the image features for this exact registry mapping."""
     keys, templates, allowed = [], [], {}
-    with connect("registry") as db:
-        for patient, finger in db.execute("SELECT patient,finger FROM biometrics ORDER BY patient,finger"):
-            index, side = int(patient[4:]), FINGERS.index(finger)
-            keys.append((patient, finger))
-            templates.append(template(impression(5492, side, index, 0)))
-            allowed[sha256(png(index, side)).digest()] = (patient, finger)
+    for index, patient, finger, pilot in enrollments:
+        side = FINGERS.index(finger)
+        keys.append((patient, finger))
+        templates.append(template(impression(42 if pilot else 5492, side, index, 0)))
+        allowed[sha256(png(index, side, pilot)).digest()] = (patient, finger)
     return keys, np.stack(templates), allowed
 
 
 def image_match(payload):
-    keys, templates, allowed = gallery()
+    with connect("registry") as db:
+        enrollments = tuple(db.execute(ENROLLMENTS + " ORDER BY s.scan_index,b.finger"))
+    if len(enrollments) < 2:
+        return Capture("no_reference")
+    keys, templates, allowed = gallery(enrollments)
     # Decode only known, generated samples. Never parse arbitrary images as biometrics.
     expected = allowed.get(sha256(payload).digest())
     if not expected:
@@ -65,11 +75,14 @@ def image_match(payload):
     return Capture("matched", *keys[best])
 
 
-def vector_match(patient, finger, quality):
+def vector_match(index, finger, quality):
+    vectors, vector = {}, None
     with connect("registry") as db:
-        vectors = {(p, f): tuple(v) for p, f, v in
-                   db.execute("SELECT patient,finger,features FROM biometrics")}
-    vector = vectors.get((patient, finger))
+        for sample, patient, side, features in db.execute("""
+                SELECT scan_index,patient,finger,features FROM scan_indices JOIN biometrics USING(patient)"""):
+            vectors[patient, side] = tuple(features)
+            if (sample, side) == (index, finger):
+                vector = vectors[patient, side]
     if vector is None:
         return Capture("no_reference")
     probe = Probe(vector if quality != "unknown" else (0.0,)*16,
@@ -95,12 +108,24 @@ class Upload(Pairing):
     png: str = Field(max_length=12000)
 
 
+@app.get("/samples")
+def samples():
+    enabled()
+    with connect("registry") as db:
+        return [dict(index=index, name=name) for index, name in db.execute("""
+            SELECT s.scan_index,p.name FROM scan_indices s JOIN patients p ON p.id=s.patient
+            ORDER BY s.scan_index""")]
+
+
 @app.get("/fixture/{patient}/{finger}")
 def fixture(patient: int, finger: Finger):
     enabled()
-    if not 1 <= patient <= 1000:
+    with connect("registry") as db:
+        enrolled = db.execute(ENROLLMENTS + " WHERE s.scan_index=%s AND b.finger=%s",
+                              (patient, finger)).fetchone()
+    if not enrolled:
         raise HTTPException(404, "Unknown fixture")
-    return Response(png(patient, FINGERS.index(finger)), media_type="image/png",
+    return Response(png(patient, FINGERS.index(finger), enrolled[3]), media_type="image/png",
                     headers={"Content-Disposition": f'attachment; filename="sample-{patient}-{finger}.png"'})
 
 
@@ -108,7 +133,8 @@ def fixture(patient: int, finger: Finger):
 def card(patient: int):
     enabled()
     with connect("registry") as db:
-        row = db.execute("SELECT id,dob FROM patients WHERE id=%s", (f"ABHA{patient:06}",)).fetchone()
+        row = db.execute("""SELECT p.id,p.dob FROM scan_indices s JOIN patients p ON p.id=s.patient
+                            WHERE s.scan_index=%s""", (patient,)).fetchone()
     if not row:
         raise HTTPException(404, "Unknown fixture")
     return dict(reference=row[0], dob=row[1])
@@ -117,7 +143,7 @@ def card(patient: int):
 @app.post("/scan")
 def scan(body: Scan):
     enabled()
-    result = receive(body.pairing, lambda: vector_match(f"ABHA{body.patient:06}", body.finger, body.quality),
+    result = receive(body.pairing, lambda: vector_match(body.patient, body.finger, body.quality),
                      "synthetic_scanner")
     return dict(status=result["status"], outcome=result.get("outcome"))
 

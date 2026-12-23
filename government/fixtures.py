@@ -17,5 +17,6 @@ def registry():
         patient = f"ABHA{i:06}"
         dob = date(1940, 1, 1) + timedelta(days=rng.randrange(30000))
         yield "patients", (patient, f"Synthetic Patient {i}", dob, f"sim:{i:06}")
+        yield "scan_indices", (i, patient)
         for finger in ("left_index", "right_index"):
             yield "biometrics", (patient, finger, [rng.random() for _ in range(16)])
