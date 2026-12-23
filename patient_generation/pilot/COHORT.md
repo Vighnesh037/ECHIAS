@@ -27,6 +27,8 @@ Choose any date to open the complete JSON for manual validation. HIP3 is SIM Coi
 - The 126 history updates include prior admissions, procedures, devices, vaccinations and blood groups. Proposed therapies stay in observation notes. MedicationStatement records keep stopped and completed courses distinct from active entries. Unknown history, a negative history reported by the patient, suspected adverse effects and unconfirmed allergies stay separate. Text labels preserve observations and clinical terms where precise codes were unavailable.
 - The manifest includes synthetic ABHA, HPID and facility IDs alongside local application IDs and document hashes. The original V2 planning sheet remains frozen. This export does not enable access, register a scanner, load the database or switch the live demo.
 
+For the integrated application, [start the isolated pilot](../../README.md#run-the-integrated-pilot). Its setup verifies this inventory before seeding the PostgreSQL document index and scanner mappings.
+
 ## Reproduce and verify
 
 Run from the repository root. The first command verifies the pinned [inputs](source_hashes.json), joins them to the registry and reproduces the committed records in memory. The second writes a new directory or verifies an identical export. It rejects missing, changed and extra files.

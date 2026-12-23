@@ -1,8 +1,50 @@
 # ECHIAS
 
-Emergency Critical Health Information Access System is a local prototype for testing emergency access to **synthetic records** across independent healthcare providers. The bundled dataset contains five patients and 18 FHIR documents across four providers.
+Emergency Critical Health Information Access System is a local prototype for testing emergency access to **synthetic records** across independent healthcare providers. The integrated pilot covers ten people and 50 FHIR documents across three hospitals. The older five-patient, 18-document demo remains separate.
 
-## Revised workflow foundation
+## Run the integrated pilot
+
+From the project root, use Docker Desktop with Linux containers, Python 3.12 in an active virtual environment and Node 22.19 or compatible. Install dependencies and build the UI on first use.
+
+```shell
+python -m pip install -r requirements.txt
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m database.setup --pilot
+python -m deployment.pilot
+```
+
+On later runs use `python -m database.setup --pilot` to start or verify the isolated database, then `python -m deployment.pilot` to launch the three local services. Ctrl+C stops the services. The pilot uses its own Compose project, volume, port 55434, private `.env.pilot` and `.echias_state/pilot/enrollment/`. Keep both the credentials and the volume. Repeating setup preserves passwords, sessions, cases and events.
+
+### Try the two Aditi Das records
+
+1. Open [Doctor](http://127.0.0.1:8281/) and sign in as Kiran Rao with `DR90044` and `HFR9004`. Select an emergency type and enter a synthetic reason without patient identifiers. Submit the case.
+2. Open [Hospital](http://127.0.0.1:8282/hospital) as `HFR9004` using the password in the local file `.echias_state/pilot/enrollment/HFR9004.json`. Check the case reference and requesting doctor before approving. A different hospital cannot see or decide this request. Rejection keeps identification locked.
+3. In Doctor, continue to identification and start a fingerprint scan. Enter the pairing code in the [synthetic scanner](http://127.0.0.1:8283/scanner). Select sample **114**, send the left index, then send the right index. Alternatively confirm the date of birth on the doctor screen or request an independent hospital check.
+4. Close the case. Repeat with sample **154** to verify the other Aditi Das. The scanner shows each simulated record's reference and date of birth. Mixing samples across the two people fails verification.
+
+| Sample | Local reference | Birth date | Linked visits |
+| --- | --- | --- | --- |
+| 114 | ABHA900114 | 1952-05-05 | SIM-C0000566 through SIM-C0000570 |
+| 154 | ABHA900154 | 1966-01-21 | SIM-C0000766 through SIM-C0000770 |
+
+All 20 synthetic vector samples match their enrolled fingers. The independent PNG impression for sample 124's right index returns no match at the current threshold. Its left index works. Use only generated samples on the loopback scanner. A doctor needs just the two local IDs in this prototype. Hospital approval permits identification only. **Verification does not disclose clinical records.**
+
+### Data and checks
+
+The pilot imports [V2 registry profiles](government/registry/README.md) into the read-only application registry and indexes the [50 validated V3 bundles](patient_generation/pilot/COHORT.md) in the operations database. Only routing metadata is indexed. Each hospital's FHIR content stays in its provider directory. The pilot assigns simulated registration validity through 2099-12-31 to the ten doctors and three hospitals. The frozen source retains its unresolved status. The accounts have no live ABDM standing.
+
+The first two checks below require the pilot database. Run the Chrome check with the pilot web services stopped. It starts the three servers, creates a synthetic case, verifies a patient, closes the case, signs out and stops its servers. The final check covers the offline mappings.
+
+```shell
+python -m pytest -q tests/pilot_postgres.py
+python -m deployment.pilot --smoke
+python -m pytest -q tests/test_pilot_providers.py tests/test_pilot_scanner.py tests/test_clinical_cohort.py
+```
+
+To run the interfaces independently, use `python -m deployment.review --pilot` for Doctor and add `--hospital` or `--scanner` in separate terminals. To stop the pilot database while retaining its volume, run `docker compose --env-file .env.pilot -p echias-pilot -f compose.foundation.yaml stop postgres`.
+
+## Original workflow foundation
 
 With Docker Compose v2 running and a Python 3.12 virtual environment active, run
 these commands from the repository root.
@@ -13,7 +55,7 @@ python -m database.setup
 python -m pytest -q tests/foundation_postgres.py
 ```
 
-Setup starts a separate PostgreSQL 17 container on loopback port 55432 and
+Run setup again after upgrading an existing foundation so the scanner has its new index mapping. Setup starts a separate PostgreSQL 17 container on loopback port 55432 and
 applies versioned migrations. Set ECHIAS_PG_PORT consistently for setup and
 tests if the default port is busy. Repeating setup preserves existing data.
 Keep the generated, ignored .env.foundation file private and retain it alongside

@@ -1,6 +1,6 @@
 # Offline ECHIAS registry pilot
 
-Start with the [50 named visits](pilot/visits.csv). Each row links one synthetic patient, doctor, hospital and visit. The [manifest](pilot/manifest.json) records the checks, missing master data and file hashes. The application and its PostgreSQL seed still use the original demo.
+Start with the [50 named visits](pilot/visits.csv). Each row links one synthetic patient, doctor, hospital and visit. The [manifest](pilot/manifest.json) records the checks, missing master data and file hashes. The [integrated pilot](../../README.md#run-the-integrated-pilot) uses this export in its own PostgreSQL project. The original foundation has a separate seed.
 
 | Hospital | Local ID | Primary doctors | Patients seen | Visits |
 | --- | --- | ---: | ---: | ---: |
@@ -35,7 +35,7 @@ Import identifiers as text to retain leading zeros and separators. The CSVs are 
 | [Hospitals](pilot/hospitals.csv) | [M4 facility search](pilot/hfr.json) | `facility_id` matches `facilities[].facilityId` |
 | [Affiliations](pilot/affiliations.csv) | Local test relationships | Join on both `doctor_id` and `hospital_id`. A separate test exercises a second assignment. |
 
-Local IDs use a separate number range from the demo. The synthetic external IDs have no verified allocation. A future scanner adapter must resolve `scan_index` through this mapping. The current scanner uses the original demo IDs. Provider labels such as `HIP3` only identify routes. Preserve the v2 logical document ID and planned relative path independently when adapting the existing one-document-per-hospital loader.
+Local IDs use a separate number range from the demo. The synthetic external IDs have no verified allocation. The pilot scanner resolves `scan_index` through the registry's `scan_indices` table. Provider labels such as `HIP3` identify routes. The pilot indexes each context, local patient reference, logical document ID and provider path independently, including repeated visits at a single hospital.
 
 The generator checks JSON field names and types using the pinned OpenAPI schemas. These are partial examples. Unverified council, specialty and qualification labels stay in the local CSV. Registration validity and facility standing remain unresolved. No account is eligible for access from these files. Geographic codes are reference data pending registry confirmation. See [master data gaps](../../standards/master_data/README.md).
 
