@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react'
-import {api, type Case, scenarios, ref, time} from './services'
-import {IndependentChecks} from './identity'
+import {api, type Case, scenarios, ref, time} from '../shared/services'
+import {IndependentChecks} from './IndependentChecks'
 
 function Review({item,done}:{item:Case,done:(message:string)=>void}){
   const [busy,setBusy]=useState(false)

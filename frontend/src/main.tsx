@@ -1,8 +1,8 @@
 import { useState, useEffect, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { api, type User } from './services'
-import { Doctor } from './doctor'
-import { Hospital } from './hospital'
+import { api, type User } from './shared/services'
+import { Doctor } from './doctor/Doctor'
+import { Hospital } from './hospital/Hospital'
 import './style.css'
 
 const hospital = location.pathname === '/hospital'

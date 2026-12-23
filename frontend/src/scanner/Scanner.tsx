@@ -1,7 +1,7 @@
 import {useState,useEffect,type FormEvent} from 'react'
 import {createRoot} from 'react-dom/client'
-import {api} from './services'
-import './style.css'
+import {api} from '../shared/services'
+import '../style.css'
 
 type Sample = {index:number,name:string}
 

@@ -1,6 +1,6 @@
 import {useState, useEffect, type FormEvent} from 'react'
-import {api, type Case, ref, scenarios, time} from './services'
-import {Identity} from './identity'
+import {api, type Case, ref, scenarios, time} from '../shared/services'
+import {Identity} from './Identity'
 
 export function Doctor(){
   const [active,setActive] = useState<Case|null>(null)
