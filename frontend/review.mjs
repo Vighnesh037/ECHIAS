@@ -2,6 +2,10 @@ import {chromium} from 'playwright'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
+const pilot = process.argv.includes('--pilot')
+const account = pilot ? 'DR90044' : 'DR10001'
+const site = pilot ? 'HFR9004' : 'HFR002'
+const directory = pilot ? '../.echias_state/pilot/enrollment' : '../.echias_state/enrollment'
 const browser = await chromium.launch({channel:'chrome',headless:true})
 try {
   const doctor = await browser.newPage({viewport:{width:1280,height:820}})
@@ -13,9 +17,13 @@ try {
   }
   const button=(page,name)=>page.getByRole('button',{name,exact:true}).click()
   await doctor.goto('http://127.0.0.1:8281/')
-  await doctor.getByLabel('Doctor ID').fill('DR10001')
-  await doctor.getByLabel('Hospital ID').fill('HFR002')
+  await doctor.getByLabel('Doctor ID').fill(account)
+  await doctor.getByLabel('Hospital ID').fill(site)
   await button(doctor,'Sign in')
+  if (pilot) {
+    await doctor.getByText(/Kiran Rao.*DR90044/).waitFor()
+    await doctor.getByText(/SIM Ernakulam Hospital.*HFR9004/).waitFor()
+  }
   await doctor.getByLabel('Emergency type').selectOption('accident')
   await doctor.getByLabel('Reason for access').fill('Synthetic collision scenario')
   await button(doctor,'Send for hospital approval')
@@ -23,12 +31,16 @@ try {
   assert.equal(await doctor.getByText('Continue to identification').count(),0)
   const ref = (await doctor.locator('.kicker').innerText()).split(' ')[1]
   await hospital.goto('http://127.0.0.1:8282/hospital')
-  await hospital.getByLabel('Hospital ID').fill('HFR002')
-  const data = JSON.parse(await readFile('../.echias_state/enrollment/HFR002.json','utf8'))
+  await hospital.getByLabel('Hospital ID').fill(site)
+  const data = JSON.parse(await readFile(directory+'/'+site+'.json','utf8'))
   await hospital.getByLabel('Password').fill(data.password)
   await button(hospital,'Sign in')
   const row=hospital.locator('article').filter({hasText:ref})
   await row.waitFor()
+  if (pilot) {
+    await hospital.getByText(/SIM Ernakulam Hospital.*HFR9004/).waitFor()
+    await row.getByText(/Kiran Rao.*DR90044/).waitFor()
+  }
   assert.ok(await hospital.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await button(row,'Approve')
   await doctor.getByText('Hospital approved').waitFor()
@@ -39,6 +51,10 @@ try {
   scanner.on('pageerror', error=>errors.push(error.message))
   await scanner.goto('http://127.0.0.1:8283/scanner')
   await scanner.getByLabel('Scanner pairing code').fill(pairing)
+  if (pilot) {
+    await scanner.getByLabel('Sample patient').selectOption('114')
+    await scanner.getByText(/ABHA900114.*1952-05-05/).waitFor()
+  }
   const downloaded=scanner.waitForEvent('download')
   await scanner.getByText('Download sample PNG').click()
   const file=await (await downloaded).path()

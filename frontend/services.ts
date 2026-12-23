@@ -1,6 +1,6 @@
 export type User = {account:string, hospital:string, role:string}
 export type Case = {
-  id:string, doctor:string, hospital:string, scenario:string, justification:string,
+  id:string, doctor:string, doctor_name?:string|null, hospital:string, scenario:string, justification:string,
   status:string, review_until:string, opened_at:string, expires_at:string, review_note:string
 }
 export const scenarios:Record<string,string> = {

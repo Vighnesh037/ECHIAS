@@ -8,6 +8,26 @@ import './style.css'
 const hospital = location.pathname === '/hospital'
 const prefix = hospital ? '' : '/auth'
 
+type Profile = {hospital:string, doctor?:string}
+
+function SessionLabel({user}:{user:User}){
+  const [profile,setProfile] = useState<Profile|null>(null)
+  useEffect(()=>{
+    if(user.role!=='doctor' && user.role!=='hospital') return
+    let stale=false
+    api<Profile>(hospital?'/profile':'/doctor/profile')
+      .then(result=>{if(!stale)setProfile(result)})
+      .catch(()=>{ /* The authenticated local IDs remain visible if names are unavailable. */ })
+    return ()=>{stale=true}
+  },[user])
+  return <div className="min-w-0 break-words sm:text-right">
+    {!hospital && <div>{profile?.doctor && profile.doctor+' · '}{user.account}</div>}
+    {user.hospital && <div className="text-teal-100">
+      {profile?.hospital && profile.hospital+' · '}{user.hospital}
+    </div>}
+  </div>
+}
+
 function App(){
   const [user,setUser] = useState<User|null>(null)
   const [loading,setLoading] = useState(true)
@@ -45,8 +65,8 @@ function App(){
           <span className="border-l border-white/25 pl-3 text-sm text-teal-100">{hospital?'Hospital review':'Doctor workspace'}</span>
         </div>
         {user && <div className="flex gap-4 text-sm items-center">
-          {user.account}{!hospital && ' · '+user.hospital}
-          <button className="border border-white/40 rounded-md px-3 py-1.5" onClick={async()=>{
+          <SessionLabel key={user.account+'-'+user.hospital} user={user}/>
+          <button className="shrink-0 border border-white/40 rounded-md px-3 py-1.5" onClick={async()=>{
             try{await api(prefix+'/logout',{});setUser(null);setError('')}
             catch{setError('Could not confirm sign out. Please retry.')}
           }}>Sign out</button>
@@ -60,9 +80,11 @@ function App(){
           <p className="kicker">Emergency access</p>
           <h1>{hospital?'Hospital sign in':'Doctor sign in'}</h1>
           <p className="muted">{hospital?'Review requests for your hospital before patient identification.':'Use your registered doctor ID and the hospital where you are treating the patient.'}</p>
-          <label>{hospital?'Hospital ID':'Doctor ID'}<input required name="account" autoComplete="username" placeholder={hospital?'HFR ID':'HPR ID'}/></label>
+          <label>{hospital?'Hospital ID':'Doctor ID'}<input required name="account" autoComplete="username"
+            autoCapitalize="characters" spellCheck={false} placeholder={hospital?'HFR followed by digits':'DR followed by digits'}/></label>
           {hospital?<label>Password<input type="password" name="password" autoComplete="current-password" required/></label>:
-            <label>Hospital ID<input required name="hospital" placeholder="HFR ID"/></label>}
+            <label>Hospital ID<input required name="hospital" autoCapitalize="characters"
+              spellCheck={false} placeholder="HFR followed by digits"/></label>}
           <button disabled={busy} className="primary w-full">{busy?'Signing in…':'Sign in'}</button>
         </form>}
       <footer className="text-center text-xs text-slate-500 mt-10">Synthetic data only · For demonstration use</footer>

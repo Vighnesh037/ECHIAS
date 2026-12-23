@@ -15,12 +15,15 @@ function Review({item,done}:{item:Case,done:(message:string)=>void}){
   }
   return <article className="card">
     <div className="flex justify-between gap-2 flex-wrap items-center">
-      <p className="kicker">Case {ref(item)} · {item.doctor}</p>
+      <p className="kicker">Case {ref(item)}</p>
       <span className="tag !bg-amber-50 !text-amber-900">Expires {time(item.review_until)}</span>
     </div>
     <h2>{scenarios[item.scenario]}</h2>
     <p className="break-words">{item.justification}</p>
-    <p className="muted">Received {time(item.opened_at)} · Critical</p>
+    <div>
+      <p className="font-semibold">{item.doctor_name && item.doctor_name+' · '}{item.doctor}</p>
+      <p className="muted">Received {time(item.opened_at)} · Critical</p>
+    </div>
     <label>Review note (optional)<input value={note} maxLength={180} onChange={e=>setNote(e.target.value)}/></label>
     <div className="flex gap-3">
       <button disabled={busy} className="primary grow" onClick={()=>decide('approved')}>Approve</button>
