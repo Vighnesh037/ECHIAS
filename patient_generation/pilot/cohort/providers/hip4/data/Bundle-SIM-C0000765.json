@@ -1,0 +1,760 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000765",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-05-24T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0000765"
+  },
+  "type": "document",
+  "timestamp": "2026-05-24T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:e998b926-d5e8-5354-9fb2-a5baf7337088",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "e998b926-d5e8-5354-9fb2-a5baf7337088",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-05-24T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "7c0d2536-df53-5b04-b0ed-88a89a47c647"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7175375a-34ea-5d7b-8c3a-7efb8af03633",
+          "display": "Encounter"
+        },
+        "date": "2026-05-24T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:4ac31b98-79fa-5eac-b509-833158898b5e",
+            "display": "Arun Nair"
+          }
+        ],
+        "title": "Radiation oncology consultation",
+        "custodian": {
+          "reference": "urn:uuid:3c0e67dd-3679-5854-bf4f-068be419f1ee",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>The urology team supplied a further rise in PSA after prostatectomy.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:017c148f-8be6-58dc-9f36-37650e02b9ba",
+                "display": "Blood pressure 136/82 mmHg"
+              },
+              {
+                "reference": "urn:uuid:25cb453b-a7bb-5f81-a8c4-28c9dae001fa",
+                "display": "Pulse 74 bpm"
+              },
+              {
+                "reference": "urn:uuid:d1aa655c-d99c-5589-a831-06bf8a796172",
+                "display": "SpO2 98 %"
+              },
+              {
+                "reference": "urn:uuid:4a04aaad-530c-533b-9c1b-708b3e8a6f6a",
+                "display": "Temperature 36.7 degC"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 136/82 mmHg</p><p>Pulse 74 bpm</p><p>SpO2 98 %</p><p>Temperature 36.7 degC</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:ca4d9cab-dffa-5ded-bf5a-c130887df2b9",
+                "display": "Prostate adenocarcinoma (biochemical recurrence). Rising postoperative PSA on repeat testing."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Prostate adenocarcinoma (biochemical recurrence). Rising postoperative PSA on repeat testing.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:f4b67cbb-9d18-56b4-b91d-09bc27636a0e",
+                "display": "Reviewed result. Report total PSA 0.34 ng/mL"
+              },
+              {
+                "reference": "urn:uuid:c83ab461-b877-5e7a-b8be-4ae93411a3e7",
+                "display": "Salvage radiotherapy (proposed). Discussed only. No delivery record."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Report total PSA 0.34 ng/mL</p><p>Salvage radiotherapy (proposed). Discussed only. No delivery record.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sameer Roy on 2026-05-24</p><p>SIM Ernakulam Hospital / Arun Nair (Radiation Oncology)</p><p>Radiation oncology consultation</p><p>The urology team supplied a further rise in PSA after prostatectomy.</p><p>The April result confirms a rising pattern. The consultation records biochemical recurrence and discusses salvage treatment. No distant recurrence is established here.</p><p>Multidisciplinary review is pending. Treatment delivery has not been documented.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4ac31b98-79fa-5eac-b509-833158898b5e",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "4ac31b98-79fa-5eac-b509-833158898b5e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0064"
+          }
+        ],
+        "name": [
+          {
+            "text": "Arun Nair"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Arun Nair</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3c0e67dd-3679-5854-bf4f-068be419f1ee",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "3c0e67dd-3679-5854-bf4f-068be419f1ee",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0153"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000153"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sameer Roy"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-06-10",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sameer Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7175375a-34ea-5d7b-8c3a-7efb8af03633",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "7175375a-34ea-5d7b-8c3a-7efb8af03633",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0000765"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:4ac31b98-79fa-5eac-b509-833158898b5e",
+              "display": "Arun Nair"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:3c0e67dd-3679-5854-bf4f-068be419f1ee",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2026-05-24T10:00:00+05:30",
+          "end": "2026-05-24T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2026-05-24</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:017c148f-8be6-58dc-9f36-37650e02b9ba",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "017c148f-8be6-58dc-9f36-37650e02b9ba",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0000765-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 136,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0000765-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 82,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7175375a-34ea-5d7b-8c3a-7efb8af03633",
+          "display": "Outpatient visit 2026-05-24"
+        },
+        "effectiveDateTime": "2026-05-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:4ac31b98-79fa-5eac-b509-833158898b5e",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 136/82 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:25cb453b-a7bb-5f81-a8c4-28c9dae001fa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "25cb453b-a7bb-5f81-a8c4-28c9dae001fa",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 74,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7175375a-34ea-5d7b-8c3a-7efb8af03633",
+          "display": "Outpatient visit 2026-05-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000765-O03"
+          }
+        ],
+        "effectiveDateTime": "2026-05-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:4ac31b98-79fa-5eac-b509-833158898b5e",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 74 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d1aa655c-d99c-5589-a831-06bf8a796172",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d1aa655c-d99c-5589-a831-06bf8a796172",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 98,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7175375a-34ea-5d7b-8c3a-7efb8af03633",
+          "display": "Outpatient visit 2026-05-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000765-O04"
+          }
+        ],
+        "effectiveDateTime": "2026-05-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:4ac31b98-79fa-5eac-b509-833158898b5e",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 98 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4a04aaad-530c-533b-9c1b-708b3e8a6f6a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4a04aaad-530c-533b-9c1b-708b3e8a6f6a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.7,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7175375a-34ea-5d7b-8c3a-7efb8af03633",
+          "display": "Outpatient visit 2026-05-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000765-O05"
+          }
+        ],
+        "effectiveDateTime": "2026-05-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:4ac31b98-79fa-5eac-b509-833158898b5e",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.7 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f4b67cbb-9d18-56b4-b91d-09bc27636a0e",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "f4b67cbb-9d18-56b4-b91d-09bc27636a0e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Total PSA"
+        },
+        "valueQuantity": {
+          "value": 0.34,
+          "unit": "ng/mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "ng/mL"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7175375a-34ea-5d7b-8c3a-7efb8af03633",
+          "display": "Outpatient visit 2026-05-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000765-O06"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2026-05-24. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Report total PSA 0.34 ng/mL</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ca4d9cab-dffa-5ded-bf5a-c130887df2b9",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "ca4d9cab-dffa-5ded-bf5a-c130887df2b9",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Prostate adenocarcinoma (biochemical recurrence). Rising postoperative PSA on repeat testing. Source referral. Recorded 2026-05-24. Reported event or status date 2026-04."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "recordedDate": "2026-05-24",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "recurrence",
+              "display": "Recurrence"
+            }
+          ]
+        },
+        "code": {
+          "text": "Prostate adenocarcinoma"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000765-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Prostate adenocarcinoma (biochemical recurrence). Rising postoperative PSA on repeat testing.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c83ab461-b877-5e7a-b8be-4ae93411a3e7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "c83ab461-b877-5e7a-b8be-4ae93411a3e7",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Salvage radiotherapy (proposed). Discussed only. No delivery record. Source consult. Recorded 2026-05-24. Reported event or status date 2026-05."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:849dac85-7e5d-5cf8-af0f-0d27c51aaf6b",
+          "display": "Sameer Roy"
+        },
+        "status": "final",
+        "effectiveDateTime": "2026-05-24",
+        "code": {
+          "text": "Proposed procedure"
+        },
+        "valueString": "Salvage radiotherapy (proposed). Discussed only. No delivery record.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000765-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Salvage radiotherapy (proposed). Discussed only. No delivery record.</div>"
+        }
+      }
+    }
+  ]
+}

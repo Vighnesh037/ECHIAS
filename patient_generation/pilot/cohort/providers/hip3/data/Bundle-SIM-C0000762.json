@@ -1,0 +1,526 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000762",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-07-06T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip3/documents",
+    "value": "DOC-SIM-C0000762"
+  },
+  "type": "document",
+  "timestamp": "2025-07-06T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:35e4a000-6ec6-5276-905d-d47704ce9137",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "35e4a000-6ec6-5276-905d-d47704ce9137",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-07-06T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip3/compositions",
+          "value": "e182f687-f932-5036-b74e-b0e31af6c028"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:dfefb974-e0b3-5b34-b3ff-9a1d827ead2b",
+          "display": "Encounter"
+        },
+        "date": "2025-07-06T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:8b1ae619-c164-537e-9bbe-1f93e91ebae8",
+            "display": "Nikhil Khan"
+          }
+        ],
+        "title": "Postoperative urinary symptoms",
+        "custodian": {
+          "reference": "urn:uuid:4c07bc8f-1fc6-5fa2-a67e-2aa32cfa6c5f",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>The urology service requested review of a urine report after dysuria.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:c352ec6a-05ac-5561-9172-b916f0aa9ed6",
+                "display": "Radical prostatectomy (completed). Surgery recorded in the referral letter."
+              },
+              {
+                "reference": "urn:uuid:1daeadd2-ec32-5ecb-9e07-0249c69db097",
+                "display": "Lower urinary tract infection (active). Dysuria with a positive urine report."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Radical prostatectomy (completed). Surgery recorded in the referral letter.</p><p>Lower urinary tract infection (active). Dysuria with a positive urine report.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:743e3aa7-a4b2-515d-a31d-7c5bab0bbc8c",
+                "display": "Reviewed result. Urine culture Escherichia coli isolated"
+              },
+              {
+                "reference": "urn:uuid:e2ddf0cb-9ccd-50db-a117-ab2d26bb5e6b",
+                "display": "Reviewed result. Urine nitrite Positive"
+              },
+              {
+                "reference": "urn:uuid:201f4174-6e8f-5095-9ed2-640db992b561",
+                "display": "Prostate surgery (discharged). Discharged 2025-04-18 with outpatient catheter follow-up."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Urine culture Escherichia coli isolated</p><p>Reviewed result. Urine nitrite Positive</p><p>Prostate surgery (discharged). Discharged 2025-04-18 with outpatient catheter follow-up.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sameer Roy on 2025-07-06</p><p>SIM Coimbatore Hospital / Nikhil Khan (Microbiology)</p><p>Postoperative urinary symptoms</p><p>The urology service requested review of a urine report after dysuria.</p><p>The report shows E. coli in a symptomatic patient. The surgical history records a prostatectomy in April. No indwelling catheter is listed at this visit.</p><p>Result communicated to the referring service. No prescribing decision recorded here.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8b1ae619-c164-537e-9bbe-1f93e91ebae8",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "8b1ae619-c164-537e-9bbe-1f93e91ebae8",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0043"
+          }
+        ],
+        "name": [
+          {
+            "text": "Nikhil Khan"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Nikhil Khan</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4c07bc8f-1fc6-5fa2-a67e-2aa32cfa6c5f",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "4c07bc8f-1fc6-5fa2-a67e-2aa32cfa6c5f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000003"
+          }
+        ],
+        "name": "SIM Coimbatore Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Coimbatore Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "85e06f59-bf6a-569f-8dbe-804188bce1dc",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0153"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip3/patients",
+            "value": "HIP3-P000153"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sameer Roy"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-06-10",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sameer Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dfefb974-e0b3-5b34-b3ff-9a1d827ead2b",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "dfefb974-e0b3-5b34-b3ff-9a1d827ead2b",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/encounters",
+            "value": "SIM-C0000762"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+          "display": "Sameer Roy"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:8b1ae619-c164-537e-9bbe-1f93e91ebae8",
+              "display": "Nikhil Khan"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:4c07bc8f-1fc6-5fa2-a67e-2aa32cfa6c5f",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "period": {
+          "start": "2025-07-06T10:00:00+05:30",
+          "end": "2025-07-06T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-07-06</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:743e3aa7-a4b2-515d-a31d-7c5bab0bbc8c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "743e3aa7-a4b2-515d-a31d-7c5bab0bbc8c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Urine culture"
+        },
+        "valueString": "Escherichia coli isolated",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:dfefb974-e0b3-5b34-b3ff-9a1d827ead2b",
+          "display": "Outpatient visit 2025-07-06"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000762-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-07-06. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Urine culture Escherichia coli isolated</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e2ddf0cb-9ccd-50db-a117-ab2d26bb5e6b",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e2ddf0cb-9ccd-50db-a117-ab2d26bb5e6b",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Urine nitrite"
+        },
+        "valueString": "Positive",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:dfefb974-e0b3-5b34-b3ff-9a1d827ead2b",
+          "display": "Outpatient visit 2025-07-06"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000762-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-07-06. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Urine nitrite Positive</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c352ec6a-05ac-5561-9172-b916f0aa9ed6",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "c352ec6a-05ac-5561-9172-b916f0aa9ed6",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Procedure"
+          ]
+        },
+        "note": [
+          {
+            "text": "Radical prostatectomy (completed). Surgery recorded in the referral letter. Source outside summary. Recorded 2025-07-06. Reported event or status date 2025-04-14."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+          "display": "Sameer Roy"
+        },
+        "status": "completed",
+        "performedDateTime": "2025-04-14",
+        "code": {
+          "text": "Radical prostatectomy"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000762-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Procedure: Radical prostatectomy (completed). Surgery recorded in the referral letter.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:201f4174-6e8f-5095-9ed2-640db992b561",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "201f4174-6e8f-5095-9ed2-640db992b561",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Prostate surgery (discharged). Discharged 2025-04-18 with outpatient catheter follow-up. Source outside summary. Recorded 2025-07-06. Reported event or status date 2025-04-13."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+          "display": "Sameer Roy"
+        },
+        "status": "final",
+        "code": {
+          "text": "Previous hospital admission"
+        },
+        "valueString": "Prostate surgery (discharged). Discharged 2025-04-18 with outpatient catheter follow-up.",
+        "effectivePeriod": {
+          "start": "2025-04-13",
+          "end": "2025-04-18"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000762-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Prostate surgery (discharged). Discharged 2025-04-18 with outpatient catheter follow-up.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1daeadd2-ec32-5ecb-9e07-0249c69db097",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "1daeadd2-ec32-5ecb-9e07-0249c69db097",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Lower urinary tract infection (active). Dysuria with a positive urine report. Source referral. Recorded 2025-07-06. Reported event or status date 2025-07."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:85e06f59-bf6a-569f-8dbe-804188bce1dc",
+          "display": "Sameer Roy"
+        },
+        "recordedDate": "2025-07-06",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Lower urinary tract infection"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000762-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Lower urinary tract infection (active). Dysuria with a positive urine report.</div>"
+        }
+      }
+    }
+  ]
+}

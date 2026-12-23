@@ -1,0 +1,337 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000764",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-02-23T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip3/documents",
+    "value": "DOC-SIM-C0000764"
+  },
+  "type": "document",
+  "timestamp": "2026-02-23T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:a704892f-d86b-5d01-8632-4a2087639e76",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "a704892f-d86b-5d01-8632-4a2087639e76",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-02-23T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip3/compositions",
+          "value": "8f488f4a-57fc-5105-969d-f2dc07075d32"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:a0ee0d67-65b1-5737-bbaa-e12c181aae48",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:9612e54d-d729-57bf-aeb7-6a1a52792d5d",
+          "display": "Encounter"
+        },
+        "date": "2026-02-23T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:1e6188de-0ba4-5807-a2f4-bd3e3249d9fd",
+            "display": "Rohan Roy"
+          }
+        ],
+        "title": "Repeat PSA after prostatectomy",
+        "custodian": {
+          "reference": "urn:uuid:6ea9b434-0f41-587d-af78-ab005e0b9d9f",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Repeat measurement requested during postoperative surveillance.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:bb92aa76-c029-5992-924c-751641009f8c",
+                "display": "Reviewed result. Total PSA 0.27 ng/mL"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Total PSA 0.27 ng/mL</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sameer Roy on 2026-02-23</p><p>SIM Coimbatore Hospital / Rohan Roy (Pathology)</p><p>Repeat PSA after prostatectomy</p><p>Repeat measurement requested during postoperative surveillance.</p><p>The current PSA is higher than the value on the supplied September report. No imaging conclusion is inferred from this result.</p><p>Trend flagged for the referring urologist.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1e6188de-0ba4-5807-a2f4-bd3e3249d9fd",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "1e6188de-0ba4-5807-a2f4-bd3e3249d9fd",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0083"
+          }
+        ],
+        "name": [
+          {
+            "text": "Rohan Roy"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Rohan Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6ea9b434-0f41-587d-af78-ab005e0b9d9f",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "6ea9b434-0f41-587d-af78-ab005e0b9d9f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000003"
+          }
+        ],
+        "name": "SIM Coimbatore Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Coimbatore Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a0ee0d67-65b1-5737-bbaa-e12c181aae48",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "a0ee0d67-65b1-5737-bbaa-e12c181aae48",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0153"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip3/patients",
+            "value": "HIP3-P000153"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sameer Roy"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-06-10",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sameer Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9612e54d-d729-57bf-aeb7-6a1a52792d5d",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "9612e54d-d729-57bf-aeb7-6a1a52792d5d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/encounters",
+            "value": "SIM-C0000764"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:a0ee0d67-65b1-5737-bbaa-e12c181aae48",
+          "display": "Sameer Roy"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:1e6188de-0ba4-5807-a2f4-bd3e3249d9fd",
+              "display": "Rohan Roy"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:6ea9b434-0f41-587d-af78-ab005e0b9d9f",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "period": {
+          "start": "2026-02-23T10:00:00+05:30",
+          "end": "2026-02-23T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2026-02-23</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bb92aa76-c029-5992-924c-751641009f8c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "bb92aa76-c029-5992-924c-751641009f8c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Total PSA"
+        },
+        "valueQuantity": {
+          "value": 0.27,
+          "unit": "ng/mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "ng/mL"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:a0ee0d67-65b1-5737-bbaa-e12c181aae48",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:9612e54d-d729-57bf-aeb7-6a1a52792d5d",
+          "display": "Outpatient visit 2026-02-23"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000764-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2026-02-23. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Total PSA 0.27 ng/mL</div>"
+        }
+      }
+    }
+  ]
+}

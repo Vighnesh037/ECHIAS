@@ -1,0 +1,17 @@
+{
+  "source": "ECHIAS_Clinical_History_v3.zip",
+  "archive_sha256": "6868014a571a3366be01b84d76040e3c288e6fd35225b9f58906497663814c26",
+  "files": {
+    "histories/SIM-P000063.json": "aa1af587faec02ce035ce53395d8568604d4e2328ea05de84a77eb401c25aa3a",
+    "histories/SIM-P000103.json": "aa98fd03d64a796014aa22ce89ad1cb900a7c49b15e8bf6ea4a7d36d7d59977c",
+    "case.json": "4012c6e51536b3bd3eea18fdd7a00faab0b148378e24630e6981c0851d7abd0d",
+    "histories/SIM-P000124.json": "a82ab1864554124f17ad3b005de45286a95546c3fe5d99fb596bc7c651713c82",
+    "histories/SIM-P000153.json": "664a50ff62dc9da19f29a6ea4159923f6efb6d268ac74b5aaf600e0b77f89796",
+    "histories/SIM-P000154.json": "9ee8d7007be6ecc16563ab31d9a5198f2e0ecf5b61094c4242fd1bc06b8ca2b8",
+    "histories/SIM-P000284.json": "354c7a927947eaf956c454f32a874a5dbe29125155b02c4af3bdc194e73113e4",
+    "histories/SIM-P000683.json": "cfda05af62160e8e21445a75643a69815e8c4bce6070c1b128840bf5aef274b4",
+    "histories/SIM-P000744.json": "0f8e35162d8c7e9f5f12f1a798f97a9ffb79b758ccaee8059fceafcea9725ecf",
+    "histories/SIM-P000973.json": "4ce614718fd5678ceb678d47ed7fb0929e17eb99628e25bd2f9a12ddead01e23",
+    "queries.json": "83eb7522a154e88e103954c83548155a412ed3e464fd0550af965d7d7a6d0fc9"
+  }
+}

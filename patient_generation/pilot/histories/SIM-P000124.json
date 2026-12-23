@@ -1,0 +1,502 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000124",
+    "name": "Ajay Singh",
+    "gender": "M",
+    "birth_date": "1968-10-25",
+    "home_district_code": "555",
+    "ABHANumber": "00-0000-0000-0124",
+    "preferredAbhaAddress": "echiastest000124@abdm"
+  },
+  "theme": "Shoulder weakness after neck surgery",
+  "retrospective_summary": "An oral cancer diagnosis is followed by neck surgery and right shoulder dysfunction. Later reviews distinguish residual weakness from a new injury.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000124",
+        "synthetic_patient": "Ajay Singh",
+        "dob": "1968-10-25",
+        "ABHANumber": "00-0000-0000-0124",
+        "visit_date": "2025-01-14",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0014",
+        "synthetic_doctor": "Sneha Joshi",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0014",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000616",
+        "local_patient_ref": "HIP4-P000124",
+        "planned_document_id": "DOC-SIM-C0000616",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000616.json",
+        "preferredAbhaAddress": "echiastest000124@abdm"
+      },
+      "age_years": 56,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Oral lesion histology",
+      "reason": "Specialist review of an outside biopsy from a persistent ulcer on the right tongue.",
+      "assessment": "Sections show invasive squamous cell carcinoma. The small biopsy does not establish surgical margins or nodal stage.",
+      "follow_up_or_disposition": "Histology review returned to the head and neck team.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000616-O01",
+          "name": "Biopsy site",
+          "value": "Right lateral tongue",
+          "unit": null,
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000616-O02",
+          "name": "Histology",
+          "value": "Moderately differentiated squamous cell carcinoma",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000616-F01",
+          "kind": "condition",
+          "label": "Oral tongue squamous cell carcinoma",
+          "status": "active",
+          "evidence": "outside_report",
+          "detail": "Invasive tumour on biopsy.",
+          "event_date": "2025-01",
+          "recorded_on": "2025-01-14"
+        },
+        {
+          "fact_id": "SIM-C0000616-F02",
+          "kind": "allergy_history",
+          "label": "Allergy history",
+          "status": "unknown",
+          "evidence": "missing",
+          "detail": "Outside pathology form did not record allergy status.",
+          "event_date": null,
+          "recorded_on": "2025-01-14"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000124",
+        "synthetic_patient": "Ajay Singh",
+        "dob": "1968-10-25",
+        "ABHANumber": "00-0000-0000-0124",
+        "visit_date": "2025-06-06",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0044",
+        "synthetic_doctor": "Kiran Rao",
+        "qualification": "MD",
+        "specialty": "Physiology",
+        "hprIdNumber": "00-1000-0000-0044",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000617",
+        "local_patient_ref": "HIP4-P000124",
+        "planned_document_id": "DOC-SIM-C0000617",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000617.json",
+        "preferredAbhaAddress": "echiastest000124@abdm"
+      },
+      "age_years": 56,
+      "visit_kind": "external_function_test_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Shoulder weakness after neck dissection",
+      "reason": "Difficulty lifting the right arm began after neck surgery.",
+      "assessment": "The outside neurophysiology study shows reduced recruitment in the right trapezius. Findings support right spinal accessory nerve dysfunction.",
+      "follow_up_or_disposition": "The functional report was sent to the surgical rehabilitation service.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000617-O01",
+          "name": "Trapezius recruitment",
+          "value": "Reduced on right",
+          "unit": null,
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000617-O02",
+          "name": "Contralateral study",
+          "value": "Preserved",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000617-F01",
+          "kind": "procedure",
+          "label": "Partial glossectomy and right neck dissection",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Operative summary from the head and neck team.",
+          "event_date": "2025-02-03",
+          "recorded_on": "2025-06-06"
+        },
+        {
+          "fact_id": "SIM-C0000617-F02",
+          "kind": "admission",
+          "label": "Oral cancer surgery",
+          "status": "discharged",
+          "evidence": "outside_summary",
+          "detail": "Discharged 2025-02-11 on a modified diet with surgical follow-up.",
+          "event_date": "2025-02-02",
+          "recorded_on": "2025-06-06",
+          "discharge_date": "2025-02-11"
+        },
+        {
+          "fact_id": "SIM-C0000617-F03",
+          "kind": "procedure",
+          "label": "Adjuvant head and neck radiotherapy",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Postoperative course complete.",
+          "event_date": "2025-05",
+          "recorded_on": "2025-06-06"
+        },
+        {
+          "fact_id": "SIM-C0000617-F04",
+          "kind": "condition",
+          "label": "Right spinal accessory neuropathy",
+          "status": "active",
+          "evidence": "outside_report",
+          "detail": "Weakness after neck dissection.",
+          "event_date": "2025-06",
+          "recorded_on": "2025-06-06"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000124",
+        "synthetic_patient": "Ajay Singh",
+        "dob": "1968-10-25",
+        "ABHANumber": "00-0000-0000-0124",
+        "visit_date": "2025-09-27",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0075",
+        "synthetic_doctor": "Aditi Pillai",
+        "qualification": "MS",
+        "specialty": "Orthopedics",
+        "hprIdNumber": "00-1000-0000-0075",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0000618",
+        "local_patient_ref": "HIP5-P000124",
+        "planned_document_id": "DOC-SIM-C0000618",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0000618.json",
+        "preferredAbhaAddress": "echiastest000124@abdm"
+      },
+      "age_years": 56,
+      "visit_kind": "musculoskeletal_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Restricted right shoulder elevation",
+      "reason": "Persistent weakness interferes with reaching shelves at work.",
+      "assessment": "Active elevation is more limited than passive movement. Scapular asymmetry is evident. The surgical discharge letter documents a right neck dissection.",
+      "follow_up_or_disposition": "The orthopaedic service documented shoulder rehabilitation and functional reassessment.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000618-O01",
+          "name": "Systolic BP",
+          "value": 126,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000618-O02",
+          "name": "Diastolic BP",
+          "value": 78,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000618-O03",
+          "name": "Pulse",
+          "value": 80,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000618-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000618-O05",
+          "name": "Temperature",
+          "value": 36.8,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000618-O06",
+          "name": "Active right shoulder abduction",
+          "value": 82,
+          "unit": "deg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000618-O07",
+          "name": "Passive right shoulder abduction",
+          "value": 150,
+          "unit": "deg",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000618-F01",
+          "kind": "condition",
+          "label": "Right shoulder dysfunction",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Scapular weakness following neck surgery.",
+          "event_date": "2025-02",
+          "recorded_on": "2025-09-27"
+        },
+        {
+          "fact_id": "SIM-C0000618-F02",
+          "kind": "allergy",
+          "label": "Chlorhexidine",
+          "status": "suspected",
+          "evidence": "patient_report",
+          "detail": "Localised rash at the skin preparation site. Unconfirmed.",
+          "event_date": "2025-02",
+          "recorded_on": "2025-09-27"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000124",
+        "synthetic_patient": "Ajay Singh",
+        "dob": "1968-10-25",
+        "ABHANumber": "00-0000-0000-0124",
+        "visit_date": "2026-02-27",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0064",
+        "synthetic_doctor": "Arun Nair",
+        "qualification": "MD",
+        "specialty": "Radiation Oncology",
+        "hprIdNumber": "00-1000-0000-0064",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000619",
+        "local_patient_ref": "HIP4-P000124",
+        "planned_document_id": "DOC-SIM-C0000619",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000619.json",
+        "preferredAbhaAddress": "echiastest000124@abdm"
+      },
+      "age_years": 57,
+      "visit_kind": "radiation_oncology_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Late effects review",
+      "reason": "Dry mouth and reduced mouth opening persist after head and neck treatment.",
+      "assessment": "No suspicious mucosal lesion is described on this examination. He tolerates a soft diet. Mouth opening remains limited.",
+      "follow_up_or_disposition": "The oncology record notes continuing surveillance and oral rehabilitation.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000619-O01",
+          "name": "Systolic BP",
+          "value": 124,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000619-O02",
+          "name": "Diastolic BP",
+          "value": 76,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000619-O03",
+          "name": "Pulse",
+          "value": 76,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000619-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000619-O05",
+          "name": "Temperature",
+          "value": 36.7,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000619-O06",
+          "name": "Maximum interincisal opening",
+          "value": 29,
+          "unit": "mm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000619-O07",
+          "name": "Weight",
+          "value": 64.2,
+          "unit": "kg",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000619-F01",
+          "kind": "condition",
+          "label": "Oral tongue squamous cell carcinoma",
+          "status": "under_surveillance",
+          "evidence": "consult",
+          "detail": "Post-treatment examination without a new visible lesion.",
+          "event_date": "2026-02",
+          "recorded_on": "2026-02-27"
+        },
+        {
+          "fact_id": "SIM-C0000619-F02",
+          "kind": "condition",
+          "label": "Restricted mouth opening",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Reduced oral aperture after treatment.",
+          "event_date": "2025-09",
+          "recorded_on": "2026-02-27"
+        },
+        {
+          "fact_id": "SIM-C0000619-F03",
+          "kind": "condition",
+          "label": "Xerostomia",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Persistent dry mouth.",
+          "event_date": "2025-05",
+          "recorded_on": "2026-02-27"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000124",
+        "synthetic_patient": "Ajay Singh",
+        "dob": "1968-10-25",
+        "ABHANumber": "00-0000-0000-0124",
+        "visit_date": "2026-04-27",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0075",
+        "synthetic_doctor": "Aditi Pillai",
+        "qualification": "MS",
+        "specialty": "Orthopedics",
+        "hprIdNumber": "00-1000-0000-0075",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0000620",
+        "local_patient_ref": "HIP5-P000124",
+        "planned_document_id": "DOC-SIM-C0000620",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0000620.json",
+        "preferredAbhaAddress": "echiastest000124@abdm"
+      },
+      "age_years": 57,
+      "visit_kind": "rehabilitation_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Functional shoulder reassessment",
+      "reason": "Progress review after supervised shoulder exercises.",
+      "assessment": "Active elevation has improved. He still tires with overhead work and has mild scapular winging.",
+      "follow_up_or_disposition": "Ongoing rehabilitation and functional limitations were recorded for the referring service.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000620-O01",
+          "name": "Systolic BP",
+          "value": 128,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000620-O02",
+          "name": "Diastolic BP",
+          "value": 80,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000620-O03",
+          "name": "Pulse",
+          "value": 76,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000620-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000620-O05",
+          "name": "Temperature",
+          "value": 36.5,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000620-O06",
+          "name": "Active right shoulder abduction",
+          "value": 128,
+          "unit": "deg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000620-O07",
+          "name": "Passive right shoulder abduction",
+          "value": 158,
+          "unit": "deg",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000620-F01",
+          "kind": "condition",
+          "label": "Right shoulder dysfunction",
+          "status": "improving",
+          "evidence": "consult",
+          "detail": "Improved active movement with residual fatigability.",
+          "event_date": "2026-04",
+          "recorded_on": "2026-04-27"
+        }
+      ]
+    }
+  ]
+}

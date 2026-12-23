@@ -8,7 +8,7 @@ Start with the [50 named visits](pilot/visits.csv). Each row links one synthetic
 | SIM Ernakulam Hospital | HFR9004 | 5 | 10 | 25 |
 | SIM Chennai Hospital | HFR9005 | 2 | 5 | 10 |
 
-Ten people each visit two hospitals. The two Aditi Das patients have different dates of birth, identifiers and histories. Filter visits by `patient_id` to see five visits for `ABHA900114` separately from the five for `ABHA900154`. A provider-local reference is unique within its HIP. Use `context_id` to distinguish repeat visits. A planned path describes a future document. This export contains no FHIR files, fingerprints or live routes.
+Ten people each visit two hospitals. The two Aditi Das patients have different dates of birth, identifiers and histories. Filter visits by `patient_id` to see five visits for `ABHA900114` separately from the five for `ABHA900154`. A provider-local reference is unique within its HIP. Use `context_id` to distinguish repeat visits. The V2 sheet preserves the original planned paths. Each of the 50 pilot paths now resolves under the [V3 clinical export](../../patient_generation/pilot/COHORT.md). Fingerprints and live routes remain separate.
 
 ## Reproduce
 

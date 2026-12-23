@@ -1,11 +1,11 @@
-"""Reproduce the one-patient V2 pilot and optionally run the offline HL7 validator."""
+"""Reproduce V3 consultations and optionally run the offline HL7 validator."""
 import argparse
 import json
 from pathlib import Path
 
 from clinical.validate_dataset import VALIDATOR_SHA256, file_hash, validate_inventories
 from standards.check import GUIDES, ROOT, SCHEMA
-from .dataset import RECORDS, build, export, verify
+from .dataset import COHORT, RECORDS, build, build_cohort, export, verify
 
 
 def validate(root, paths, outcomes=None):
@@ -24,6 +24,7 @@ def validate(root, paths, outcomes=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cohort", action="store_true", help="Use all ten V3 patients and 50 visits")
     target = parser.add_mutually_exclusive_group()
     target.add_argument("--out", type=Path, help="Write a new directory or verify an identical export")
     target.add_argument("--check", type=Path, help="Verify a previous export (defaults to the committed records)")
@@ -32,8 +33,8 @@ def main():
     args = parser.parse_args()
     if args.outcomes and (not args.hl7 or args.outcomes.exists()):
         parser.error("Use --outcomes with --hl7 and a new output path")
-    root = (args.out or args.check or RECORDS).resolve()
-    files = build()
+    root = (args.out or args.check or (COHORT if args.cohort else RECORDS)).resolve()
+    files = build_cohort() if args.cohort else build()
     paths = export(root, files) if args.out else verify(root, files)
     if args.hl7:
         result = validate(root, paths, args.outcomes)

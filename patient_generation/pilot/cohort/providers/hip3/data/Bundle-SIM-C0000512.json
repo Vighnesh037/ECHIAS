@@ -1,0 +1,573 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000512",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-06-12T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip3/documents",
+    "value": "DOC-SIM-C0000512"
+  },
+  "type": "document",
+  "timestamp": "2025-06-12T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:a82076e5-87a3-5dfa-950e-6671b82825a7",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "a82076e5-87a3-5dfa-950e-6671b82825a7",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-06-12T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip3/compositions",
+          "value": "bd118a18-678d-5dd4-aae8-71fa8c826141"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e9e55986-0ca2-58c5-96e2-911ca165bbe3",
+          "display": "Encounter"
+        },
+        "date": "2025-06-12T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:440d4b5d-b7a1-5c18-9e20-bf824f994bc6",
+            "display": "Nikhil Khan"
+          }
+        ],
+        "title": "Fever during chemotherapy",
+        "custodian": {
+          "reference": "urn:uuid:240d765f-96b7-5735-b17b-627bf7899920",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Review of final blood culture results from a recent febrile admission.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:208ed089-412d-5b0f-bd0f-39a42b4197b0",
+                "display": "Combination chemotherapy (ongoing). Treatment under haematology."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Combination chemotherapy (ongoing). Treatment under haematology.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:af5c24a5-c003-5cfa-8ff5-98f08a340242",
+                "display": "Reviewed result. Blood cultures No growth at final report"
+              },
+              {
+                "reference": "urn:uuid:f6fc3083-977c-586e-b9c9-c2e42d30a149",
+                "display": "Reviewed result. Neutrophils at admission 0.42 10^9/L"
+              },
+              {
+                "reference": "urn:uuid:c719225b-591b-56b4-9171-b56e67527e16",
+                "display": "Reviewed result. Neutrophils at discharge 1.61 10^9/L"
+              },
+              {
+                "reference": "urn:uuid:22fb2261-bc47-5d1b-b734-08ad1594db16",
+                "display": "Venous access port (in place). Right chest."
+              },
+              {
+                "reference": "urn:uuid:71f2c129-436d-5e80-bebc-284d927e3e36",
+                "display": "Febrile neutropenia (discharged). Discharged 2025-06-10 after fever settled and counts recovered."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Blood cultures No growth at final report</p><p>Reviewed result. Neutrophils at admission 0.42 10^9/L</p><p>Reviewed result. Neutrophils at discharge 1.61 10^9/L</p><p>Venous access port (in place). Right chest.</p><p>Febrile neutropenia (discharged). Discharged 2025-06-10 after fever settled and counts recovered.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sara Reddy on 2025-06-12</p><p>SIM Coimbatore Hospital / Nikhil Khan (Microbiology)</p><p>Fever during chemotherapy</p><p>Review of final blood culture results from a recent febrile admission.</p><p>The outside service reported no growth. The admission record documents neutropenia at presentation, with recovery before discharge.</p><p>Final results forwarded to the oncology team. Negative cultures do not establish the cause of fever.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:440d4b5d-b7a1-5c18-9e20-bf824f994bc6",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "440d4b5d-b7a1-5c18-9e20-bf824f994bc6",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0043"
+          }
+        ],
+        "name": [
+          {
+            "text": "Nikhil Khan"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Nikhil Khan</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:240d765f-96b7-5735-b17b-627bf7899920",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "240d765f-96b7-5735-b17b-627bf7899920",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000003"
+          }
+        ],
+        "name": "SIM Coimbatore Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Coimbatore Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "85815c52-15c4-54aa-b7b2-e632c2ee953d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0103"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip3/patients",
+            "value": "HIP3-P000103"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sara Reddy"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1994-09-16",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sara Reddy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e9e55986-0ca2-58c5-96e2-911ca165bbe3",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "e9e55986-0ca2-58c5-96e2-911ca165bbe3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/encounters",
+            "value": "SIM-C0000512"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:440d4b5d-b7a1-5c18-9e20-bf824f994bc6",
+              "display": "Nikhil Khan"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:240d765f-96b7-5735-b17b-627bf7899920",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "period": {
+          "start": "2025-06-12T10:00:00+05:30",
+          "end": "2025-06-12T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-06-12</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:af5c24a5-c003-5cfa-8ff5-98f08a340242",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "af5c24a5-c003-5cfa-8ff5-98f08a340242",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Blood cultures"
+        },
+        "valueString": "No growth at final report",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e9e55986-0ca2-58c5-96e2-911ca165bbe3",
+          "display": "Outpatient visit 2025-06-12"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000512-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-06-12. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Blood cultures No growth at final report</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f6fc3083-977c-586e-b9c9-c2e42d30a149",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "f6fc3083-977c-586e-b9c9-c2e42d30a149",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Neutrophils at admission"
+        },
+        "valueQuantity": {
+          "value": 0.42,
+          "unit": "10^9/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*9/L"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e9e55986-0ca2-58c5-96e2-911ca165bbe3",
+          "display": "Outpatient visit 2025-06-12"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000512-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-06-12. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Neutrophils at admission 0.42 10^9/L</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c719225b-591b-56b4-9171-b56e67527e16",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "c719225b-591b-56b4-9171-b56e67527e16",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Neutrophils at discharge"
+        },
+        "valueQuantity": {
+          "value": 1.61,
+          "unit": "10^9/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*9/L"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e9e55986-0ca2-58c5-96e2-911ca165bbe3",
+          "display": "Outpatient visit 2025-06-12"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000512-O03"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-06-12. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Neutrophils at discharge 1.61 10^9/L</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:208ed089-412d-5b0f-bd0f-39a42b4197b0",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "208ed089-412d-5b0f-bd0f-39a42b4197b0",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Procedure"
+          ]
+        },
+        "note": [
+          {
+            "text": "Combination chemotherapy (ongoing). Treatment under haematology. Source outside summary. Recorded 2025-06-12. Reported event or status date 2025-02."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "status": "in-progress",
+        "performedDateTime": "2025-02",
+        "code": {
+          "text": "Combination chemotherapy"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000512-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Procedure: Combination chemotherapy (ongoing). Treatment under haematology.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:22fb2261-bc47-5d1b-b734-08ad1594db16",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "22fb2261-bc47-5d1b-b734-08ad1594db16",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Venous access port (in place). Right chest. Source outside summary. Recorded 2025-06-12. Reported event or status date 2025-02."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-06-12",
+        "code": {
+          "text": "Reported implant"
+        },
+        "valueString": "Venous access port (in place). Right chest.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000512-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Venous access port (in place). Right chest.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:71f2c129-436d-5e80-bebc-284d927e3e36",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "71f2c129-436d-5e80-bebc-284d927e3e36",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Febrile neutropenia (discharged). Discharged 2025-06-10 after fever settled and counts recovered. Source outside summary. Recorded 2025-06-12. Reported event or status date 2025-06-05."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:85815c52-15c4-54aa-b7b2-e632c2ee953d",
+          "display": "Sara Reddy"
+        },
+        "status": "final",
+        "code": {
+          "text": "Previous hospital admission"
+        },
+        "valueString": "Febrile neutropenia (discharged). Discharged 2025-06-10 after fever settled and counts recovered.",
+        "effectivePeriod": {
+          "start": "2025-06-05",
+          "end": "2025-06-10"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000512-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Febrile neutropenia (discharged). Discharged 2025-06-10 after fever settled and counts recovered.</div>"
+        }
+      }
+    }
+  ]
+}

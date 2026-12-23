@@ -1,0 +1,524 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000284",
+    "name": "Meera Khan",
+    "gender": "F",
+    "birth_date": "1953-06-04",
+    "home_district_code": "555",
+    "ABHANumber": "00-0000-0000-0284",
+    "preferredAbhaAddress": "echiastest000284@abdm"
+  },
+  "theme": "Walking-related heel pain and a short cough",
+  "retrospective_summary": "An active older adult has a resolving heel complaint and a later respiratory evaluation. Incomplete records are preserved without assigning chronic disease.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000284",
+        "synthetic_patient": "Meera Khan",
+        "dob": "1953-06-04",
+        "ABHANumber": "00-0000-0000-0284",
+        "visit_date": "2025-01-19",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0094",
+        "synthetic_doctor": "Pranav Shah",
+        "qualification": "MD",
+        "specialty": "Sports Medicine",
+        "hprIdNumber": "00-1000-0000-0094",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0001416",
+        "local_patient_ref": "HIP4-P000284",
+        "planned_document_id": "DOC-SIM-C0001416",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0001416.json",
+        "preferredAbhaAddress": "echiastest000284@abdm"
+      },
+      "age_years": 71,
+      "visit_kind": "musculoskeletal_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Heel pain after longer walks",
+      "reason": "First steps in the morning became painful after she increased her daily walking distance.",
+      "assessment": "Tenderness is localised to the plantar aspect of the right heel. No trauma or skin lesion is reported.",
+      "follow_up_or_disposition": "A supervised activity programme and footwear review were documented.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0001416-O01",
+          "name": "Systolic BP",
+          "value": 128,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001416-O02",
+          "name": "Diastolic BP",
+          "value": 76,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001416-O03",
+          "name": "Pulse",
+          "value": 72,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001416-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001416-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001416-O06",
+          "name": "First-step pain",
+          "value": 6,
+          "unit": "/10",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001416-O07",
+          "name": "Walking tolerance",
+          "value": 12,
+          "unit": "min",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0001416-F01",
+          "kind": "condition",
+          "label": "Right plantar heel pain",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Pain with first steps and longer walks.",
+          "event_date": "2024-12",
+          "recorded_on": "2025-01-19"
+        },
+        {
+          "fact_id": "SIM-C0001416-F02",
+          "kind": "medication_history",
+          "label": "Regular medicines",
+          "status": "none_reported",
+          "evidence": "patient_report",
+          "detail": "Reports no regular medicines at this visit.",
+          "event_date": null,
+          "recorded_on": "2025-01-19"
+        },
+        {
+          "fact_id": "SIM-C0001416-F03",
+          "kind": "allergy_history",
+          "label": "Allergy history",
+          "status": "unknown",
+          "evidence": "missing",
+          "detail": "Intake field left blank. No inference of tolerance.",
+          "event_date": null,
+          "recorded_on": "2025-01-19"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000284",
+        "synthetic_patient": "Meera Khan",
+        "dob": "1953-06-04",
+        "ABHANumber": "00-0000-0000-0284",
+        "visit_date": "2025-07-10",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0094",
+        "synthetic_doctor": "Pranav Shah",
+        "qualification": "MD",
+        "specialty": "Sports Medicine",
+        "hprIdNumber": "00-1000-0000-0094",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0001417",
+        "local_patient_ref": "HIP4-P000284",
+        "planned_document_id": "DOC-SIM-C0001417",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0001417.json",
+        "preferredAbhaAddress": "echiastest000284@abdm"
+      },
+      "age_years": 72,
+      "visit_kind": "rehabilitation_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Improving walking tolerance",
+      "reason": "She has resumed short market walks and wants to increase distance.",
+      "assessment": "Morning heel discomfort is now mild. Her walking time has more than doubled since January.",
+      "follow_up_or_disposition": "Progress recorded in the home activity plan.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0001417-O01",
+          "name": "Systolic BP",
+          "value": 124,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001417-O02",
+          "name": "Diastolic BP",
+          "value": 74,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001417-O03",
+          "name": "Pulse",
+          "value": 72,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001417-O04",
+          "name": "SpO2",
+          "value": 99,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001417-O05",
+          "name": "Temperature",
+          "value": 36.7,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001417-O06",
+          "name": "First-step pain",
+          "value": 2,
+          "unit": "/10",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001417-O07",
+          "name": "Walking tolerance",
+          "value": 28,
+          "unit": "min",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0001417-F01",
+          "kind": "condition",
+          "label": "Right plantar heel pain",
+          "status": "improving",
+          "evidence": "consult",
+          "detail": "Intermittent mild discomfort.",
+          "event_date": "2025-07",
+          "recorded_on": "2025-07-10"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000284",
+        "synthetic_patient": "Meera Khan",
+        "dob": "1953-06-04",
+        "ABHANumber": "00-0000-0000-0284",
+        "visit_date": "2025-11-24",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0015",
+        "synthetic_doctor": "Sameer Kumar",
+        "qualification": "MD",
+        "specialty": "Respiratory Medicine",
+        "hprIdNumber": "00-1000-0000-0015",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0001418",
+        "local_patient_ref": "HIP5-P000284",
+        "planned_document_id": "DOC-SIM-C0001418",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0001418.json",
+        "preferredAbhaAddress": "echiastest000284@abdm"
+      },
+      "age_years": 72,
+      "visit_kind": "respiratory_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Cough following a respiratory illness",
+      "reason": "Dry cough for three weeks after an upper respiratory illness.",
+      "assessment": "No wheeze at rest. The referral includes a chest film report with no focal opacity. No chronic respiratory diagnosis is established.",
+      "follow_up_or_disposition": "The clinic recorded a symptom review plan. Earlier medication records were not supplied.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0001418-O01",
+          "name": "Systolic BP",
+          "value": 130,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001418-O02",
+          "name": "Diastolic BP",
+          "value": 76,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001418-O03",
+          "name": "Pulse",
+          "value": 78,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001418-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001418-O05",
+          "name": "Temperature",
+          "value": 36.7,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001418-O06",
+          "name": "Report chest film",
+          "value": "No focal opacity",
+          "unit": null,
+          "source": "reviewed_result"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0001418-F01",
+          "kind": "condition",
+          "label": "Post-infectious cough",
+          "status": "provisional",
+          "evidence": "consult",
+          "detail": "Working impression pending resolution.",
+          "event_date": "2025-11",
+          "recorded_on": "2025-11-24"
+        },
+        {
+          "fact_id": "SIM-C0001418-F02",
+          "kind": "medication_history",
+          "label": "Regular medicines",
+          "status": "unknown",
+          "evidence": "missing",
+          "detail": "The receiving clinic has no current list.",
+          "event_date": null,
+          "recorded_on": "2025-11-24"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000284",
+        "synthetic_patient": "Meera Khan",
+        "dob": "1953-06-04",
+        "ABHANumber": "00-0000-0000-0284",
+        "visit_date": "2025-12-25",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0094",
+        "synthetic_doctor": "Pranav Shah",
+        "qualification": "MD",
+        "specialty": "Sports Medicine",
+        "hprIdNumber": "00-1000-0000-0094",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0001419",
+        "local_patient_ref": "HIP4-P000284",
+        "planned_document_id": "DOC-SIM-C0001419",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0001419.json",
+        "preferredAbhaAddress": "echiastest000284@abdm"
+      },
+      "age_years": 72,
+      "visit_kind": "rehabilitation_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Return to usual walks",
+      "reason": "Final review for heel pain.",
+      "assessment": "She is walking forty minutes without morning pain. She reports no recent falls or new functional limitation.",
+      "follow_up_or_disposition": "The heel rehabilitation episode was closed.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0001419-O01",
+          "name": "Systolic BP",
+          "value": 126,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001419-O02",
+          "name": "Diastolic BP",
+          "value": 72,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001419-O03",
+          "name": "Pulse",
+          "value": 70,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001419-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001419-O05",
+          "name": "Temperature",
+          "value": 36.5,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001419-O06",
+          "name": "First-step pain",
+          "value": 0,
+          "unit": "/10",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001419-O07",
+          "name": "Walking tolerance",
+          "value": 40,
+          "unit": "min",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0001419-F01",
+          "kind": "condition",
+          "label": "Right plantar heel pain",
+          "status": "resolved",
+          "evidence": "consult",
+          "detail": "Returned to usual walks.",
+          "event_date": "2025-12",
+          "recorded_on": "2025-12-25"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000284",
+        "synthetic_patient": "Meera Khan",
+        "dob": "1953-06-04",
+        "ABHANumber": "00-0000-0000-0284",
+        "visit_date": "2026-07-14",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0015",
+        "synthetic_doctor": "Sameer Kumar",
+        "qualification": "MD",
+        "specialty": "Respiratory Medicine",
+        "hprIdNumber": "00-1000-0000-0015",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0001420",
+        "local_patient_ref": "HIP5-P000284",
+        "planned_document_id": "DOC-SIM-C0001420",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0001420.json",
+        "preferredAbhaAddress": "echiastest000284@abdm"
+      },
+      "age_years": 73,
+      "visit_kind": "respiratory_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Respiratory follow-up after travel",
+      "reason": "A delayed review after several months away from Chennai.",
+      "assessment": "She reports that the cough settled in December and has not recurred. The submitted spirometry report describes no obstructive pattern.",
+      "follow_up_or_disposition": "Respiratory follow-up closed. The allergy history is still unavailable.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0001420-O01",
+          "name": "Systolic BP",
+          "value": 124,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001420-O02",
+          "name": "Diastolic BP",
+          "value": 74,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001420-O03",
+          "name": "Pulse",
+          "value": 72,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001420-O04",
+          "name": "SpO2",
+          "value": 99,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001420-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0001420-O06",
+          "name": "Report FEV1",
+          "value": 1.84,
+          "unit": "L",
+          "source": "reviewed_result"
+        },
+        {
+          "observation_id": "SIM-C0001420-O07",
+          "name": "Report FVC",
+          "value": 2.27,
+          "unit": "L",
+          "source": "reviewed_result"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0001420-F01",
+          "kind": "condition",
+          "label": "Post-infectious cough",
+          "status": "resolved",
+          "evidence": "patient_report",
+          "detail": "Resolution documented retrospectively at the July visit.",
+          "event_date": "2025-12",
+          "recorded_on": "2026-07-14"
+        }
+      ]
+    }
+  ]
+}

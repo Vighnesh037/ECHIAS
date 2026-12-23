@@ -1,4 +1,8 @@
-# Aditi Das · V3 synthetic FHIR pilot
+# ECHIAS V3 synthetic FHIR pilot
+
+Open the [full 10-patient index](COHORT.md) for all 50 visits, the [provider manifest](cohort/manifest.json) and the [validation results](cohort-validation-6.5.0.json). Run `python -m patient_generation.pilot --cohort` to verify the complete set. The original five records below remain available separately and are byte-identical to their copies in the full export.
+
+## First example · Aditi Das
 
 The five JSON files below are standalone FHIR R4 document Bundles. For manual validation, open a visit and submit the complete JSON to a validator configured for the [ABDM 6.5.0 outpatient consultation profile](https://nrces.in/ndhm/fhir/r4/6.5.0/StructureDefinition-OPConsultRecord.html). The [manifest](records/manifest.json) lists document hashes and registry links.
 

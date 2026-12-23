@@ -1,0 +1,34 @@
+{
+  "fhir_version": "4.0.1",
+  "schema_sha256": "75e5560da3cf503895a44c8ca7af17a83b4cca6c2cb5ba1883d2aec0d1cb5ac6",
+  "datasets": [
+    {
+      "name": "cohort",
+      "documents": 50,
+      "inventory_sha256": "40303732f385763e2712a1f387cdf8415d8567ebaa7e8d6aaf3b81b0a902ebbf"
+    }
+  ],
+  "schema_or_declaration_errors": [],
+  "hl7_validation": {
+    "documents": 50,
+    "issues": {
+      "warning": 480,
+      "information": 456
+    },
+    "issue_groups": {
+      "warning/All_observations_should_have_a_performer": 89,
+      "warning/All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod": 70,
+      "warning/Error_validating_code_running_without_terminology_services": 193,
+      "warning/TERMINOLOGY_TX_WARNING": 76,
+      "warning/TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS_NOT_IN_UNIT": 2,
+      "warning/code-invalid": 50
+    },
+    "has_errors": false,
+    "validator_version": "7.0.1",
+    "implementation_guide": "ndhm.in#6.5.0",
+    "terminology": "n/a",
+    "validator_sha256": "1178b6a3a3fe98d9cd9545cadee505274967332466001d857e4d8bed7138a5bc",
+    "package_sha256": "fc5a7a539238fb30dd9134b4c915a62c8bc052db1e5d286af98d74a0a730cafe"
+  },
+  "unique_documents": 50
+}

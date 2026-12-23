@@ -1,0 +1,434 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000973",
+    "name": "Sneha Iyer",
+    "gender": "F",
+    "birth_date": "1987-04-07",
+    "home_district_code": "569",
+    "ABHANumber": "00-0000-0000-0973",
+    "preferredAbhaAddress": "echiastest000973@abdm"
+  },
+  "theme": "Hyperthyroidism and later rehabilitation",
+  "retrospective_summary": "Two nuclear medicine reviews bracket serial thyroid tests. The final visit records a new medication after treatment and an unrelated running complaint.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000973",
+        "synthetic_patient": "Sneha Iyer",
+        "dob": "1987-04-07",
+        "ABHANumber": "00-0000-0000-0973",
+        "visit_date": "2025-02-04",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0053",
+        "synthetic_doctor": "Arun Roy",
+        "qualification": "MD",
+        "specialty": "Nuclear Medicine",
+        "hprIdNumber": "00-1000-0000-0053",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0004861",
+        "local_patient_ref": "HIP3-P000973",
+        "planned_document_id": "DOC-SIM-C0004861",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0004861.json",
+        "preferredAbhaAddress": "echiastest000973@abdm"
+      },
+      "age_years": 37,
+      "visit_kind": "external_imaging_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Thyroid uptake and scan review",
+      "reason": "Palpitations and suppressed TSH prompted review of an external thyroid study.",
+      "assessment": "Uptake is diffuse and increased, with no dominant focal abnormality. The endocrine referral describes Graves disease.",
+      "follow_up_or_disposition": "Interpretation returned to endocrinology.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0004861-O01",
+          "name": "24-hour thyroid uptake",
+          "value": 54,
+          "unit": "%",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0004861-O02",
+          "name": "Uptake pattern",
+          "value": "Diffuse",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0004861-F01",
+          "kind": "condition",
+          "label": "Graves hyperthyroidism",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Endocrine diagnosis supplied with the scan.",
+          "event_date": "2025-01",
+          "recorded_on": "2025-02-04"
+        },
+        {
+          "fact_id": "SIM-C0004861-F02",
+          "kind": "allergy_history",
+          "label": "Allergy history",
+          "status": "unknown",
+          "evidence": "missing",
+          "detail": "No allergy information on the referral.",
+          "event_date": null,
+          "recorded_on": "2025-02-04"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000973",
+        "synthetic_patient": "Sneha Iyer",
+        "dob": "1987-04-07",
+        "ABHANumber": "00-0000-0000-0973",
+        "visit_date": "2025-07-24",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0083",
+        "synthetic_doctor": "Rohan Roy",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0083",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0004862",
+        "local_patient_ref": "HIP3-P000973",
+        "planned_document_id": "DOC-SIM-C0004862",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0004862.json",
+        "preferredAbhaAddress": "echiastest000973@abdm"
+      },
+      "age_years": 38,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Thyroid and blood count monitoring",
+      "reason": "The endocrine team supplied a monitoring panel during carbimazole treatment.",
+      "assessment": "Free T4 is lower than the pretreatment value reported in the referral. The blood count is recorded with this panel.",
+      "follow_up_or_disposition": "Trend sent to the referring service. No medication change was issued from the laboratory.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0004862-O01",
+          "name": "TSH",
+          "value": 0.03,
+          "unit": "mIU/L",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0004862-O02",
+          "name": "Free T4",
+          "value": 1.5,
+          "unit": "ng/dL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0004862-O03",
+          "name": "Neutrophils",
+          "value": 3.4,
+          "unit": "10^9/L",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0004862-F01",
+          "kind": "medication",
+          "label": "Carbimazole",
+          "status": "active",
+          "evidence": "outside_prescription",
+          "detail": "Prescribed by the endocrine service.",
+          "event_date": "2025-02",
+          "recorded_on": "2025-07-24",
+          "dose": null,
+          "frequency": null
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000973",
+        "synthetic_patient": "Sneha Iyer",
+        "dob": "1987-04-07",
+        "ABHANumber": "00-0000-0000-0973",
+        "visit_date": "2025-10-22",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0014",
+        "synthetic_doctor": "Sneha Joshi",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0014",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0004863",
+        "local_patient_ref": "HIP4-P000973",
+        "planned_document_id": "DOC-SIM-C0004863",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0004863.json",
+        "preferredAbhaAddress": "echiastest000973@abdm"
+      },
+      "age_years": 38,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Recurrent biochemical hyperthyroidism",
+      "reason": "A repeat panel was requested after palpitations returned.",
+      "assessment": "Free T4 has risen since July and TSH remains suppressed. The outside clinic letter records discussion of definitive treatment.",
+      "follow_up_or_disposition": "The results were returned to the endocrine team for review.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0004863-O01",
+          "name": "TSH",
+          "value": 0.01,
+          "unit": "mIU/L",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0004863-O02",
+          "name": "Free T4",
+          "value": 2.3,
+          "unit": "ng/dL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0004863-O03",
+          "name": "ALT",
+          "value": 24,
+          "unit": "U/L",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0004863-F01",
+          "kind": "condition",
+          "label": "Graves hyperthyroidism",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Persistent symptoms under endocrine follow-up.",
+          "event_date": "2025-10",
+          "recorded_on": "2025-10-22"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000973",
+        "synthetic_patient": "Sneha Iyer",
+        "dob": "1987-04-07",
+        "ABHANumber": "00-0000-0000-0973",
+        "visit_date": "2025-12-18",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0053",
+        "synthetic_doctor": "Arun Roy",
+        "qualification": "MD",
+        "specialty": "Nuclear Medicine",
+        "hprIdNumber": "00-1000-0000-0053",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0004864",
+        "local_patient_ref": "HIP3-P000973",
+        "planned_document_id": "DOC-SIM-C0004864",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0004864.json",
+        "preferredAbhaAddress": "echiastest000973@abdm"
+      },
+      "age_years": 38,
+      "visit_kind": "external_imaging_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Pre-treatment thyroid imaging review",
+      "reason": "The nuclear medicine service reviewed a repeat uptake study supplied for treatment planning.",
+      "assessment": "Persistent diffuse thyroid uptake is described. No focal defect is reported. The referral documents discussion of radioiodine, with no treatment yet recorded.",
+      "follow_up_or_disposition": "Planning assessment completed. A delivery record was not available on this date.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0004864-O01",
+          "name": "24-hour thyroid uptake",
+          "value": 49,
+          "unit": "%",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0004864-O02",
+          "name": "Uptake pattern",
+          "value": "Diffuse",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0004864-F01",
+          "kind": "procedure",
+          "label": "Radioiodine treatment",
+          "status": "proposed",
+          "evidence": "referral",
+          "detail": "Under consideration by the treating team.",
+          "event_date": "2025-12",
+          "recorded_on": "2025-12-18"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000973",
+        "synthetic_patient": "Sneha Iyer",
+        "dob": "1987-04-07",
+        "ABHANumber": "00-0000-0000-0973",
+        "visit_date": "2026-05-28",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0094",
+        "synthetic_doctor": "Pranav Shah",
+        "qualification": "MD",
+        "specialty": "Sports Medicine",
+        "hprIdNumber": "00-1000-0000-0094",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0004865",
+        "local_patient_ref": "HIP4-P000973",
+        "planned_document_id": "DOC-SIM-C0004865",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0004865.json",
+        "preferredAbhaAddress": "echiastest000973@abdm"
+      },
+      "age_years": 39,
+      "visit_kind": "musculoskeletal_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Knee pain after resuming running",
+      "reason": "Anterior knee pain began when she resumed running after a break from activity.",
+      "assessment": "Symptoms occur on stairs and during squats, without locking or swelling. An outside endocrine letter confirms interval treatment and a change in the medication list.",
+      "follow_up_or_disposition": "A graded rehabilitation plan is documented. The endocrine history was reconciled separately.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0004865-O01",
+          "name": "Systolic BP",
+          "value": 118,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0004865-O02",
+          "name": "Diastolic BP",
+          "value": 72,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0004865-O03",
+          "name": "Pulse",
+          "value": 76,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0004865-O04",
+          "name": "SpO2",
+          "value": 99,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0004865-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0004865-O06",
+          "name": "Pain on stairs",
+          "value": 4,
+          "unit": "/10",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0004865-F01",
+          "kind": "procedure",
+          "label": "Radioiodine treatment",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Treatment confirmed in the endocrine follow-up letter.",
+          "event_date": "2026-01-22",
+          "recorded_on": "2026-05-28"
+        },
+        {
+          "fact_id": "SIM-C0004865-F02",
+          "kind": "condition",
+          "label": "Graves hyperthyroidism",
+          "status": "treated",
+          "evidence": "outside_summary",
+          "detail": "History retained after radioiodine.",
+          "event_date": "2026-01",
+          "recorded_on": "2026-05-28"
+        },
+        {
+          "fact_id": "SIM-C0004865-F03",
+          "kind": "medication",
+          "label": "Carbimazole",
+          "status": "stopped",
+          "evidence": "outside_summary",
+          "detail": "Stopped by the endocrine service.",
+          "event_date": "2026-01",
+          "recorded_on": "2026-05-28",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0004865-F04",
+          "kind": "condition",
+          "label": "Post-treatment hypothyroidism",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Endocrine review documented thyroid hormone replacement.",
+          "event_date": "2026-04",
+          "recorded_on": "2026-05-28"
+        },
+        {
+          "fact_id": "SIM-C0004865-F05",
+          "kind": "medication",
+          "label": "Levothyroxine",
+          "status": "active",
+          "evidence": "outside_prescription",
+          "detail": "Current replacement treatment.",
+          "event_date": "2026-04",
+          "recorded_on": "2026-05-28",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0004865-F06",
+          "kind": "condition",
+          "label": "Right anterior knee pain",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Pain on stairs after resuming running.",
+          "event_date": "2026-05",
+          "recorded_on": "2026-05-28"
+        }
+      ]
+    }
+  ]
+}

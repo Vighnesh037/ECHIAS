@@ -1,0 +1,946 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0004865",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-05-28T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0004865"
+  },
+  "type": "document",
+  "timestamp": "2026-05-28T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:21934c38-0dba-50f6-883b-cb891db99c67",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "21934c38-0dba-50f6-883b-cb891db99c67",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-05-28T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "84881e2a-146a-5d14-a48d-5a4dbe0b37d1"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+          "display": "Encounter"
+        },
+        "date": "2026-05-28T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+            "display": "Pranav Shah"
+          }
+        ],
+        "title": "Knee pain after resuming running",
+        "custodian": {
+          "reference": "urn:uuid:b750ccf3-1e8d-55c2-b468-706b037416f0",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Anterior knee pain began when she resumed running after a break from activity.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:a77ad1a1-4ffb-554f-b233-1670f3aaf8fa",
+                "display": "Blood pressure 118/72 mmHg"
+              },
+              {
+                "reference": "urn:uuid:0072748d-53b1-5ecf-b806-465d0b48e08e",
+                "display": "Pulse 76 bpm"
+              },
+              {
+                "reference": "urn:uuid:e6218823-c823-507d-810c-110474557555",
+                "display": "SpO2 99 %"
+              },
+              {
+                "reference": "urn:uuid:ea0cdd9c-f4a3-5262-817b-1cffa6daa975",
+                "display": "Temperature 36.6 degC"
+              },
+              {
+                "reference": "urn:uuid:f0a54593-2b43-57b4-b1d4-653c18e7376a",
+                "display": "Pain on stairs 4 /10"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 118/72 mmHg</p><p>Pulse 76 bpm</p><p>SpO2 99 %</p><p>Temperature 36.6 degC</p><p>Pain on stairs 4 /10</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:d1f0f7cc-7d61-524c-b08b-504811be8fe7",
+                "display": "Radioiodine treatment (completed). Treatment confirmed in the endocrine follow-up letter."
+              },
+              {
+                "reference": "urn:uuid:6530add7-6447-5af1-9033-e4b3f7c6b333",
+                "display": "Graves hyperthyroidism (treated). History retained after radioiodine."
+              },
+              {
+                "reference": "urn:uuid:2d268a93-b54e-51be-a8fe-e640cf117877",
+                "display": "Post-treatment hypothyroidism (active). Endocrine review documented thyroid hormone replacement."
+              },
+              {
+                "reference": "urn:uuid:d863610e-edb5-5492-a58e-786d3280b653",
+                "display": "Right anterior knee pain (active). Pain on stairs after resuming running."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Radioiodine treatment (completed). Treatment confirmed in the endocrine follow-up letter.</p><p>Graves hyperthyroidism (treated). History retained after radioiodine.</p><p>Post-treatment hypothyroidism (active). Endocrine review documented thyroid hormone replacement.</p><p>Right anterior knee pain (active). Pain on stairs after resuming running.</p></div>"
+            }
+          },
+          {
+            "title": "Medication history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:2af89599-5d59-5e86-8668-342d0971741f",
+                "display": "Carbimazole (stopped). Stopped by the endocrine service."
+              },
+              {
+                "reference": "urn:uuid:9975e773-946d-56d7-9bc8-7e410fd3f46a",
+                "display": "Levothyroxine (active). Current replacement treatment."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Carbimazole (stopped). Stopped by the endocrine service.</p><p>Levothyroxine (active). Current replacement treatment.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sneha Iyer on 2026-05-28</p><p>SIM Ernakulam Hospital / Pranav Shah (Sports Medicine)</p><p>Knee pain after resuming running</p><p>Anterior knee pain began when she resumed running after a break from activity.</p><p>Symptoms occur on stairs and during squats, without locking or swelling. An outside endocrine letter confirms interval treatment and a change in the medication list.</p><p>A graded rehabilitation plan is documented. The endocrine history was reconciled separately.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0094"
+          }
+        ],
+        "name": [
+          {
+            "text": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Pranav Shah</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b750ccf3-1e8d-55c2-b468-706b037416f0",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "b750ccf3-1e8d-55c2-b468-706b037416f0",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "cdb792ad-0965-5ca2-9d87-6e96748ff347",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0973"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000973"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Iyer"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1987-04-07",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sneha Iyer</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0004865"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+              "display": "Pranav Shah"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:b750ccf3-1e8d-55c2-b468-706b037416f0",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2026-05-28T10:00:00+05:30",
+          "end": "2026-05-28T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2026-05-28</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a77ad1a1-4ffb-554f-b233-1670f3aaf8fa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "a77ad1a1-4ffb-554f-b233-1670f3aaf8fa",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0004865-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 118,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0004865-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 72,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+          "display": "Outpatient visit 2026-05-28"
+        },
+        "effectiveDateTime": "2026-05-28",
+        "performer": [
+          {
+            "reference": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 118/72 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0072748d-53b1-5ecf-b806-465d0b48e08e",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0072748d-53b1-5ecf-b806-465d0b48e08e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 76,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+          "display": "Outpatient visit 2026-05-28"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0004865-O03"
+          }
+        ],
+        "effectiveDateTime": "2026-05-28",
+        "performer": [
+          {
+            "reference": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 76 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e6218823-c823-507d-810c-110474557555",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e6218823-c823-507d-810c-110474557555",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 99,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+          "display": "Outpatient visit 2026-05-28"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0004865-O04"
+          }
+        ],
+        "effectiveDateTime": "2026-05-28",
+        "performer": [
+          {
+            "reference": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 99 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ea0cdd9c-f4a3-5262-817b-1cffa6daa975",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "ea0cdd9c-f4a3-5262-817b-1cffa6daa975",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.6,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+          "display": "Outpatient visit 2026-05-28"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0004865-O05"
+          }
+        ],
+        "effectiveDateTime": "2026-05-28",
+        "performer": [
+          {
+            "reference": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.6 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f0a54593-2b43-57b4-b1d4-653c18e7376a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "f0a54593-2b43-57b4-b1d4-653c18e7376a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Pain on stairs out of ten"
+        },
+        "valueQuantity": {
+          "value": 4,
+          "unit": "/10"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:c94ee63d-a395-54a8-9370-9e7d6a3bc0f5",
+          "display": "Outpatient visit 2026-05-28"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0004865-O06"
+          }
+        ],
+        "effectiveDateTime": "2026-05-28",
+        "performer": [
+          {
+            "reference": "urn:uuid:a42a18bc-f1ab-5ec0-bbbb-2e412a6e1f9d",
+            "display": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pain on stairs 4 /10</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d1f0f7cc-7d61-524c-b08b-504811be8fe7",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "d1f0f7cc-7d61-524c-b08b-504811be8fe7",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Procedure"
+          ]
+        },
+        "note": [
+          {
+            "text": "Radioiodine treatment (completed). Treatment confirmed in the endocrine follow-up letter. Source outside summary. Recorded 2026-05-28. Reported event or status date 2026-01-22."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "status": "completed",
+        "performedDateTime": "2026-01-22",
+        "code": {
+          "text": "Radioiodine treatment"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0004865-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Procedure: Radioiodine treatment (completed). Treatment confirmed in the endocrine follow-up letter.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6530add7-6447-5af1-9033-e4b3f7c6b333",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "6530add7-6447-5af1-9033-e4b3f7c6b333",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Graves hyperthyroidism (treated). History retained after radioiodine. Source outside summary. Recorded 2026-05-28. Reported event or status date 2026-01."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "recordedDate": "2026-05-28",
+        "code": {
+          "text": "Graves hyperthyroidism"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0004865-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Graves hyperthyroidism (treated). History retained after radioiodine.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2af89599-5d59-5e86-8668-342d0971741f",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "2af89599-5d59-5e86-8668-342d0971741f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Carbimazole (stopped). Stopped by the endocrine service. Source outside summary. Recorded 2026-05-28. Reported event or status date 2026-01."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "status": "stopped",
+        "dateAsserted": "2026-05-28",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "395831005",
+              "display": "Carbimazole (substance)"
+            }
+          ],
+          "text": "Carbimazole"
+        },
+        "effectivePeriod": {
+          "end": "2026-01"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0004865-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Carbimazole (stopped). Stopped by the endocrine service.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2d268a93-b54e-51be-a8fe-e640cf117877",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "2d268a93-b54e-51be-a8fe-e640cf117877",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Post-treatment hypothyroidism (active). Endocrine review documented thyroid hormone replacement. Source referral. Recorded 2026-05-28. Reported event or status date 2026-04."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "recordedDate": "2026-05-28",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Post-treatment hypothyroidism"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0004865-F04"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Post-treatment hypothyroidism (active). Endocrine review documented thyroid hormone replacement.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9975e773-946d-56d7-9bc8-7e410fd3f46a",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "9975e773-946d-56d7-9bc8-7e410fd3f46a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Levothyroxine (active). Current replacement treatment. Source outside prescription. Recorded 2026-05-28. Reported event or status date 2026-04."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "status": "active",
+        "dateAsserted": "2026-05-28",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "710809001",
+              "display": "Levothyroxine (substance)"
+            }
+          ],
+          "text": "Levothyroxine"
+        },
+        "effectivePeriod": {
+          "start": "2026-04"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0004865-F05"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Levothyroxine (active). Current replacement treatment.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d863610e-edb5-5492-a58e-786d3280b653",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "d863610e-edb5-5492-a58e-786d3280b653",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Right anterior knee pain (active). Pain on stairs after resuming running. Source consult. Recorded 2026-05-28. Reported event or status date 2026-05."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:cdb792ad-0965-5ca2-9d87-6e96748ff347",
+          "display": "Sneha Iyer"
+        },
+        "recordedDate": "2026-05-28",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Right anterior knee pain"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0004865-F06"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Right anterior knee pain (active). Pain on stairs after resuming running.</div>"
+        }
+      }
+    }
+  ]
+}

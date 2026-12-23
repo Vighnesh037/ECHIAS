@@ -1,0 +1,625 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000744",
+    "name": "Sneha Shah",
+    "gender": "F",
+    "birth_date": "1955-04-21",
+    "home_district_code": "555",
+    "ABHANumber": "00-0000-0000-0744",
+    "preferredAbhaAddress": "echiastest000744@abdm"
+  },
+  "theme": "Breast cancer survivorship and COPD",
+  "retrospective_summary": "Post-treatment shoulder symptoms overlap with endocrine therapy intolerance. A subsequent respiratory admission is first recorded at the final consultation.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000744",
+        "synthetic_patient": "Sneha Shah",
+        "dob": "1955-04-21",
+        "ABHANumber": "00-0000-0000-0744",
+        "visit_date": "2025-01-03",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0094",
+        "synthetic_doctor": "Pranav Shah",
+        "qualification": "MD",
+        "specialty": "Sports Medicine",
+        "hprIdNumber": "00-1000-0000-0094",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0003716",
+        "local_patient_ref": "HIP4-P000744",
+        "planned_document_id": "DOC-SIM-C0003716",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0003716.json",
+        "preferredAbhaAddress": "echiastest000744@abdm"
+      },
+      "age_years": 69,
+      "visit_kind": "rehabilitation_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Shoulder stiffness after breast treatment",
+      "reason": "Left shoulder stiffness limits overhead movement after breast surgery and radiotherapy.",
+      "assessment": "The supplied history describes prior left breast conservation surgery. No new arm swelling is reported. She also describes morning hand stiffness.",
+      "follow_up_or_disposition": "Baseline range of motion was documented for rehabilitation.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003716-O01",
+          "name": "Systolic BP",
+          "value": 132,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003716-O02",
+          "name": "Diastolic BP",
+          "value": 80,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003716-O03",
+          "name": "Pulse",
+          "value": 80,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003716-O04",
+          "name": "SpO2",
+          "value": 96,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003716-O05",
+          "name": "Temperature",
+          "value": 36.5,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003716-O06",
+          "name": "Left shoulder flexion",
+          "value": 118,
+          "unit": "deg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003716-O07",
+          "name": "Shoulder pain",
+          "value": 4,
+          "unit": "/10",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003716-F01",
+          "kind": "condition",
+          "label": "Left breast carcinoma",
+          "status": "under_surveillance",
+          "evidence": "outside_summary",
+          "detail": "Hormone receptor positive breast cancer.",
+          "event_date": "2023",
+          "recorded_on": "2025-01-03"
+        },
+        {
+          "fact_id": "SIM-C0003716-F02",
+          "kind": "procedure",
+          "label": "Left lumpectomy and sentinel node biopsy",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Left breast conservation surgery.",
+          "event_date": "2023-10",
+          "recorded_on": "2025-01-03"
+        },
+        {
+          "fact_id": "SIM-C0003716-F03",
+          "kind": "procedure",
+          "label": "Left breast radiotherapy",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Adjuvant course completed.",
+          "event_date": "2024-01",
+          "recorded_on": "2025-01-03"
+        },
+        {
+          "fact_id": "SIM-C0003716-F04",
+          "kind": "medication",
+          "label": "Letrozole",
+          "status": "active",
+          "evidence": "outside_prescription",
+          "detail": "Listed by oncology.",
+          "event_date": "2024-02",
+          "recorded_on": "2025-01-03",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003716-F05",
+          "kind": "condition",
+          "label": "Left shoulder stiffness",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Reduced overhead movement.",
+          "event_date": "2024-08",
+          "recorded_on": "2025-01-03"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000744",
+        "synthetic_patient": "Sneha Shah",
+        "dob": "1955-04-21",
+        "ABHANumber": "00-0000-0000-0744",
+        "visit_date": "2025-05-08",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0024",
+        "synthetic_doctor": "Neha Jain",
+        "qualification": "MD",
+        "specialty": "Pharmacology",
+        "hprIdNumber": "00-1000-0000-0024",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0003717",
+        "local_patient_ref": "HIP4-P000744",
+        "planned_document_id": "DOC-SIM-C0003717",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0003717.json",
+        "preferredAbhaAddress": "echiastest000744@abdm"
+      },
+      "age_years": 70,
+      "visit_kind": "medication_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Endocrine medicine reconciliation",
+      "reason": "The patient brought an older letrozole pack alongside a newer oncology prescription.",
+      "assessment": "The most recent oncology letter replaces letrozole with anastrozole. Diffuse hand stiffness eased after the change. It is recorded as a possible adverse effect.",
+      "follow_up_or_disposition": "The older medicine was removed from the current list. The adverse effect remains in the history.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003717-O01",
+          "name": "Systolic BP",
+          "value": 130,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003717-O02",
+          "name": "Diastolic BP",
+          "value": 78,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003717-O03",
+          "name": "Pulse",
+          "value": 78,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003717-O04",
+          "name": "SpO2",
+          "value": 96,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003717-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003717-F01",
+          "kind": "medication",
+          "label": "Letrozole",
+          "status": "stopped",
+          "evidence": "outside_prescription",
+          "detail": "Replaced after troublesome joint symptoms.",
+          "event_date": "2025-04-12",
+          "recorded_on": "2025-05-08",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003717-F02",
+          "kind": "adverse_effect",
+          "label": "Letrozole",
+          "status": "suspected",
+          "evidence": "patient_report",
+          "detail": "Joint stiffness. No immune reaction described.",
+          "event_date": "2024-12",
+          "recorded_on": "2025-05-08"
+        },
+        {
+          "fact_id": "SIM-C0003717-F03",
+          "kind": "medication",
+          "label": "Anastrozole",
+          "status": "active",
+          "evidence": "outside_prescription",
+          "detail": "Current endocrine therapy.",
+          "event_date": "2025-04-15",
+          "recorded_on": "2025-05-08",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003717-F04",
+          "kind": "allergy_history",
+          "label": "Allergy history",
+          "status": "none_reported",
+          "evidence": "patient_report",
+          "detail": "Patient reports no known drug allergy at this review.",
+          "event_date": null,
+          "recorded_on": "2025-05-08"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000744",
+        "synthetic_patient": "Sneha Shah",
+        "dob": "1955-04-21",
+        "ABHANumber": "00-0000-0000-0744",
+        "visit_date": "2025-09-25",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0015",
+        "synthetic_doctor": "Sameer Kumar",
+        "qualification": "MD",
+        "specialty": "Respiratory Medicine",
+        "hprIdNumber": "00-1000-0000-0015",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0003718",
+        "local_patient_ref": "HIP5-P000744",
+        "planned_document_id": "DOC-SIM-C0003718",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0003718.json",
+        "preferredAbhaAddress": "echiastest000744@abdm"
+      },
+      "age_years": 70,
+      "visit_kind": "respiratory_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Breathlessness on level ground",
+      "reason": "A former smoker with chronic cough reports worsening exercise tolerance.",
+      "assessment": "The supplied post-bronchodilator tracing shows persistent obstruction. The respiratory consultation records COPD and an existing maintenance inhaler.",
+      "follow_up_or_disposition": "Technique and the respiratory follow-up plan were reviewed.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003718-O01",
+          "name": "Systolic BP",
+          "value": 138,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003718-O02",
+          "name": "Diastolic BP",
+          "value": 78,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003718-O03",
+          "name": "Pulse",
+          "value": 86,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003718-O04",
+          "name": "SpO2",
+          "value": 94,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003718-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003718-O06",
+          "name": "Report post-bronchodilator FEV1",
+          "value": 1.04,
+          "unit": "L",
+          "source": "reviewed_result"
+        },
+        {
+          "observation_id": "SIM-C0003718-O07",
+          "name": "Report post-bronchodilator FVC",
+          "value": 1.93,
+          "unit": "L",
+          "source": "reviewed_result"
+        },
+        {
+          "observation_id": "SIM-C0003718-O08",
+          "name": "Report post-bronchodilator FEV1/FVC",
+          "value": 54,
+          "unit": "%",
+          "source": "reviewed_result"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003718-F01",
+          "kind": "condition",
+          "label": "COPD",
+          "status": "active",
+          "evidence": "consult",
+          "detail": "Persistent obstruction and exertional symptoms.",
+          "event_date": "2025-09",
+          "recorded_on": "2025-09-25"
+        },
+        {
+          "fact_id": "SIM-C0003718-F02",
+          "kind": "medication",
+          "label": "Tiotropium",
+          "status": "active",
+          "evidence": "medicine_review",
+          "detail": "Existing daily maintenance inhaler.",
+          "event_date": "2025-08",
+          "recorded_on": "2025-09-25",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003718-F03",
+          "kind": "social_history",
+          "label": "Tobacco smoking",
+          "status": "former",
+          "evidence": "patient_report",
+          "detail": "Stopped in 2018 after an estimated 24 pack-years.",
+          "event_date": "2018",
+          "recorded_on": "2025-09-25"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000744",
+        "synthetic_patient": "Sneha Shah",
+        "dob": "1955-04-21",
+        "ABHANumber": "00-0000-0000-0744",
+        "visit_date": "2026-02-18",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0064",
+        "synthetic_doctor": "Arun Nair",
+        "qualification": "MD",
+        "specialty": "Radiation Oncology",
+        "hprIdNumber": "00-1000-0000-0064",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0003719",
+        "local_patient_ref": "HIP4-P000744",
+        "planned_document_id": "DOC-SIM-C0003719",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0003719.json",
+        "preferredAbhaAddress": "echiastest000744@abdm"
+      },
+      "age_years": 70,
+      "visit_kind": "radiation_oncology_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Review of the treated breast",
+      "reason": "Scheduled review for late effects and shoulder mobility.",
+      "assessment": "Mild stable skin thickening is present in the treated field. The report of surveillance mammography describes no suspicious change. Shoulder movement has improved.",
+      "follow_up_or_disposition": "The patient remains under surveillance. Current endocrine therapy was reconciled.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003719-O01",
+          "name": "Systolic BP",
+          "value": 132,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003719-O02",
+          "name": "Diastolic BP",
+          "value": 78,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003719-O03",
+          "name": "Pulse",
+          "value": 80,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003719-O04",
+          "name": "SpO2",
+          "value": 95,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003719-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003719-O06",
+          "name": "Left shoulder flexion",
+          "value": 148,
+          "unit": "deg",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003719-F01",
+          "kind": "condition",
+          "label": "Left shoulder stiffness",
+          "status": "improving",
+          "evidence": "consult",
+          "detail": "Less limitation with dressing.",
+          "event_date": "2026-02",
+          "recorded_on": "2026-02-18"
+        },
+        {
+          "fact_id": "SIM-C0003719-F02",
+          "kind": "medication",
+          "label": "Anastrozole",
+          "status": "active",
+          "evidence": "medicine_review",
+          "detail": "Still listed on the current oncology prescription.",
+          "event_date": null,
+          "recorded_on": "2026-02-18",
+          "dose": null,
+          "frequency": null
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000744",
+        "synthetic_patient": "Sneha Shah",
+        "dob": "1955-04-21",
+        "ABHANumber": "00-0000-0000-0744",
+        "visit_date": "2026-04-27",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0015",
+        "synthetic_doctor": "Sameer Kumar",
+        "qualification": "MD",
+        "specialty": "Respiratory Medicine",
+        "hprIdNumber": "00-1000-0000-0015",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0003720",
+        "local_patient_ref": "HIP5-P000744",
+        "planned_document_id": "DOC-SIM-C0003720",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0003720.json",
+        "preferredAbhaAddress": "echiastest000744@abdm"
+      },
+      "age_years": 71,
+      "visit_kind": "respiratory_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Review after a respiratory admission",
+      "reason": "Follow-up after an outside admission for worsening cough and wheeze.",
+      "assessment": "The discharge letter describes a COPD exacerbation. She has completed a short steroid course and returned to her usual walking tolerance. Oxygen was confined to the admission.",
+      "follow_up_or_disposition": "The final medication list distinguishes completed treatment from regular inhaler use.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003720-O01",
+          "name": "Systolic BP",
+          "value": 130,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003720-O02",
+          "name": "Diastolic BP",
+          "value": 76,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003720-O03",
+          "name": "Pulse",
+          "value": 82,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003720-O04",
+          "name": "SpO2",
+          "value": 95,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003720-O05",
+          "name": "Temperature",
+          "value": 36.7,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0003720-O06",
+          "name": "Respiratory rate",
+          "value": 18,
+          "unit": "breaths/min",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003720-F01",
+          "kind": "admission",
+          "label": "COPD exacerbation",
+          "status": "discharged",
+          "evidence": "outside_summary",
+          "detail": "Discharged 2026-03-15 after improvement. No home oxygen prescribed.",
+          "event_date": "2026-03-11",
+          "recorded_on": "2026-04-27",
+          "discharge_date": "2026-03-15"
+        },
+        {
+          "fact_id": "SIM-C0003720-F02",
+          "kind": "medication",
+          "label": "Prednisolone",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Short course completed after discharge.",
+          "event_date": "2026-03-16",
+          "recorded_on": "2026-04-27",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003720-F03",
+          "kind": "medication",
+          "label": "Tiotropium",
+          "status": "active",
+          "evidence": "medicine_review",
+          "detail": "Regular inhaler confirmed.",
+          "event_date": null,
+          "recorded_on": "2026-04-27",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003720-F04",
+          "kind": "immunization",
+          "label": "Seasonal influenza vaccine",
+          "status": "recorded",
+          "evidence": "patient_card",
+          "detail": "Date copied from the card shown in April.",
+          "event_date": "2025-10-10",
+          "recorded_on": "2026-04-27"
+        }
+      ]
+    }
+  ]
+}

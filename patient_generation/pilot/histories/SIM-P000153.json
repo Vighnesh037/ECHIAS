@@ -1,0 +1,407 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000153",
+    "name": "Sameer Roy",
+    "gender": "M",
+    "birth_date": "1968-06-10",
+    "home_district_code": "569",
+    "ABHANumber": "00-0000-0000-0153",
+    "preferredAbhaAddress": "echiastest000153@abdm"
+  },
+  "theme": "Postoperative PSA surveillance",
+  "retrospective_summary": "A staging scan predates prostate surgery. Two rising postoperative PSA measurements prompt radiation oncology review. A proposed treatment is kept separate from completed care.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000153",
+        "synthetic_patient": "Sameer Roy",
+        "dob": "1968-06-10",
+        "ABHANumber": "00-0000-0000-0153",
+        "visit_date": "2025-03-03",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0053",
+        "synthetic_doctor": "Arun Roy",
+        "qualification": "MD",
+        "specialty": "Nuclear Medicine",
+        "hprIdNumber": "00-1000-0000-0053",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0000761",
+        "local_patient_ref": "HIP3-P000153",
+        "planned_document_id": "DOC-SIM-C0000761",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0000761.json",
+        "preferredAbhaAddress": "echiastest000153@abdm"
+      },
+      "age_years": 56,
+      "visit_kind": "external_imaging_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Skeletal staging before surgery",
+      "reason": "Staging review following biopsy-confirmed prostate adenocarcinoma.",
+      "assessment": "The bone scan report describes degenerative uptake at the knees without a suspicious skeletal focus.",
+      "follow_up_or_disposition": "The scan interpretation was returned to urology for surgical planning.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000761-O01",
+          "name": "Skeletal metastasis on scan",
+          "value": "No suspicious focus reported",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000761-F01",
+          "kind": "condition",
+          "label": "Prostate adenocarcinoma",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Outside biopsy established diagnosis.",
+          "event_date": "2025-02",
+          "recorded_on": "2025-03-03"
+        },
+        {
+          "fact_id": "SIM-C0000761-F02",
+          "kind": "condition",
+          "label": "Hypertension",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Long-term primary care follow-up.",
+          "event_date": "2019",
+          "recorded_on": "2025-03-03"
+        },
+        {
+          "fact_id": "SIM-C0000761-F03",
+          "kind": "medication",
+          "label": "Telmisartan",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Prior prescription listed.",
+          "event_date": null,
+          "recorded_on": "2025-03-03",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000761-F04",
+          "kind": "allergy",
+          "label": "Ciprofloxacin",
+          "status": "reported",
+          "evidence": "patient_report",
+          "detail": "Generalised rash during a prior course.",
+          "event_date": "2020",
+          "recorded_on": "2025-03-03"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000153",
+        "synthetic_patient": "Sameer Roy",
+        "dob": "1968-06-10",
+        "ABHANumber": "00-0000-0000-0153",
+        "visit_date": "2025-07-06",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0043",
+        "synthetic_doctor": "Nikhil Khan",
+        "qualification": "MD",
+        "specialty": "Microbiology",
+        "hprIdNumber": "00-1000-0000-0043",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0000762",
+        "local_patient_ref": "HIP3-P000153",
+        "planned_document_id": "DOC-SIM-C0000762",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0000762.json",
+        "preferredAbhaAddress": "echiastest000153@abdm"
+      },
+      "age_years": 57,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Postoperative urinary symptoms",
+      "reason": "The urology service requested review of a urine report after dysuria.",
+      "assessment": "The report shows E. coli in a symptomatic patient. The surgical history records a prostatectomy in April. No indwelling catheter is listed at this visit.",
+      "follow_up_or_disposition": "Result communicated to the referring service. No prescribing decision recorded here.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000762-O01",
+          "name": "Urine culture",
+          "value": "Escherichia coli isolated",
+          "unit": null,
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000762-O02",
+          "name": "Urine nitrite",
+          "value": "Positive",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000762-F01",
+          "kind": "procedure",
+          "label": "Radical prostatectomy",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Surgery recorded in the referral letter.",
+          "event_date": "2025-04-14",
+          "recorded_on": "2025-07-06"
+        },
+        {
+          "fact_id": "SIM-C0000762-F02",
+          "kind": "admission",
+          "label": "Prostate surgery",
+          "status": "discharged",
+          "evidence": "outside_summary",
+          "detail": "Discharged 2025-04-18 with outpatient catheter follow-up.",
+          "event_date": "2025-04-13",
+          "recorded_on": "2025-07-06",
+          "discharge_date": "2025-04-18"
+        },
+        {
+          "fact_id": "SIM-C0000762-F03",
+          "kind": "condition",
+          "label": "Lower urinary tract infection",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Dysuria with a positive urine report.",
+          "event_date": "2025-07",
+          "recorded_on": "2025-07-06"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000153",
+        "synthetic_patient": "Sameer Roy",
+        "dob": "1968-06-10",
+        "ABHANumber": "00-0000-0000-0153",
+        "visit_date": "2025-09-24",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0014",
+        "synthetic_doctor": "Sneha Joshi",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0014",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000763",
+        "local_patient_ref": "HIP4-P000153",
+        "planned_document_id": "DOC-SIM-C0000763",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000763.json",
+        "preferredAbhaAddress": "echiastest000153@abdm"
+      },
+      "age_years": 57,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Detectable postoperative PSA",
+      "reason": "The surgical follow-up record requests comparison with the June result.",
+      "assessment": "The earlier outside value was below 0.05 ng/mL. PSA is now measurable. Urinary symptoms have settled according to the clinic note.",
+      "follow_up_or_disposition": "The result was sent to urology for trend review.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000763-O01",
+          "name": "Total PSA",
+          "value": 0.12,
+          "unit": "ng/mL",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000763-F01",
+          "kind": "condition",
+          "label": "Lower urinary tract infection",
+          "status": "resolved",
+          "evidence": "referral",
+          "detail": "No further dysuria reported.",
+          "event_date": "2025-07",
+          "recorded_on": "2025-09-24"
+        },
+        {
+          "fact_id": "SIM-C0000763-F02",
+          "kind": "condition",
+          "label": "Prostate adenocarcinoma",
+          "status": "under_surveillance",
+          "evidence": "referral",
+          "detail": "Postoperative surveillance.",
+          "event_date": "2025-04",
+          "recorded_on": "2025-09-24"
+        },
+        {
+          "fact_id": "SIM-C0000763-F03",
+          "kind": "medication",
+          "label": "Nitrofurantoin",
+          "status": "completed",
+          "evidence": "outside_prescription",
+          "detail": "Past short course. No ongoing antibiotic listed.",
+          "event_date": "2025-07",
+          "recorded_on": "2025-09-24",
+          "dose": null,
+          "frequency": null
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000153",
+        "synthetic_patient": "Sameer Roy",
+        "dob": "1968-06-10",
+        "ABHANumber": "00-0000-0000-0153",
+        "visit_date": "2026-02-23",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0083",
+        "synthetic_doctor": "Rohan Roy",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0083",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0000764",
+        "local_patient_ref": "HIP3-P000153",
+        "planned_document_id": "DOC-SIM-C0000764",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0000764.json",
+        "preferredAbhaAddress": "echiastest000153@abdm"
+      },
+      "age_years": 57,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Repeat PSA after prostatectomy",
+      "reason": "Repeat measurement requested during postoperative surveillance.",
+      "assessment": "The current PSA is higher than the value on the supplied September report. No imaging conclusion is inferred from this result.",
+      "follow_up_or_disposition": "Trend flagged for the referring urologist.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000764-O01",
+          "name": "Total PSA",
+          "value": 0.27,
+          "unit": "ng/mL",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": []
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000153",
+        "synthetic_patient": "Sameer Roy",
+        "dob": "1968-06-10",
+        "ABHANumber": "00-0000-0000-0153",
+        "visit_date": "2026-05-24",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0064",
+        "synthetic_doctor": "Arun Nair",
+        "qualification": "MD",
+        "specialty": "Radiation Oncology",
+        "hprIdNumber": "00-1000-0000-0064",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000765",
+        "local_patient_ref": "HIP4-P000153",
+        "planned_document_id": "DOC-SIM-C0000765",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000765.json",
+        "preferredAbhaAddress": "echiastest000153@abdm"
+      },
+      "age_years": 57,
+      "visit_kind": "radiation_oncology_review",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Radiation oncology consultation",
+      "reason": "The urology team supplied a further rise in PSA after prostatectomy.",
+      "assessment": "The April result confirms a rising pattern. The consultation records biochemical recurrence and discusses salvage treatment. No distant recurrence is established here.",
+      "follow_up_or_disposition": "Multidisciplinary review is pending. Treatment delivery has not been documented.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000765-O01",
+          "name": "Systolic BP",
+          "value": 136,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000765-O02",
+          "name": "Diastolic BP",
+          "value": 82,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000765-O03",
+          "name": "Pulse",
+          "value": 74,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000765-O04",
+          "name": "SpO2",
+          "value": 98,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000765-O05",
+          "name": "Temperature",
+          "value": 36.7,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000765-O06",
+          "name": "Report total PSA",
+          "value": 0.34,
+          "unit": "ng/mL",
+          "source": "reviewed_result"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000765-F01",
+          "kind": "condition",
+          "label": "Prostate adenocarcinoma",
+          "status": "biochemical_recurrence",
+          "evidence": "referral",
+          "detail": "Rising postoperative PSA on repeat testing.",
+          "event_date": "2026-04",
+          "recorded_on": "2026-05-24"
+        },
+        {
+          "fact_id": "SIM-C0000765-F02",
+          "kind": "procedure",
+          "label": "Salvage radiotherapy",
+          "status": "proposed",
+          "evidence": "consult",
+          "detail": "Discussed only. No delivery record.",
+          "event_date": "2026-05",
+          "recorded_on": "2026-05-24"
+        }
+      ]
+    }
+  ]
+}

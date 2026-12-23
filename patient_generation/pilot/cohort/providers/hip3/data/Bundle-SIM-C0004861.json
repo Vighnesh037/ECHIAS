@@ -1,0 +1,496 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0004861",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-02-04T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip3/documents",
+    "value": "DOC-SIM-C0004861"
+  },
+  "type": "document",
+  "timestamp": "2025-02-04T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:45a8fb58-33ed-532c-9b8f-f161ec857883",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "45a8fb58-33ed-532c-9b8f-f161ec857883",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-02-04T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip3/compositions",
+          "value": "0b824d22-1d16-5736-8891-f2de65260e12"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2d54669e-e102-53b7-ad9a-240d84ad2137",
+          "display": "Encounter"
+        },
+        "date": "2025-02-04T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:0fa26c05-8172-5718-8624-93befe72a92f",
+            "display": "Arun Roy"
+          }
+        ],
+        "title": "Thyroid uptake and scan review",
+        "custodian": {
+          "reference": "urn:uuid:eda2df3b-7c31-5da8-8a73-271f85f5b644",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Palpitations and suppressed TSH prompted review of an external thyroid study.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:d8a608ea-280b-5152-a514-276d59f72bfe",
+                "display": "Graves hyperthyroidism (active). Endocrine diagnosis supplied with the scan."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Graves hyperthyroidism (active). Endocrine diagnosis supplied with the scan.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:01b4ccfc-a9ed-5423-b143-219e1f71272e",
+                "display": "Reviewed result. 24-hour thyroid uptake 54 %"
+              },
+              {
+                "reference": "urn:uuid:bd8b9d5b-1cf9-540d-8e08-dfa0ee84aba9",
+                "display": "Reviewed result. Uptake pattern Diffuse"
+              },
+              {
+                "reference": "urn:uuid:ea9b252d-2e2e-53ab-a2ad-7c134bd8b807",
+                "display": "Allergy history (unknown). No allergy information on the referral."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. 24-hour thyroid uptake 54 %</p><p>Reviewed result. Uptake pattern Diffuse</p><p>Allergy history (unknown). No allergy information on the referral.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sneha Iyer on 2025-02-04</p><p>SIM Coimbatore Hospital / Arun Roy (Nuclear Medicine)</p><p>Thyroid uptake and scan review</p><p>Palpitations and suppressed TSH prompted review of an external thyroid study.</p><p>Uptake is diffuse and increased, with no dominant focal abnormality. The endocrine referral describes Graves disease.</p><p>Interpretation returned to endocrinology.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0fa26c05-8172-5718-8624-93befe72a92f",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "0fa26c05-8172-5718-8624-93befe72a92f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0053"
+          }
+        ],
+        "name": [
+          {
+            "text": "Arun Roy"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Arun Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:eda2df3b-7c31-5da8-8a73-271f85f5b644",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "eda2df3b-7c31-5da8-8a73-271f85f5b644",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000003"
+          }
+        ],
+        "name": "SIM Coimbatore Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Coimbatore Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0973"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip3/patients",
+            "value": "HIP3-P000973"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Iyer"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1987-04-07",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sneha Iyer</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2d54669e-e102-53b7-ad9a-240d84ad2137",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "2d54669e-e102-53b7-ad9a-240d84ad2137",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/encounters",
+            "value": "SIM-C0004861"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+          "display": "Sneha Iyer"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:0fa26c05-8172-5718-8624-93befe72a92f",
+              "display": "Arun Roy"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:eda2df3b-7c31-5da8-8a73-271f85f5b644",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "period": {
+          "start": "2025-02-04T10:00:00+05:30",
+          "end": "2025-02-04T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-02-04</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:01b4ccfc-a9ed-5423-b143-219e1f71272e",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "01b4ccfc-a9ed-5423-b143-219e1f71272e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "24-hour thyroid uptake"
+        },
+        "valueQuantity": {
+          "value": 54,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2d54669e-e102-53b7-ad9a-240d84ad2137",
+          "display": "Outpatient visit 2025-02-04"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0004861-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-02-04. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. 24-hour thyroid uptake 54 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bd8b9d5b-1cf9-540d-8e08-dfa0ee84aba9",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "bd8b9d5b-1cf9-540d-8e08-dfa0ee84aba9",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Uptake pattern"
+        },
+        "valueString": "Diffuse",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2d54669e-e102-53b7-ad9a-240d84ad2137",
+          "display": "Outpatient visit 2025-02-04"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0004861-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-02-04. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Uptake pattern Diffuse</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d8a608ea-280b-5152-a514-276d59f72bfe",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "d8a608ea-280b-5152-a514-276d59f72bfe",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Graves hyperthyroidism (active). Endocrine diagnosis supplied with the scan. Source referral. Recorded 2025-02-04. Reported event or status date 2025-01."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+          "display": "Sneha Iyer"
+        },
+        "recordedDate": "2025-02-04",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Graves hyperthyroidism"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0004861-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Graves hyperthyroidism (active). Endocrine diagnosis supplied with the scan.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ea9b252d-2e2e-53ab-a2ad-7c134bd8b807",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "ea9b252d-2e2e-53ab-a2ad-7c134bd8b807",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Allergy history (unknown). No allergy information on the referral. Source missing. Recorded 2025-02-04."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:e2fb987d-1080-5e6e-a154-a3e73d6a9df3",
+          "display": "Sneha Iyer"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-02-04",
+        "code": {
+          "text": "Allergy history"
+        },
+        "dataAbsentReason": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+              "code": "unknown",
+              "display": "Unknown"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0004861-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Allergy history (unknown). No allergy information on the referral.</div>"
+        }
+      }
+    }
+  ]
+}

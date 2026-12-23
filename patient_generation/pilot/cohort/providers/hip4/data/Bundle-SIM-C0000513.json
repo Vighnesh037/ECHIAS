@@ -1,0 +1,772 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000513",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-10-07T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0000513"
+  },
+  "type": "document",
+  "timestamp": "2025-10-07T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:5ae814df-8a2e-5854-9f7b-8ee7de96fccb",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "5ae814df-8a2e-5854-9f7b-8ee7de96fccb",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-10-07T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "135929f4-1138-53a6-9b04-e6f5dd188689"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:96f31f2d-1d78-53fd-bf5e-74228933664c",
+          "display": "Encounter"
+        },
+        "date": "2025-10-07T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+            "display": "Arun Nair"
+          }
+        ],
+        "title": "Post-radiotherapy assessment",
+        "custodian": {
+          "reference": "urn:uuid:9d20cd0a-bd90-5b50-b1c4-222854eedc67",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>First follow-up after treatment to cervical and mediastinal sites.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:5613a3ac-2dce-5200-93af-f15c563b2a13",
+                "display": "Blood pressure 112/72 mmHg"
+              },
+              {
+                "reference": "urn:uuid:18bf6c59-d801-5e72-ab40-50df800b8c03",
+                "display": "Pulse 86 bpm"
+              },
+              {
+                "reference": "urn:uuid:4f345a2a-7193-5889-9c28-5d81dbecb671",
+                "display": "SpO2 98 %"
+              },
+              {
+                "reference": "urn:uuid:261916f0-8e24-51b5-8de9-03772a4ab122",
+                "display": "Temperature 36.8 degC"
+              },
+              {
+                "reference": "urn:uuid:73c48e20-f771-529d-93e4-acd500fa6f34",
+                "display": "Fatigue score 4 /10"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 112/72 mmHg</p><p>Pulse 86 bpm</p><p>SpO2 98 %</p><p>Temperature 36.8 degC</p><p>Fatigue score 4 /10</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:b64794c0-358b-5883-8fe5-c0a9bc58d5f2",
+                "display": "Combination chemotherapy (completed). Course ended in July."
+              },
+              {
+                "reference": "urn:uuid:53aa4672-c830-59d6-a70a-58a9c2c89f67",
+                "display": "Involved-site radiotherapy (completed). Cervical and mediastinal fields."
+              },
+              {
+                "reference": "urn:uuid:187d7537-3ae2-5445-9ed8-d130bebca570",
+                "display": "Classical Hodgkin lymphoma (under surveillance). Post-treatment follow-up. No definitive cure statement."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Combination chemotherapy (completed). Course ended in July.</p><p>Involved-site radiotherapy (completed). Cervical and mediastinal fields.</p><p>Classical Hodgkin lymphoma (under surveillance). Post-treatment follow-up. No definitive cure statement.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sara Reddy on 2025-10-07</p><p>SIM Ernakulam Hospital / Arun Nair (Radiation Oncology)</p><p>Post-radiotherapy assessment</p><p>First follow-up after treatment to cervical and mediastinal sites.</p><p>Swallowing discomfort has settled. The outside summary records completed chemotherapy and subsequent involved-site radiation. Fatigue persists.</p><p>Shared follow-up with haematology is recorded.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0064"
+          }
+        ],
+        "name": [
+          {
+            "text": "Arun Nair"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Arun Nair</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9d20cd0a-bd90-5b50-b1c4-222854eedc67",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "9d20cd0a-bd90-5b50-b1c4-222854eedc67",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "592aa246-db04-57e2-ba11-f4acacf5452c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0103"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000103"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sara Reddy"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1994-09-16",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sara Reddy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:96f31f2d-1d78-53fd-bf5e-74228933664c",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "96f31f2d-1d78-53fd-bf5e-74228933664c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0000513"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+              "display": "Arun Nair"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:9d20cd0a-bd90-5b50-b1c4-222854eedc67",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2025-10-07T10:00:00+05:30",
+          "end": "2025-10-07T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-10-07</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5613a3ac-2dce-5200-93af-f15c563b2a13",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "5613a3ac-2dce-5200-93af-f15c563b2a13",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0000513-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 112,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0000513-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 72,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:96f31f2d-1d78-53fd-bf5e-74228933664c",
+          "display": "Outpatient visit 2025-10-07"
+        },
+        "effectiveDateTime": "2025-10-07",
+        "performer": [
+          {
+            "reference": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 112/72 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:18bf6c59-d801-5e72-ab40-50df800b8c03",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "18bf6c59-d801-5e72-ab40-50df800b8c03",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 86,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:96f31f2d-1d78-53fd-bf5e-74228933664c",
+          "display": "Outpatient visit 2025-10-07"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000513-O03"
+          }
+        ],
+        "effectiveDateTime": "2025-10-07",
+        "performer": [
+          {
+            "reference": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 86 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f345a2a-7193-5889-9c28-5d81dbecb671",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4f345a2a-7193-5889-9c28-5d81dbecb671",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 98,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:96f31f2d-1d78-53fd-bf5e-74228933664c",
+          "display": "Outpatient visit 2025-10-07"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000513-O04"
+          }
+        ],
+        "effectiveDateTime": "2025-10-07",
+        "performer": [
+          {
+            "reference": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 98 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:261916f0-8e24-51b5-8de9-03772a4ab122",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "261916f0-8e24-51b5-8de9-03772a4ab122",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.8,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:96f31f2d-1d78-53fd-bf5e-74228933664c",
+          "display": "Outpatient visit 2025-10-07"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000513-O05"
+          }
+        ],
+        "effectiveDateTime": "2025-10-07",
+        "performer": [
+          {
+            "reference": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+            "display": "Arun Nair"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.8 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:73c48e20-f771-529d-93e4-acd500fa6f34",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "73c48e20-f771-529d-93e4-acd500fa6f34",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Fatigue score out of ten"
+        },
+        "valueQuantity": {
+          "value": 4,
+          "unit": "/10"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:96f31f2d-1d78-53fd-bf5e-74228933664c",
+          "display": "Outpatient visit 2025-10-07"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000513-O06"
+          }
+        ],
+        "effectiveDateTime": "2025-10-07",
+        "performer": [
+          {
+            "reference": "urn:uuid:5cd5f0a8-ec61-57fe-9797-746a49503bd8",
+            "display": "Arun Nair"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Fatigue score 4 /10</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b64794c0-358b-5883-8fe5-c0a9bc58d5f2",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "b64794c0-358b-5883-8fe5-c0a9bc58d5f2",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Procedure"
+          ]
+        },
+        "note": [
+          {
+            "text": "Combination chemotherapy (completed). Course ended in July. Source outside summary. Recorded 2025-10-07. Reported event or status date 2025-07."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "status": "completed",
+        "performedDateTime": "2025-07",
+        "code": {
+          "text": "Combination chemotherapy"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000513-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Procedure: Combination chemotherapy (completed). Course ended in July.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:53aa4672-c830-59d6-a70a-58a9c2c89f67",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "53aa4672-c830-59d6-a70a-58a9c2c89f67",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Procedure"
+          ]
+        },
+        "note": [
+          {
+            "text": "Involved-site radiotherapy (completed). Cervical and mediastinal fields. Source outside summary. Recorded 2025-10-07. Reported event or status date 2025-09."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "status": "completed",
+        "performedDateTime": "2025-09",
+        "code": {
+          "text": "Involved-site radiotherapy"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000513-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Procedure: Involved-site radiotherapy (completed). Cervical and mediastinal fields.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:187d7537-3ae2-5445-9ed8-d130bebca570",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "187d7537-3ae2-5445-9ed8-d130bebca570",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Classical Hodgkin lymphoma (under surveillance). Post-treatment follow-up. No definitive cure statement. Source consult. Recorded 2025-10-07. Reported event or status date 2025-10."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:592aa246-db04-57e2-ba11-f4acacf5452c",
+          "display": "Sara Reddy"
+        },
+        "recordedDate": "2025-10-07",
+        "code": {
+          "text": "Classical Hodgkin lymphoma"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000513-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Classical Hodgkin lymphoma (under surveillance). Post-treatment follow-up. No definitive cure statement.</div>"
+        }
+      }
+    }
+  ]
+}

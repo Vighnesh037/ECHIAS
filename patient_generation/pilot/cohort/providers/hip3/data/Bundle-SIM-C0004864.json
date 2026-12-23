@@ -1,0 +1,422 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0004864",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-12-18T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip3/documents",
+    "value": "DOC-SIM-C0004864"
+  },
+  "type": "document",
+  "timestamp": "2025-12-18T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:7da3cf08-6a0c-528d-b59b-247bb56296c1",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "7da3cf08-6a0c-528d-b59b-247bb56296c1",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-12-18T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip3/compositions",
+          "value": "f3f54583-c2d2-545a-8625-b297196b9c99"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:cabe33a4-0549-51eb-b568-25c0afaf457b",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:abe352ee-7749-57d0-a441-6ee528732128",
+          "display": "Encounter"
+        },
+        "date": "2025-12-18T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:0da847ee-e301-5da5-a35d-40886ad147a7",
+            "display": "Arun Roy"
+          }
+        ],
+        "title": "Pre-treatment thyroid imaging review",
+        "custodian": {
+          "reference": "urn:uuid:9c47150c-362f-51d8-b588-32b08722cf82",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>The nuclear medicine service reviewed a repeat uptake study supplied for treatment planning.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:2c772a98-ca08-5457-b1e6-5e4c5eae6217",
+                "display": "Reviewed result. 24-hour thyroid uptake 49 %"
+              },
+              {
+                "reference": "urn:uuid:d43fad0e-dbcb-50e0-bfdf-01a9c90c5c1c",
+                "display": "Reviewed result. Uptake pattern Diffuse"
+              },
+              {
+                "reference": "urn:uuid:7356292f-7c91-5c69-ae7f-315913602f0a",
+                "display": "Radioiodine treatment (proposed). Under consideration by the treating team."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. 24-hour thyroid uptake 49 %</p><p>Reviewed result. Uptake pattern Diffuse</p><p>Radioiodine treatment (proposed). Under consideration by the treating team.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sneha Iyer on 2025-12-18</p><p>SIM Coimbatore Hospital / Arun Roy (Nuclear Medicine)</p><p>Pre-treatment thyroid imaging review</p><p>The nuclear medicine service reviewed a repeat uptake study supplied for treatment planning.</p><p>Persistent diffuse thyroid uptake is described. No focal defect is reported. The referral documents discussion of radioiodine, with no treatment yet recorded.</p><p>Planning assessment completed. A delivery record was not available on this date.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0da847ee-e301-5da5-a35d-40886ad147a7",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "0da847ee-e301-5da5-a35d-40886ad147a7",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0053"
+          }
+        ],
+        "name": [
+          {
+            "text": "Arun Roy"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Arun Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9c47150c-362f-51d8-b588-32b08722cf82",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "9c47150c-362f-51d8-b588-32b08722cf82",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000003"
+          }
+        ],
+        "name": "SIM Coimbatore Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Coimbatore Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cabe33a4-0549-51eb-b568-25c0afaf457b",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "cabe33a4-0549-51eb-b568-25c0afaf457b",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0973"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip3/patients",
+            "value": "HIP3-P000973"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Iyer"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1987-04-07",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sneha Iyer</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:abe352ee-7749-57d0-a441-6ee528732128",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "abe352ee-7749-57d0-a441-6ee528732128",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/encounters",
+            "value": "SIM-C0004864"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:cabe33a4-0549-51eb-b568-25c0afaf457b",
+          "display": "Sneha Iyer"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:0da847ee-e301-5da5-a35d-40886ad147a7",
+              "display": "Arun Roy"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:9c47150c-362f-51d8-b588-32b08722cf82",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "period": {
+          "start": "2025-12-18T10:00:00+05:30",
+          "end": "2025-12-18T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-12-18</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2c772a98-ca08-5457-b1e6-5e4c5eae6217",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2c772a98-ca08-5457-b1e6-5e4c5eae6217",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "24-hour thyroid uptake"
+        },
+        "valueQuantity": {
+          "value": 49,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:cabe33a4-0549-51eb-b568-25c0afaf457b",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:abe352ee-7749-57d0-a441-6ee528732128",
+          "display": "Outpatient visit 2025-12-18"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0004864-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-12-18. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. 24-hour thyroid uptake 49 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d43fad0e-dbcb-50e0-bfdf-01a9c90c5c1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d43fad0e-dbcb-50e0-bfdf-01a9c90c5c1c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Uptake pattern"
+        },
+        "valueString": "Diffuse",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:cabe33a4-0549-51eb-b568-25c0afaf457b",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:abe352ee-7749-57d0-a441-6ee528732128",
+          "display": "Outpatient visit 2025-12-18"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0004864-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-12-18. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Uptake pattern Diffuse</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7356292f-7c91-5c69-ae7f-315913602f0a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "7356292f-7c91-5c69-ae7f-315913602f0a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Radioiodine treatment (proposed). Under consideration by the treating team. Source referral. Recorded 2025-12-18. Reported event or status date 2025-12."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:cabe33a4-0549-51eb-b568-25c0afaf457b",
+          "display": "Sneha Iyer"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-12-18",
+        "code": {
+          "text": "Proposed procedure"
+        },
+        "valueString": "Radioiodine treatment (proposed). Under consideration by the treating team.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0004864-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Radioiodine treatment (proposed). Under consideration by the treating team.</div>"
+        }
+      }
+    }
+  ]
+}

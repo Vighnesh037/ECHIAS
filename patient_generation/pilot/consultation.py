@@ -2,7 +2,8 @@
 from xml.sax.saxutils import escape
 
 from patient_generation.consultation import Consultation, TERMINOLOGY, coding, identifier, snomed
-from .evidence import concept, history_fact, measurement_groups
+from .evidence import concept, history_fact
+from .measurements import measurement_groups
 
 ID_TYPES = "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code"
 SECTIONS = {
@@ -65,7 +66,7 @@ class RegistryConsultation(Consultation):
             if item["source"] == "visit":
                 group = "exam"
                 fields.update(effectiveDateTime=self.date, performer=[self.clinician])
-                if item["name"] in {"Pulse", "Systolic BP", "SpO2", "Temperature"}:
+                if item["name"] in {"Pulse", "Systolic BP", "SpO2", "Temperature", "Respiratory rate", "Weight"}:
                     fields["category"] = [concept(TERMINOLOGY + "observation-category", "vital-signs", "Vital Signs")]
             elif item["source"] in {"external_report", "reviewed_result"}:
                 group = "findings"

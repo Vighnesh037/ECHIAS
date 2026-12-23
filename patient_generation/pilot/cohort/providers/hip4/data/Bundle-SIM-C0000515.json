@@ -1,0 +1,813 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000515",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-07-01T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0000515"
+  },
+  "type": "document",
+  "timestamp": "2026-07-01T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:a6b86fdd-244e-5266-9b81-c487bd47123a",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "a6b86fdd-244e-5266-9b81-c487bd47123a",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-07-01T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "f8cd21df-a99d-54de-89a3-8a7d0004c2a5"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+          "display": "Encounter"
+        },
+        "date": "2026-07-01T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+            "display": "Pranav Shah"
+          }
+        ],
+        "title": "Recovery of exercise tolerance",
+        "custodian": {
+          "reference": "urn:uuid:bf0ec705-57e7-5a2b-8033-59714e4ee474",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>She wants to resume recreational cycling after treatment.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:4b0e5e8f-2e2c-5554-b690-134f61fa5741",
+                "display": "Blood pressure 114/70 mmHg"
+              },
+              {
+                "reference": "urn:uuid:a92eec5b-ba15-5ef8-be18-9b6864b5ed8f",
+                "display": "Pulse 80 bpm"
+              },
+              {
+                "reference": "urn:uuid:96517e3a-e84a-59f7-a3d9-1e476b029cdf",
+                "display": "SpO2 99 %"
+              },
+              {
+                "reference": "urn:uuid:1c8385ab-2381-50b9-80d7-d7c22f48592c",
+                "display": "Temperature 36.6 degC"
+              },
+              {
+                "reference": "urn:uuid:e60c1630-77ec-59d5-b9cb-b18040a4ca44",
+                "display": "Six-minute walk distance 485 m"
+              },
+              {
+                "reference": "urn:uuid:2ec5a949-86ee-529d-8aec-01ea2b333a89",
+                "display": "End-walk SpO2 97 %"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 114/70 mmHg</p><p>Pulse 80 bpm</p><p>SpO2 99 %</p><p>Temperature 36.6 degC</p><p>Six-minute walk distance 485 m</p><p>End-walk SpO2 97 %</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:4e15da42-bbed-5eaa-99c1-82edd13a610e",
+                "display": "Post-treatment fatigue (improving). Functional tolerance is improving."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Post-treatment fatigue (improving). Functional tolerance is improving.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:74fb4e88-0099-5485-ad3e-d9c679e4a513",
+                "display": "Venous access port (removed). Port removed during follow-up."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Venous access port (removed). Port removed during follow-up.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sara Reddy on 2026-07-01</p><p>SIM Ernakulam Hospital / Pranav Shah (Sports Medicine)</p><p>Recovery of exercise tolerance</p><p>She wants to resume recreational cycling after treatment.</p><p>She has resumed short walks without chest symptoms. The oncology letter records port removal and clearance for supervised rehabilitation.</p><p>Baseline endurance logged for comparison at rehabilitation follow-up.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0094"
+          }
+        ],
+        "name": [
+          {
+            "text": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Pranav Shah</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bf0ec705-57e7-5a2b-8033-59714e4ee474",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "bf0ec705-57e7-5a2b-8033-59714e4ee474",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0103"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000103"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sara Reddy"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1994-09-16",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sara Reddy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "2319e7f4-19a9-522e-a131-925ba7138ba5",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0000515"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+              "display": "Pranav Shah"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:bf0ec705-57e7-5a2b-8033-59714e4ee474",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2026-07-01T10:00:00+05:30",
+          "end": "2026-07-01T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2026-07-01</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4b0e5e8f-2e2c-5554-b690-134f61fa5741",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4b0e5e8f-2e2c-5554-b690-134f61fa5741",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0000515-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 114,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0000515-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 70,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+          "display": "Outpatient visit 2026-07-01"
+        },
+        "effectiveDateTime": "2026-07-01",
+        "performer": [
+          {
+            "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 114/70 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a92eec5b-ba15-5ef8-be18-9b6864b5ed8f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "a92eec5b-ba15-5ef8-be18-9b6864b5ed8f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 80,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+          "display": "Outpatient visit 2026-07-01"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000515-O03"
+          }
+        ],
+        "effectiveDateTime": "2026-07-01",
+        "performer": [
+          {
+            "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 80 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:96517e3a-e84a-59f7-a3d9-1e476b029cdf",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "96517e3a-e84a-59f7-a3d9-1e476b029cdf",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 99,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+          "display": "Outpatient visit 2026-07-01"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000515-O04"
+          }
+        ],
+        "effectiveDateTime": "2026-07-01",
+        "performer": [
+          {
+            "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 99 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1c8385ab-2381-50b9-80d7-d7c22f48592c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "1c8385ab-2381-50b9-80d7-d7c22f48592c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.6,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+          "display": "Outpatient visit 2026-07-01"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000515-O05"
+          }
+        ],
+        "effectiveDateTime": "2026-07-01",
+        "performer": [
+          {
+            "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.6 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e60c1630-77ec-59d5-b9cb-b18040a4ca44",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e60c1630-77ec-59d5-b9cb-b18040a4ca44",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Six-minute walk distance"
+        },
+        "valueQuantity": {
+          "value": 485,
+          "unit": "m",
+          "system": "http://unitsofmeasure.org",
+          "code": "m"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+          "display": "Outpatient visit 2026-07-01"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000515-O06"
+          }
+        ],
+        "effectiveDateTime": "2026-07-01",
+        "performer": [
+          {
+            "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+            "display": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Six-minute walk distance 485 m</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2ec5a949-86ee-529d-8aec-01ea2b333a89",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2ec5a949-86ee-529d-8aec-01ea2b333a89",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "End-walk SpO2"
+        },
+        "valueQuantity": {
+          "value": 97,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:2319e7f4-19a9-522e-a131-925ba7138ba5",
+          "display": "Outpatient visit 2026-07-01"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000515-O07"
+          }
+        ],
+        "effectiveDateTime": "2026-07-01",
+        "performer": [
+          {
+            "reference": "urn:uuid:2fb48ce3-a341-5b87-83c0-7690cef9f3de",
+            "display": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: End-walk SpO2 97 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:74fb4e88-0099-5485-ad3e-d9c679e4a513",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "74fb4e88-0099-5485-ad3e-d9c679e4a513",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Venous access port (removed). Port removed during follow-up. Source outside summary. Recorded 2026-07-01. Reported event or status date 2026-05-04."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "status": "final",
+        "effectiveDateTime": "2026-07-01",
+        "code": {
+          "text": "Device history"
+        },
+        "valueString": "Venous access port (removed). Port removed during follow-up.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000515-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Venous access port (removed). Port removed during follow-up.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4e15da42-bbed-5eaa-99c1-82edd13a610e",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "4e15da42-bbed-5eaa-99c1-82edd13a610e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Post-treatment fatigue (improving). Functional tolerance is improving. Source consult. Recorded 2026-07-01. Reported event or status date 2026-07."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:0efe7daa-bc34-5116-a494-1f36f6a14a9e",
+          "display": "Sara Reddy"
+        },
+        "recordedDate": "2026-07-01",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Post-treatment fatigue"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000515-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Post-treatment fatigue (improving). Functional tolerance is improving.</div>"
+        }
+      }
+    }
+  ]
+}

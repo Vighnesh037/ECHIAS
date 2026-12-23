@@ -1,0 +1,472 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000683",
+    "name": "Asha Khan",
+    "gender": "F",
+    "birth_date": "1942-02-27",
+    "home_district_code": "569",
+    "ABHANumber": "00-0000-0000-0683",
+    "preferredAbhaAddress": "echiastest000683@abdm"
+  },
+  "theme": "Exertional fatigue and iron deficiency",
+  "retrospective_summary": "A coronary stent, atrial fibrillation, anticoagulant use and kidney disease appear in separate records. Haemoglobin improves between the two laboratory reviews.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000683",
+        "synthetic_patient": "Asha Khan",
+        "dob": "1942-02-27",
+        "ABHANumber": "00-0000-0000-0683",
+        "visit_date": "2025-03-09",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0053",
+        "synthetic_doctor": "Arun Roy",
+        "qualification": "MD",
+        "specialty": "Nuclear Medicine",
+        "hprIdNumber": "00-1000-0000-0053",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0003411",
+        "local_patient_ref": "HIP3-P000683",
+        "planned_document_id": "DOC-SIM-C0003411",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0003411.json",
+        "preferredAbhaAddress": "echiastest000683@abdm"
+      },
+      "age_years": 83,
+      "visit_kind": "external_imaging_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Myocardial perfusion review",
+      "reason": "Reduced walking tolerance in a patient with a coronary stent and atrial fibrillation.",
+      "assessment": "The external perfusion study shows no reversible perfusion defect. The referral records a prior coronary intervention and oral anticoagulation.",
+      "follow_up_or_disposition": "The interpretation was returned to cardiology. The cause of fatigue remains open.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003411-O01",
+          "name": "Perfusion defect",
+          "value": "No reversible defect reported",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003411-F01",
+          "kind": "condition",
+          "label": "Coronary artery disease",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Percutaneous intervention in 2018.",
+          "event_date": "2018",
+          "recorded_on": "2025-03-09"
+        },
+        {
+          "fact_id": "SIM-C0003411-F02",
+          "kind": "device",
+          "label": "Coronary stent",
+          "status": "in_place",
+          "evidence": "outside_summary",
+          "detail": "Prior intervention to the left anterior descending artery.",
+          "event_date": "2018",
+          "recorded_on": "2025-03-09"
+        },
+        {
+          "fact_id": "SIM-C0003411-F03",
+          "kind": "condition",
+          "label": "Atrial fibrillation",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Long-term anticoagulation on the referral.",
+          "event_date": "2022",
+          "recorded_on": "2025-03-09"
+        },
+        {
+          "fact_id": "SIM-C0003411-F04",
+          "kind": "medication",
+          "label": "Apixaban",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Listed for atrial fibrillation. Last dose unknown.",
+          "event_date": "2022",
+          "recorded_on": "2025-03-09",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003411-F05",
+          "kind": "medication",
+          "label": "Atorvastatin",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Listed for secondary prevention.",
+          "event_date": null,
+          "recorded_on": "2025-03-09",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003411-F06",
+          "kind": "allergy",
+          "label": "Iodinated contrast",
+          "status": "reported",
+          "evidence": "patient_report",
+          "detail": "Hives following an angiogram. Specific agent unknown.",
+          "event_date": "2018",
+          "recorded_on": "2025-03-09"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000683",
+        "synthetic_patient": "Asha Khan",
+        "dob": "1942-02-27",
+        "ABHANumber": "00-0000-0000-0683",
+        "visit_date": "2025-06-13",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0043",
+        "synthetic_doctor": "Nikhil Khan",
+        "qualification": "MD",
+        "specialty": "Microbiology",
+        "hprIdNumber": "00-1000-0000-0043",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0003412",
+        "local_patient_ref": "HIP3-P000683",
+        "planned_document_id": "DOC-SIM-C0003412",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0003412.json",
+        "preferredAbhaAddress": "echiastest000683@abdm"
+      },
+      "age_years": 83,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Urinary symptom report",
+      "reason": "Review of a urine sample sent for new urinary frequency.",
+      "assessment": "The final report shows no significant bacterial growth. The referral mentions chronic kidney disease. A urinary infection was not established by this review.",
+      "follow_up_or_disposition": "The report was returned to the primary care service.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003412-O01",
+          "name": "Urine culture",
+          "value": "No significant growth",
+          "unit": null,
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003412-O02",
+          "name": "Urine nitrite",
+          "value": "Negative",
+          "unit": null,
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003412-F01",
+          "kind": "condition",
+          "label": "Chronic kidney disease G3b",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Previously documented in a renal clinic letter.",
+          "event_date": "2023",
+          "recorded_on": "2025-06-13"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000683",
+        "synthetic_patient": "Asha Khan",
+        "dob": "1942-02-27",
+        "ABHANumber": "00-0000-0000-0683",
+        "visit_date": "2025-08-30",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0014",
+        "synthetic_doctor": "Sneha Joshi",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0014",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0003413",
+        "local_patient_ref": "HIP4-P000683",
+        "planned_document_id": "DOC-SIM-C0003413",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0003413.json",
+        "preferredAbhaAddress": "echiastest000683@abdm"
+      },
+      "age_years": 83,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Anaemia and iron studies",
+      "reason": "Increasing fatigue prompted a blood count and iron studies.",
+      "assessment": "The external panel documents microcytic anaemia and low ferritin. The referral also lists apixaban. No source of blood loss is documented in this report.",
+      "follow_up_or_disposition": "Abnormal results were communicated for clinical evaluation.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003413-O01",
+          "name": "Haemoglobin",
+          "value": 9.6,
+          "unit": "g/dL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003413-O02",
+          "name": "MCV",
+          "value": 74,
+          "unit": "fL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003413-O03",
+          "name": "Ferritin",
+          "value": 8,
+          "unit": "ng/mL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003413-O04",
+          "name": "Creatinine",
+          "value": 1.32,
+          "unit": "mg/dL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003413-O05",
+          "name": "eGFR",
+          "value": 40,
+          "unit": "mL/min/1.73m2",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003413-F01",
+          "kind": "condition",
+          "label": "Iron deficiency anaemia",
+          "status": "active",
+          "evidence": "outside_report",
+          "detail": "Microcytosis with low ferritin.",
+          "event_date": "2025-08",
+          "recorded_on": "2025-08-30"
+        },
+        {
+          "fact_id": "SIM-C0003413-F02",
+          "kind": "medication",
+          "label": "Apixaban",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Also listed at the Ernakulam visit.",
+          "event_date": null,
+          "recorded_on": "2025-08-30",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003413-F03",
+          "kind": "blood_group",
+          "label": "ABO and RhD",
+          "status": "documented",
+          "evidence": "outside_report",
+          "detail": "O positive. Historical result only.",
+          "event_date": "2025-08-30",
+          "recorded_on": "2025-08-30",
+          "ABO": "O",
+          "RhD": "positive"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000683",
+        "synthetic_patient": "Asha Khan",
+        "dob": "1942-02-27",
+        "ABHANumber": "00-0000-0000-0683",
+        "visit_date": "2025-12-24",
+        "hospital_district": "Coimbatore",
+        "hip_id": "HIP3",
+        "doctor_id": "SIM-D0083",
+        "synthetic_doctor": "Rohan Roy",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0083",
+        "facility_id": "SIM-F003",
+        "facilityId": "IN0000000003",
+        "context_id": "SIM-C0003414",
+        "local_patient_ref": "HIP3-P000683",
+        "planned_document_id": "DOC-SIM-C0003414",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip3/data/Bundle-SIM-C0003414.json",
+        "preferredAbhaAddress": "echiastest000683@abdm"
+      },
+      "age_years": 83,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Repeat blood count and ferritin",
+      "reason": "The renal clinic submitted results after several months of oral iron.",
+      "assessment": "Both haemoglobin and ferritin have risen from the August results on the referral. A residual deficit remains under review.",
+      "follow_up_or_disposition": "Serial results returned to the renal clinic. The cause of the prior iron deficit is outside this record.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003414-O01",
+          "name": "Haemoglobin",
+          "value": 11.3,
+          "unit": "g/dL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003414-O02",
+          "name": "MCV",
+          "value": 81,
+          "unit": "fL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003414-O03",
+          "name": "Ferritin",
+          "value": 31,
+          "unit": "ng/mL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003414-O04",
+          "name": "Creatinine",
+          "value": 1.38,
+          "unit": "mg/dL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003414-O05",
+          "name": "eGFR",
+          "value": 38,
+          "unit": "mL/min/1.73m2",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003414-F01",
+          "kind": "medication",
+          "label": "Ferrous sulfate",
+          "status": "active",
+          "evidence": "outside_prescription",
+          "detail": "Listed on the supplied renal clinic record.",
+          "event_date": "2025-09",
+          "recorded_on": "2025-12-24",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003414-F02",
+          "kind": "condition",
+          "label": "Iron deficiency anaemia",
+          "status": "improving",
+          "evidence": "outside_report",
+          "detail": "Higher haemoglobin and ferritin on follow-up.",
+          "event_date": "2025-12",
+          "recorded_on": "2025-12-24"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000683",
+        "synthetic_patient": "Asha Khan",
+        "dob": "1942-02-27",
+        "ABHANumber": "00-0000-0000-0683",
+        "visit_date": "2026-04-27",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0044",
+        "synthetic_doctor": "Kiran Rao",
+        "qualification": "MD",
+        "specialty": "Physiology",
+        "hprIdNumber": "00-1000-0000-0044",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0003415",
+        "local_patient_ref": "HIP4-P000683",
+        "planned_document_id": "DOC-SIM-C0003415",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0003415.json",
+        "preferredAbhaAddress": "echiastest000683@abdm"
+      },
+      "age_years": 84,
+      "visit_kind": "external_function_test_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Residual exertional breathlessness",
+      "reason": "Persistent breathlessness on inclines despite improvement in fatigue.",
+      "assessment": "The supplied lung function report describes preserved airflow ratio. This result alone does not explain her symptoms. The current referral still lists apixaban.",
+      "follow_up_or_disposition": "The functional interpretation was sent to the referring medical team.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0003415-O01",
+          "name": "FEV1",
+          "value": 1.32,
+          "unit": "L",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003415-O02",
+          "name": "FVC",
+          "value": 1.68,
+          "unit": "L",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0003415-O03",
+          "name": "FEV1/FVC",
+          "value": 79,
+          "unit": "%",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0003415-F01",
+          "kind": "medication",
+          "label": "Apixaban",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Last recorded as active in April. Last dose remains unknown.",
+          "event_date": null,
+          "recorded_on": "2026-04-27",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0003415-F02",
+          "kind": "medication",
+          "label": "Ferrous sulfate",
+          "status": "completed",
+          "evidence": "referral",
+          "detail": "Course no longer on the current list.",
+          "event_date": "2026-02",
+          "recorded_on": "2026-04-27",
+          "dose": null,
+          "frequency": null
+        }
+      ]
+    }
+  ]
+}

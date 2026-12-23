@@ -1,0 +1,425 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000314",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-01-12T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip3/documents",
+    "value": "DOC-SIM-C0000314"
+  },
+  "type": "document",
+  "timestamp": "2026-01-12T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:b24230ec-1eb0-5f47-9ccc-9df0b5ff84b7",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "b24230ec-1eb0-5f47-9ccc-9df0b5ff84b7",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-01-12T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip3/compositions",
+          "value": "21b212b0-3c1d-5623-afe3-fb0214d62726"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:dc62f019-1405-56d4-b407-6b51fb534f0c",
+          "display": "Anil Thomas"
+        },
+        "encounter": {
+          "reference": "urn:uuid:f7b33fda-bd65-5c62-a6f2-6603399ccd16",
+          "display": "Encounter"
+        },
+        "date": "2026-01-12T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:73f03663-4e8a-53c8-862e-46c390952b95",
+            "display": "Rohan Roy"
+          }
+        ],
+        "title": "Renal follow-up results",
+        "custodian": {
+          "reference": "urn:uuid:31f9c7cc-87ef-59b5-9238-1fbf456edf8a",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>The paediatric follow-up requested urine protein and renal chemistry review.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:c083b614-587a-5005-93b6-37beb7f83cb3",
+                "display": "Reviewed result. Creatinine 0.67 mg/dL"
+              },
+              {
+                "reference": "urn:uuid:2e36c30d-017b-50e6-a11d-40dbf0b962d3",
+                "display": "Reviewed result. Urine protein Negative"
+              },
+              {
+                "reference": "urn:uuid:5edbda56-8a06-5ed2-b8fa-bece0f55a4b5",
+                "display": "Reviewed result. Urine blood Negative"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Creatinine 0.67 mg/dL</p><p>Reviewed result. Urine protein Negative</p><p>Reviewed result. Urine blood Negative</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Anil Thomas on 2026-01-12</p><p>SIM Coimbatore Hospital / Rohan Roy (Pathology)</p><p>Renal follow-up results</p><p>The paediatric follow-up requested urine protein and renal chemistry review.</p><p>The current sample has no dipstick blood or protein. Serum creatinine is reported with the outpatient panel.</p><p>Results released to the referring clinic. No new diagnosis recorded.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:73f03663-4e8a-53c8-862e-46c390952b95",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "73f03663-4e8a-53c8-862e-46c390952b95",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0083"
+          }
+        ],
+        "name": [
+          {
+            "text": "Rohan Roy"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Rohan Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:31f9c7cc-87ef-59b5-9238-1fbf456edf8a",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "31f9c7cc-87ef-59b5-9238-1fbf456edf8a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000003"
+          }
+        ],
+        "name": "SIM Coimbatore Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Coimbatore Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dc62f019-1405-56d4-b407-6b51fb534f0c",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "dc62f019-1405-56d4-b407-6b51fb534f0c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0063"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip3/patients",
+            "value": "HIP3-P000063"
+          }
+        ],
+        "name": [
+          {
+            "text": "Anil Thomas"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "2011-06-05",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Anil Thomas</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f7b33fda-bd65-5c62-a6f2-6603399ccd16",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "f7b33fda-bd65-5c62-a6f2-6603399ccd16",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/encounters",
+            "value": "SIM-C0000314"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:dc62f019-1405-56d4-b407-6b51fb534f0c",
+          "display": "Anil Thomas"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:73f03663-4e8a-53c8-862e-46c390952b95",
+              "display": "Rohan Roy"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:31f9c7cc-87ef-59b5-9238-1fbf456edf8a",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "period": {
+          "start": "2026-01-12T10:00:00+05:30",
+          "end": "2026-01-12T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2026-01-12</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c083b614-587a-5005-93b6-37beb7f83cb3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "c083b614-587a-5005-93b6-37beb7f83cb3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Creatinine"
+        },
+        "valueQuantity": {
+          "value": 0.67,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:dc62f019-1405-56d4-b407-6b51fb534f0c",
+          "display": "Anil Thomas"
+        },
+        "encounter": {
+          "reference": "urn:uuid:f7b33fda-bd65-5c62-a6f2-6603399ccd16",
+          "display": "Outpatient visit 2026-01-12"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000314-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2026-01-12. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Creatinine 0.67 mg/dL</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2e36c30d-017b-50e6-a11d-40dbf0b962d3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2e36c30d-017b-50e6-a11d-40dbf0b962d3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Urine protein"
+        },
+        "valueString": "Negative",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:dc62f019-1405-56d4-b407-6b51fb534f0c",
+          "display": "Anil Thomas"
+        },
+        "encounter": {
+          "reference": "urn:uuid:f7b33fda-bd65-5c62-a6f2-6603399ccd16",
+          "display": "Outpatient visit 2026-01-12"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000314-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2026-01-12. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Urine protein Negative</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5edbda56-8a06-5ed2-b8fa-bece0f55a4b5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "5edbda56-8a06-5ed2-b8fa-bece0f55a4b5",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Urine blood"
+        },
+        "valueString": "Negative",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:dc62f019-1405-56d4-b407-6b51fb534f0c",
+          "display": "Anil Thomas"
+        },
+        "encounter": {
+          "reference": "urn:uuid:f7b33fda-bd65-5c62-a6f2-6603399ccd16",
+          "display": "Outpatient visit 2026-01-12"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000314-O03"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2026-01-12. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Urine blood Negative</div>"
+        }
+      }
+    }
+  ]
+}

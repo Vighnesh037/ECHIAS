@@ -1,4 +1,4 @@
-"""Map only the evidence supplied for V3 patient SIM-P000114 to R4 resources."""
+"""Map the V3 history updates to evidence recorded at each outpatient visit."""
 from patient_generation.consultation import TERMINOLOGY, coding, snomed
 
 CONDITIONS = {
@@ -7,25 +7,34 @@ CONDITIONS = {
     "Type 2 diabetes": ("44054006", "Type 2 diabetes mellitus"),
     "Left knee osteoarthritis": ("239873007", "Osteoarthritis of knee"),
 }
+CONDITION_STATUS = {
+    "active": "active", "improving": "active", "worsening": "active", "provisional": "active",
+    "resolved": "resolved", "in_remission": "remission", "biochemical_recurrence": "recurrence",
+    # The supplied status alone does not establish whether disease is still present.
+    "treated": None, "under_surveillance": None,
+}
 MEDICINES = {
     "Amlodipine": ("386864001", "Amlodipine (substance)"),
     "Metformin": ("372567009", "Metformin (substance)"),
     "Losartan": ("373567002", "Losartan (substance)"),
     "Budesonide/formoterol": ("413717007", "Product containing budesonide and formoterol (medicinal product)"),
+    "Cefixime": ("387536009", "Cefixime (substance)"),
+    "Co-trimoxazole": ("398731002", "Product containing sulfamethoxazole and trimethoprim (medicinal product)"),
+    "Telmisartan": ("387069000", "Telmisartan (substance)"),
+    "Nitrofurantoin": ("373543005", "Nitrofurantoin (substance)"),
+    "Apixaban": ("698090000", "Apixaban (substance)"),
+    "Atorvastatin": ("373444002", "Atorvastatin (substance)"),
+    "Ferrous sulfate": ("387402000", "Ferrous sulfate (substance)"),
+    "Letrozole": ("386911004", "Letrozole (substance)"),
+    "Anastrozole": ("386910003", "Anastrozole (substance)"),
+    "Tiotropium": ("409169006", "Tiotropium (substance)"),
+    "Prednisolone": ("116601002", "Prednisolone (substance)"),
+    "Carbimazole": ("395831005", "Carbimazole (substance)"),
+    "Levothyroxine": ("710809001", "Levothyroxine (substance)"),
 }
-MEASUREMENTS = {
-    # LOINC, label, source unit, UCUM code. Keep text when the source lacks a precise test method.
-    "Pulse": ("8867-4", "Heart rate", "bpm", "/min"),
-    "SpO2": ("2708-6", "Oxygen saturation in Arterial blood", "%", "%"),
-    "Temperature": ("8310-5", "Body temperature", "degC", "Cel"),
-    "Systolic BP": ("8480-6", "Systolic blood pressure", "mmHg", "mm[Hg]"),
-    "Diastolic BP": ("8462-4", "Diastolic blood pressure", "mmHg", "mm[Hg]"),
-    "Pre-bronchodilator FEV1": ("20157-4", "FEV1 --pre bronchodilation", "L", "L"),
-    "Post-bronchodilator FEV1": ("20155-8", "FEV1 --post bronchodilation", "L", "L"),
-    "Pre-bronchodilator FVC": ("19877-0", "Forced vital capacity [Volume] Respiratory system --pre bronchodilation", "L", "L"),
-    "HbA1c": ("4548-4", "Hemoglobin A1c/Hemoglobin.total in Blood", "%", "%"),
-    "Left knee flexion": (None, "Left knee flexion", "deg", "deg"),
-    "Pain on stairs": (None, "Pain on stairs out of ten", "/10", None),
+ALLERGENS = {
+    "Diclofenac": ("7034005", "Diclofenac (substance)"),
+    "Co-trimoxazole": MEDICINES["Co-trimoxazole"],
 }
 
 
@@ -33,37 +42,8 @@ def concept(system, code, display):
     return {"coding": [coding(system, code, display)]}
 
 
-def measured_value(item):
-    name = item["name"].removeprefix("Report ")
-    name = name[:1].upper() + name[1:]
-    code, display, unit, ucum = MEASUREMENTS[name]
-    if item["unit"] != unit:
-        raise ValueError(f"Wrong unit for {item['observation_id']}")
-    label = concept("http://loinc.org", code, display) if code else {"text": display}
-    value = {"value": item["value"], "unit": unit}
-    if ucum:
-        value.update(system="http://unitsofmeasure.org", code=ucum)
-    return {"code": label, "valueQuantity": value}
-
-
-def measurement_groups(items):
-    """Blood pressure is one panel. Retain both source IDs on its components."""
-    readings = [i for i in items if i["name"] in ("Systolic BP", "Diastolic BP")]
-    pressure = {i["name"]: i for i in readings}
-    if readings and (len(pressure) != 2 or len(readings) != 2 or any(i["source"] != "visit" for i in readings)):
-        raise ValueError("Expected a pair of visit blood pressure measurements")
-    for item in items:
-        if item["name"] == "Diastolic BP":
-            continue
-        if item["name"] == "Systolic BP":
-            parts = [item, pressure["Diastolic BP"]]
-            label = f"Blood pressure {item['value']}/{parts[1]['value']} mmHg"
-            values = {"code": concept("http://loinc.org", "85354-9", "Blood pressure panel with all children optional"),
-                      "component": [dict(id=p["observation_id"], **measured_value(p)) for p in parts]}
-        else:
-            label = f"{item['name']} {item['value']} {item['unit']}"
-            values = measured_value(item)
-        yield item, label, values
+def labelled(label, codes):
+    return dict(snomed(*codes[label]), text=label) if label in codes else {"text": label}
 
 
 def history_fact(fact, patient):
@@ -77,33 +57,75 @@ def history_fact(fact, patient):
     if event:
         source += f" Reported event or status date {event}."
     fields = {"note": [{"text": f"{detail} {source}"}]}
-    if kind == "condition" and status in {"active", "improving"}:
-        fields.update(subject=patient, recordedDate=recorded,
-                      clinicalStatus=concept(TERMINOLOGY + "condition-clinical", "active", "Active"),
-                      code=dict(snomed(*CONDITIONS[label]), text=label))
+    if kind == "condition" and status in CONDITION_STATUS:
+        fields.update(subject=patient, recordedDate=recorded)
+        if state := CONDITION_STATUS[status]:
+            fields["clinicalStatus"] = concept(TERMINOLOGY + "condition-clinical", state, state.capitalize())
+        if status == "provisional":
+            fields["verificationStatus"] = concept(TERMINOLOGY + "condition-ver-status", status, "Provisional")
+        fields["code"] = labelled(label, CONDITIONS)
         if label == "Left knee osteoarthritis":
             fields["bodySite"] = [{"text": "Left knee"}]
         return "history", "Condition", detail, fields
-    if kind == "medication" and status in {"active", "stopped"}:
+    if kind == "medication" and status in {"active", "stopped", "completed"}:
         fields.update(subject=patient, status=status, dateAsserted=recorded,
                       medicationCodeableConcept=dict(snomed(*MEDICINES[label]), text=label))
         if event:
-            fields["effectivePeriod"] = {"end" if status == "stopped" else "start": event}
+            fields["effectivePeriod"] = {"start" if status == "active" else "end": event}
         return "medications", "MedicationStatement", detail, fields
-    if (kind, label, status) == ("allergy", "Diclofenac", "reported"):
-        fields.update(patient=patient, asserter=patient, recordedDate=recorded, category=["medication"],
+    if kind == "allergy" and status in {"reported", "suspected"}:
+        fields["patient"] = patient
+        if fact["evidence"] == "patient_report":
+            fields["asserter"] = patient
+        if "hives" in fact["detail"].lower():
+            reaction = snomed("126485001", "Urticaria")
+        elif "rash" in fact["detail"].lower():
+            reaction = {"text": "Rash"}
+        else:
+            raise ValueError(f"Unmapped reaction for {fact['fact_id']}")
+        fields.update(recordedDate=recorded, category=["environment" if label == "Latex" else "medication"],
                       clinicalStatus=concept(TERMINOLOGY + "allergyintolerance-clinical", "active", "Active"),
                       verificationStatus=concept(TERMINOLOGY + "allergyintolerance-verification", "unconfirmed", "Unconfirmed"),
-                      code=dict(snomed("7034005", "Diclofenac (substance)"), text=label),
-                      reaction=[{"manifestation": [snomed("126485001", "Urticaria")], "onset": event}])
+                      code=labelled(label, ALLERGENS), reaction=[{"manifestation": [reaction], "onset": event}])
         return "allergies", "AllergyIntolerance", detail, fields
-    if kind == "procedure" and status == "completed":
-        fields.update(subject=patient, status=status, performedDateTime=event, code={"text": label})
+    if kind == "procedure" and status in {"completed", "ongoing"}:
+        fields.update(subject=patient, status="in-progress" if status == "ongoing" else status,
+                      performedDateTime=event, code={"text": label})
         return "history", "Procedure", detail, fields
-    if (kind, status) in {("device", "in_place"), ("adverse_effect", "suspected")}:
-        # Reported implant history and a suspected side effect are findings, not new orders or allergies.
-        title = "Reported implant" if kind == "device" else "Suspected adverse effect"
-        fields.update(subject=patient, status="final", performer=[patient], effectiveDateTime=recorded,
-                      code={"text": title}, valueString=detail)
-        return "findings", "Observation", detail, fields
-    raise ValueError(f"Unmapped clinical fact {fact['fact_id']}")
+    fields.update(subject=patient, status="final")
+    if fact["evidence"] == "patient_report":
+        fields["performer"] = [patient]
+    fields["effectiveDateTime"] = recorded
+    fields.update(history_observation(fact, detail))
+    if "effectivePeriod" in fields:
+        del fields["effectiveDateTime"]
+    return "findings", "Observation", detail, fields
+
+
+def history_observation(fact, detail):
+    """Document historical findings and discussions without ordering treatment."""
+    kind, status, event = fact["kind"], fact["status"], fact["event_date"]
+    if kind in {"allergy_history", "medication_history"} and status in {"unknown", "none_reported"}:
+        code = {"text": fact["label"]}
+        if status == "unknown":
+            return {"code": code, "dataAbsentReason": concept(TERMINOLOGY + "data-absent-reason", "unknown", "Unknown")}
+        return {"code": code, "valueString": detail}
+    if kind == "admission" and status == "discharged":
+        return {"code": {"text": "Previous hospital admission"}, "valueString": detail,
+                "effectivePeriod": {"start": event, "end": fact["discharge_date"]}}
+    if kind == "blood_group" and status == "documented":
+        return {"code": {"text": "Historical ABO and RhD"}, "effectiveDateTime": event,
+                "valueString": f"{fact['ABO']} {fact['RhD']}"}
+    if kind == "immunization" and status == "recorded":
+        return {"code": {"text": "Immunization history"}, "effectiveDateTime": event, "valueString": detail}
+    if kind == "device" and status in {"in_place", "removed", "in_use", "discontinued"}:
+        title = "Reported implant" if status == "in_place" else "Device history"
+    elif kind == "adverse_effect" and status == "suspected":
+        title = "Suspected adverse effect"
+    elif kind == "procedure" and status == "proposed":
+        title = "Proposed procedure"
+    elif kind == "social_history" and status == "former":
+        title = "Smoking history"
+    else:
+        raise ValueError(f"Unmapped clinical fact {fact['fact_id']}")
+    return {"code": {"text": title}, "valueString": detail}

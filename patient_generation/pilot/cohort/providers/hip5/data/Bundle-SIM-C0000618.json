@@ -1,0 +1,846 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000618",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-09-27T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip5/documents",
+    "value": "DOC-SIM-C0000618"
+  },
+  "type": "document",
+  "timestamp": "2025-09-27T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:5f40fdcf-0b6a-54c6-a9c9-dabaa7256e2e",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "5f40fdcf-0b6a-54c6-a9c9-dabaa7256e2e",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-09-27T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip5/compositions",
+          "value": "948fe15c-d7be-5c5b-8c9b-944443463ee6"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+          "display": "Encounter"
+        },
+        "date": "2025-09-27T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "title": "Restricted right shoulder elevation",
+        "custodian": {
+          "reference": "urn:uuid:0daf1cc1-6a76-5369-b0d0-efe0f88c4dff",
+          "display": "SIM Chennai Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Persistent weakness interferes with reaching shelves at work.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:cc8ac091-617b-51bb-b84f-ad4846aa0166",
+                "display": "Blood pressure 126/78 mmHg"
+              },
+              {
+                "reference": "urn:uuid:25fe9e5c-923e-53d7-aab7-8bc7253e991d",
+                "display": "Pulse 80 bpm"
+              },
+              {
+                "reference": "urn:uuid:dba71dea-56d0-5772-be87-9e0e950c7348",
+                "display": "SpO2 98 %"
+              },
+              {
+                "reference": "urn:uuid:3da2ec20-3a4c-56ef-9957-6278925ad1ce",
+                "display": "Temperature 36.8 degC"
+              },
+              {
+                "reference": "urn:uuid:35c29ba1-5294-5648-887d-85f00fcd6af9",
+                "display": "Active right shoulder abduction 82 deg"
+              },
+              {
+                "reference": "urn:uuid:2f310102-227d-5596-95d0-307919c1d1ea",
+                "display": "Passive right shoulder abduction 150 deg"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 126/78 mmHg</p><p>Pulse 80 bpm</p><p>SpO2 98 %</p><p>Temperature 36.8 degC</p><p>Active right shoulder abduction 82 deg</p><p>Passive right shoulder abduction 150 deg</p></div>"
+            }
+          },
+          {
+            "title": "Allergies",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "722446000",
+                  "display": "Allergy record"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:7dcc65cb-a988-5358-94ca-badd5a636ba3",
+                "display": "Chlorhexidine (suspected). Localised rash at the skin preparation site. Unconfirmed."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Chlorhexidine (suspected). Localised rash at the skin preparation site. Unconfirmed.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:967d86b3-193d-58cb-b303-cd7639cef8b6",
+                "display": "Right shoulder dysfunction (active). Scapular weakness following neck surgery."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Right shoulder dysfunction (active). Scapular weakness following neck surgery.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Ajay Singh on 2025-09-27</p><p>SIM Chennai Hospital / Aditi Pillai (Orthopedics)</p><p>Restricted right shoulder elevation</p><p>Persistent weakness interferes with reaching shelves at work.</p><p>Active elevation is more limited than passive movement. Scapular asymmetry is evident. The surgical discharge letter documents a right neck dissection.</p><p>The orthopaedic service documented shoulder rehabilitation and functional reassessment.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0075"
+          }
+        ],
+        "name": [
+          {
+            "text": "Aditi Pillai"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Aditi Pillai</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0daf1cc1-6a76-5369-b0d0-efe0f88c4dff",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "0daf1cc1-6a76-5369-b0d0-efe0f88c4dff",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000005"
+          }
+        ],
+        "name": "SIM Chennai Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Chennai Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0124"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip5/patients",
+            "value": "HIP5-P000124"
+          }
+        ],
+        "name": [
+          {
+            "text": "Ajay Singh"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-10-25",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Ajay Singh</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "e572522c-caca-5b8e-8b31-c6c52a37872e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/encounters",
+            "value": "SIM-C0000618"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+              "display": "Aditi Pillai"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:0daf1cc1-6a76-5369-b0d0-efe0f88c4dff",
+          "display": "SIM Chennai Hospital"
+        },
+        "period": {
+          "start": "2025-09-27T10:00:00+05:30",
+          "end": "2025-09-27T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-09-27</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cc8ac091-617b-51bb-b84f-ad4846aa0166",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "cc8ac091-617b-51bb-b84f-ad4846aa0166",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0000618-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 126,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0000618-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 78,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+          "display": "Outpatient visit 2025-09-27"
+        },
+        "effectiveDateTime": "2025-09-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 126/78 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:25fe9e5c-923e-53d7-aab7-8bc7253e991d",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "25fe9e5c-923e-53d7-aab7-8bc7253e991d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 80,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+          "display": "Outpatient visit 2025-09-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000618-O03"
+          }
+        ],
+        "effectiveDateTime": "2025-09-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 80 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dba71dea-56d0-5772-be87-9e0e950c7348",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dba71dea-56d0-5772-be87-9e0e950c7348",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 98,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+          "display": "Outpatient visit 2025-09-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000618-O04"
+          }
+        ],
+        "effectiveDateTime": "2025-09-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 98 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3da2ec20-3a4c-56ef-9957-6278925ad1ce",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3da2ec20-3a4c-56ef-9957-6278925ad1ce",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.8,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+          "display": "Outpatient visit 2025-09-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000618-O05"
+          }
+        ],
+        "effectiveDateTime": "2025-09-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.8 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:35c29ba1-5294-5648-887d-85f00fcd6af9",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "35c29ba1-5294-5648-887d-85f00fcd6af9",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Active right shoulder abduction"
+        },
+        "valueQuantity": {
+          "value": 82,
+          "unit": "deg",
+          "system": "http://unitsofmeasure.org",
+          "code": "deg"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+          "display": "Outpatient visit 2025-09-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000618-O06"
+          }
+        ],
+        "effectiveDateTime": "2025-09-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Active right shoulder abduction 82 deg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2f310102-227d-5596-95d0-307919c1d1ea",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2f310102-227d-5596-95d0-307919c1d1ea",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Passive right shoulder abduction"
+        },
+        "valueQuantity": {
+          "value": 150,
+          "unit": "deg",
+          "system": "http://unitsofmeasure.org",
+          "code": "deg"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:e572522c-caca-5b8e-8b31-c6c52a37872e",
+          "display": "Outpatient visit 2025-09-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000618-O07"
+          }
+        ],
+        "effectiveDateTime": "2025-09-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:d9bc02aa-60d4-5031-9ad6-96a144ef9bcd",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Passive right shoulder abduction 150 deg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:967d86b3-193d-58cb-b303-cd7639cef8b6",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "967d86b3-193d-58cb-b303-cd7639cef8b6",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Right shoulder dysfunction (active). Scapular weakness following neck surgery. Source consult. Recorded 2025-09-27. Reported event or status date 2025-02."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "recordedDate": "2025-09-27",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Right shoulder dysfunction"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0000618-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Right shoulder dysfunction (active). Scapular weakness following neck surgery.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7dcc65cb-a988-5358-94ca-badd5a636ba3",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "7dcc65cb-a988-5358-94ca-badd5a636ba3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/AllergyIntolerance"
+          ]
+        },
+        "note": [
+          {
+            "text": "Chlorhexidine (suspected). Localised rash at the skin preparation site. Unconfirmed. Source patient report. Recorded 2025-09-27. Reported event or status date 2025-02."
+          }
+        ],
+        "patient": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "asserter": {
+          "reference": "urn:uuid:f6fd1f83-0a99-5927-866e-9fbade1f7c87",
+          "display": "Ajay Singh"
+        },
+        "recordedDate": "2025-09-27",
+        "category": [
+          "medication"
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Chlorhexidine"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Rash"
+              }
+            ],
+            "onset": "2025-02"
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0000618-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC AllergyIntolerance: Chlorhexidine (suspected). Localised rash at the skin preparation site. Unconfirmed.</div>"
+        }
+      }
+    }
+  ]
+}

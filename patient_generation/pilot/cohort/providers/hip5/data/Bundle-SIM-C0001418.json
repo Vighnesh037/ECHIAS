@@ -1,0 +1,772 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0001418",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-11-24T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip5/documents",
+    "value": "DOC-SIM-C0001418"
+  },
+  "type": "document",
+  "timestamp": "2025-11-24T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:9215eae5-3f99-52f3-9854-c3284724d576",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "9215eae5-3f99-52f3-9854-c3284724d576",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-11-24T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip5/compositions",
+          "value": "50ff52df-957f-57c4-825f-6d15c0c2388a"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:fec99e44-d215-5942-9ccb-079f99d64b46",
+          "display": "Encounter"
+        },
+        "date": "2025-11-24T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:e111e7e1-e698-5103-bf10-039a67620cf0",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "title": "Cough following a respiratory illness",
+        "custodian": {
+          "reference": "urn:uuid:30f577e6-e074-5782-af61-ee4642d7aecf",
+          "display": "SIM Chennai Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Dry cough for three weeks after an upper respiratory illness.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:a54c5a5c-7125-5064-ae47-7983dd4bafa0",
+                "display": "Blood pressure 130/76 mmHg"
+              },
+              {
+                "reference": "urn:uuid:219f0979-89c0-51cb-803f-16921605a54f",
+                "display": "Pulse 78 bpm"
+              },
+              {
+                "reference": "urn:uuid:7a6aabf1-ec48-5504-b824-d1295d2c8bf1",
+                "display": "SpO2 98 %"
+              },
+              {
+                "reference": "urn:uuid:83ffc24f-3a03-5271-a6c0-ac5b0e04edff",
+                "display": "Temperature 36.7 degC"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 130/76 mmHg</p><p>Pulse 78 bpm</p><p>SpO2 98 %</p><p>Temperature 36.7 degC</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:9af63662-813f-523f-9f74-9345c7566f5f",
+                "display": "Post-infectious cough (provisional). Working impression pending resolution."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Post-infectious cough (provisional). Working impression pending resolution.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:3359dbbc-b7b5-5f57-b81b-23ebce80d67c",
+                "display": "Reviewed result. Report chest film No focal opacity"
+              },
+              {
+                "reference": "urn:uuid:b01b1b9e-a1a9-5d66-9a18-fa808e04cd63",
+                "display": "Regular medicines (unknown). The receiving clinic has no current list."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Report chest film No focal opacity</p><p>Regular medicines (unknown). The receiving clinic has no current list.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Meera Khan on 2025-11-24</p><p>SIM Chennai Hospital / Sameer Kumar (Respiratory Medicine)</p><p>Cough following a respiratory illness</p><p>Dry cough for three weeks after an upper respiratory illness.</p><p>No wheeze at rest. The referral includes a chest film report with no focal opacity. No chronic respiratory diagnosis is established.</p><p>The clinic recorded a symptom review plan. Earlier medication records were not supplied.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e111e7e1-e698-5103-bf10-039a67620cf0",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "e111e7e1-e698-5103-bf10-039a67620cf0",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0015"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sameer Kumar"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Sameer Kumar</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:30f577e6-e074-5782-af61-ee4642d7aecf",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "30f577e6-e074-5782-af61-ee4642d7aecf",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000005"
+          }
+        ],
+        "name": "SIM Chennai Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Chennai Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "26661e09-e124-54e9-b5fc-88038e057f74",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0284"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip5/patients",
+            "value": "HIP5-P000284"
+          }
+        ],
+        "name": [
+          {
+            "text": "Meera Khan"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1953-06-04",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Meera Khan</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fec99e44-d215-5942-9ccb-079f99d64b46",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "fec99e44-d215-5942-9ccb-079f99d64b46",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/encounters",
+            "value": "SIM-C0001418"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:e111e7e1-e698-5103-bf10-039a67620cf0",
+              "display": "Sameer Kumar"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:30f577e6-e074-5782-af61-ee4642d7aecf",
+          "display": "SIM Chennai Hospital"
+        },
+        "period": {
+          "start": "2025-11-24T10:00:00+05:30",
+          "end": "2025-11-24T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-11-24</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a54c5a5c-7125-5064-ae47-7983dd4bafa0",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "a54c5a5c-7125-5064-ae47-7983dd4bafa0",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0001418-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 130,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0001418-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 76,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:fec99e44-d215-5942-9ccb-079f99d64b46",
+          "display": "Outpatient visit 2025-11-24"
+        },
+        "effectiveDateTime": "2025-11-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:e111e7e1-e698-5103-bf10-039a67620cf0",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 130/76 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:219f0979-89c0-51cb-803f-16921605a54f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "219f0979-89c0-51cb-803f-16921605a54f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 78,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:fec99e44-d215-5942-9ccb-079f99d64b46",
+          "display": "Outpatient visit 2025-11-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0001418-O03"
+          }
+        ],
+        "effectiveDateTime": "2025-11-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:e111e7e1-e698-5103-bf10-039a67620cf0",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 78 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7a6aabf1-ec48-5504-b824-d1295d2c8bf1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "7a6aabf1-ec48-5504-b824-d1295d2c8bf1",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 98,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:fec99e44-d215-5942-9ccb-079f99d64b46",
+          "display": "Outpatient visit 2025-11-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0001418-O04"
+          }
+        ],
+        "effectiveDateTime": "2025-11-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:e111e7e1-e698-5103-bf10-039a67620cf0",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 98 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:83ffc24f-3a03-5271-a6c0-ac5b0e04edff",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "83ffc24f-3a03-5271-a6c0-ac5b0e04edff",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.7,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:fec99e44-d215-5942-9ccb-079f99d64b46",
+          "display": "Outpatient visit 2025-11-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0001418-O05"
+          }
+        ],
+        "effectiveDateTime": "2025-11-24",
+        "performer": [
+          {
+            "reference": "urn:uuid:e111e7e1-e698-5103-bf10-039a67620cf0",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.7 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3359dbbc-b7b5-5f57-b81b-23ebce80d67c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3359dbbc-b7b5-5f57-b81b-23ebce80d67c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Chest film"
+        },
+        "valueString": "No focal opacity",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:fec99e44-d215-5942-9ccb-079f99d64b46",
+          "display": "Outpatient visit 2025-11-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0001418-O06"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-11-24. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Report chest film No focal opacity</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9af63662-813f-523f-9f74-9345c7566f5f",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "9af63662-813f-523f-9f74-9345c7566f5f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Post-infectious cough (provisional). Working impression pending resolution. Source consult. Recorded 2025-11-24. Reported event or status date 2025-11."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "recordedDate": "2025-11-24",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "provisional",
+              "display": "Provisional"
+            }
+          ]
+        },
+        "code": {
+          "text": "Post-infectious cough"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0001418-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Post-infectious cough (provisional). Working impression pending resolution.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b01b1b9e-a1a9-5d66-9a18-fa808e04cd63",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "b01b1b9e-a1a9-5d66-9a18-fa808e04cd63",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Regular medicines (unknown). The receiving clinic has no current list. Source missing. Recorded 2025-11-24."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:26661e09-e124-54e9-b5fc-88038e057f74",
+          "display": "Meera Khan"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-11-24",
+        "code": {
+          "text": "Regular medicines"
+        },
+        "dataAbsentReason": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+              "code": "unknown",
+              "display": "Unknown"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0001418-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Regular medicines (unknown). The receiving clinic has no current list.</div>"
+        }
+      }
+    }
+  ]
+}

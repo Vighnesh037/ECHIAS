@@ -1,0 +1,491 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000616",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-01-14T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0000616"
+  },
+  "type": "document",
+  "timestamp": "2025-01-14T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:8f6fdd49-952d-58f8-bef3-6b166cebbfe0",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "8f6fdd49-952d-58f8-bef3-6b166cebbfe0",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-01-14T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "8977a048-b7d0-50c5-aa40-bed7f73c671d"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7c61c420-2f8b-5789-af24-80f4b3cb09d2",
+          "display": "Encounter"
+        },
+        "date": "2025-01-14T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:5c6324f8-037a-5afd-9523-bc509f5b4c2e",
+            "display": "Sneha Joshi"
+          }
+        ],
+        "title": "Oral lesion histology",
+        "custodian": {
+          "reference": "urn:uuid:c99a4c0d-6e07-50a5-b640-c63902f81644",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Specialist review of an outside biopsy from a persistent ulcer on the right tongue.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:0122758b-fe50-52ea-afce-d1f9d50c5247",
+                "display": "Oral tongue squamous cell carcinoma (active). Invasive tumour on biopsy."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Oral tongue squamous cell carcinoma (active). Invasive tumour on biopsy.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:efd8a487-54ad-5881-928e-4bfca0ffb3fa",
+                "display": "Reviewed result. Biopsy site Right lateral tongue"
+              },
+              {
+                "reference": "urn:uuid:babb467b-2449-5be9-9873-80d02a147cee",
+                "display": "Reviewed result. Histology Moderately differentiated squamous cell carcinoma"
+              },
+              {
+                "reference": "urn:uuid:df6f3972-9340-5577-97c6-b4e6fc8d6aa7",
+                "display": "Allergy history (unknown). Outside pathology form did not record allergy status."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Biopsy site Right lateral tongue</p><p>Reviewed result. Histology Moderately differentiated squamous cell carcinoma</p><p>Allergy history (unknown). Outside pathology form did not record allergy status.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Ajay Singh on 2025-01-14</p><p>SIM Ernakulam Hospital / Sneha Joshi (Pathology)</p><p>Oral lesion histology</p><p>Specialist review of an outside biopsy from a persistent ulcer on the right tongue.</p><p>Sections show invasive squamous cell carcinoma. The small biopsy does not establish surgical margins or nodal stage.</p><p>Histology review returned to the head and neck team.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5c6324f8-037a-5afd-9523-bc509f5b4c2e",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "5c6324f8-037a-5afd-9523-bc509f5b4c2e",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0014"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Joshi"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Sneha Joshi</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c99a4c0d-6e07-50a5-b640-c63902f81644",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "c99a4c0d-6e07-50a5-b640-c63902f81644",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0124"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000124"
+          }
+        ],
+        "name": [
+          {
+            "text": "Ajay Singh"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-10-25",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Ajay Singh</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7c61c420-2f8b-5789-af24-80f4b3cb09d2",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "7c61c420-2f8b-5789-af24-80f4b3cb09d2",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0000616"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+          "display": "Ajay Singh"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:5c6324f8-037a-5afd-9523-bc509f5b4c2e",
+              "display": "Sneha Joshi"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:c99a4c0d-6e07-50a5-b640-c63902f81644",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2025-01-14T10:00:00+05:30",
+          "end": "2025-01-14T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-01-14</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:efd8a487-54ad-5881-928e-4bfca0ffb3fa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "efd8a487-54ad-5881-928e-4bfca0ffb3fa",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Biopsy site"
+        },
+        "valueString": "Right lateral tongue",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7c61c420-2f8b-5789-af24-80f4b3cb09d2",
+          "display": "Outpatient visit 2025-01-14"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000616-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-01-14. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Biopsy site Right lateral tongue</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:babb467b-2449-5be9-9873-80d02a147cee",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "babb467b-2449-5be9-9873-80d02a147cee",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Histology"
+        },
+        "valueString": "Moderately differentiated squamous cell carcinoma",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+          "display": "Ajay Singh"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7c61c420-2f8b-5789-af24-80f4b3cb09d2",
+          "display": "Outpatient visit 2025-01-14"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000616-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-01-14. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Histology Moderately differentiated squamous cell carcinoma</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0122758b-fe50-52ea-afce-d1f9d50c5247",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "0122758b-fe50-52ea-afce-d1f9d50c5247",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Oral tongue squamous cell carcinoma (active). Invasive tumour on biopsy. Source outside report. Recorded 2025-01-14. Reported event or status date 2025-01."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+          "display": "Ajay Singh"
+        },
+        "recordedDate": "2025-01-14",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Oral tongue squamous cell carcinoma"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000616-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Oral tongue squamous cell carcinoma (active). Invasive tumour on biopsy.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:df6f3972-9340-5577-97c6-b4e6fc8d6aa7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "df6f3972-9340-5577-97c6-b4e6fc8d6aa7",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Allergy history (unknown). Outside pathology form did not record allergy status. Source missing. Recorded 2025-01-14."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:fcb0c4fa-3282-5afb-bf40-bb775fe520b1",
+          "display": "Ajay Singh"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-01-14",
+        "code": {
+          "text": "Allergy history"
+        },
+        "dataAbsentReason": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+              "code": "unknown",
+              "display": "Unknown"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000616-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Allergy history (unknown). Outside pathology form did not record allergy status.</div>"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,866 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0001416",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-01-19T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0001416"
+  },
+  "type": "document",
+  "timestamp": "2025-01-19T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:977fd9cd-ce7b-5261-9da0-2c846b6793ea",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "977fd9cd-ce7b-5261-9da0-2c846b6793ea",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-01-19T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "6c4e323f-0d0e-517d-be0a-f3e219db4b70"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+          "display": "Encounter"
+        },
+        "date": "2025-01-19T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+            "display": "Pranav Shah"
+          }
+        ],
+        "title": "Heel pain after longer walks",
+        "custodian": {
+          "reference": "urn:uuid:8108e811-633b-5f77-989f-1895e3679b0a",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>First steps in the morning became painful after she increased her daily walking distance.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:3c949adc-aa29-5837-8d5c-e6686dfb0a04",
+                "display": "Blood pressure 128/76 mmHg"
+              },
+              {
+                "reference": "urn:uuid:fed315bb-5864-50ab-977e-cee6a0389ea4",
+                "display": "Pulse 72 bpm"
+              },
+              {
+                "reference": "urn:uuid:25ec82dd-40a3-57dd-a9fc-e24872c9a5e3",
+                "display": "SpO2 98 %"
+              },
+              {
+                "reference": "urn:uuid:fc198a89-19ee-5bf2-98e0-7de9b4c6e3f1",
+                "display": "Temperature 36.6 degC"
+              },
+              {
+                "reference": "urn:uuid:d3880c2e-8486-5e92-b64e-ae2b04d3be25",
+                "display": "First-step pain 6 /10"
+              },
+              {
+                "reference": "urn:uuid:6254b596-7e4f-5967-aa55-86155628a7ae",
+                "display": "Walking tolerance 12 min"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 128/76 mmHg</p><p>Pulse 72 bpm</p><p>SpO2 98 %</p><p>Temperature 36.6 degC</p><p>First-step pain 6 /10</p><p>Walking tolerance 12 min</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:5f971058-7d2f-53c3-8139-7f074c285f77",
+                "display": "Right plantar heel pain (active). Pain with first steps and longer walks."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Right plantar heel pain (active). Pain with first steps and longer walks.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:27027c64-5756-5ee7-ad34-2d1c1a291728",
+                "display": "Regular medicines (none reported). Reports no regular medicines at this visit."
+              },
+              {
+                "reference": "urn:uuid:9d101837-dd43-593b-abb9-68389962c37f",
+                "display": "Allergy history (unknown). Intake field left blank. No inference of tolerance."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Regular medicines (none reported). Reports no regular medicines at this visit.</p><p>Allergy history (unknown). Intake field left blank. No inference of tolerance.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Meera Khan on 2025-01-19</p><p>SIM Ernakulam Hospital / Pranav Shah (Sports Medicine)</p><p>Heel pain after longer walks</p><p>First steps in the morning became painful after she increased her daily walking distance.</p><p>Tenderness is localised to the plantar aspect of the right heel. No trauma or skin lesion is reported.</p><p>A supervised activity programme and footwear review were documented.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "6eed4115-f637-59a2-8643-a383f8b53ebd",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0094"
+          }
+        ],
+        "name": [
+          {
+            "text": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Pranav Shah</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8108e811-633b-5f77-989f-1895e3679b0a",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "8108e811-633b-5f77-989f-1895e3679b0a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "f7e6a348-90fb-5378-a15a-365e381f15df",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0284"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000284"
+          }
+        ],
+        "name": [
+          {
+            "text": "Meera Khan"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1953-06-04",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Meera Khan</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0001416"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+              "display": "Pranav Shah"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:8108e811-633b-5f77-989f-1895e3679b0a",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2025-01-19T10:00:00+05:30",
+          "end": "2025-01-19T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-01-19</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3c949adc-aa29-5837-8d5c-e6686dfb0a04",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3c949adc-aa29-5837-8d5c-e6686dfb0a04",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0001416-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 128,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0001416-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 76,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+          "display": "Outpatient visit 2025-01-19"
+        },
+        "effectiveDateTime": "2025-01-19",
+        "performer": [
+          {
+            "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 128/76 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fed315bb-5864-50ab-977e-cee6a0389ea4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "fed315bb-5864-50ab-977e-cee6a0389ea4",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 72,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+          "display": "Outpatient visit 2025-01-19"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0001416-O03"
+          }
+        ],
+        "effectiveDateTime": "2025-01-19",
+        "performer": [
+          {
+            "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 72 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:25ec82dd-40a3-57dd-a9fc-e24872c9a5e3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "25ec82dd-40a3-57dd-a9fc-e24872c9a5e3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 98,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+          "display": "Outpatient visit 2025-01-19"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0001416-O04"
+          }
+        ],
+        "effectiveDateTime": "2025-01-19",
+        "performer": [
+          {
+            "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 98 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fc198a89-19ee-5bf2-98e0-7de9b4c6e3f1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "fc198a89-19ee-5bf2-98e0-7de9b4c6e3f1",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.6,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+          "display": "Outpatient visit 2025-01-19"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0001416-O05"
+          }
+        ],
+        "effectiveDateTime": "2025-01-19",
+        "performer": [
+          {
+            "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+            "display": "Pranav Shah"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.6 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d3880c2e-8486-5e92-b64e-ae2b04d3be25",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d3880c2e-8486-5e92-b64e-ae2b04d3be25",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "First-step pain out of ten"
+        },
+        "valueQuantity": {
+          "value": 6,
+          "unit": "/10"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+          "display": "Outpatient visit 2025-01-19"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0001416-O06"
+          }
+        ],
+        "effectiveDateTime": "2025-01-19",
+        "performer": [
+          {
+            "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+            "display": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: First-step pain 6 /10</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6254b596-7e4f-5967-aa55-86155628a7ae",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "6254b596-7e4f-5967-aa55-86155628a7ae",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Walking tolerance"
+        },
+        "valueQuantity": {
+          "value": 12,
+          "unit": "min",
+          "system": "http://unitsofmeasure.org",
+          "code": "min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:d0f0d7a1-ba11-59e3-ab9e-328df5ad5576",
+          "display": "Outpatient visit 2025-01-19"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0001416-O07"
+          }
+        ],
+        "effectiveDateTime": "2025-01-19",
+        "performer": [
+          {
+            "reference": "urn:uuid:6eed4115-f637-59a2-8643-a383f8b53ebd",
+            "display": "Pranav Shah"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Walking tolerance 12 min</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5f971058-7d2f-53c3-8139-7f074c285f77",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "5f971058-7d2f-53c3-8139-7f074c285f77",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Right plantar heel pain (active). Pain with first steps and longer walks. Source consult. Recorded 2025-01-19. Reported event or status date 2024-12."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "recordedDate": "2025-01-19",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Right plantar heel pain"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0001416-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Right plantar heel pain (active). Pain with first steps and longer walks.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:27027c64-5756-5ee7-ad34-2d1c1a291728",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "27027c64-5756-5ee7-ad34-2d1c1a291728",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Regular medicines (none reported). Reports no regular medicines at this visit. Source patient report. Recorded 2025-01-19."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "status": "final",
+        "performer": [
+          {
+            "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+            "display": "Meera Khan"
+          }
+        ],
+        "effectiveDateTime": "2025-01-19",
+        "code": {
+          "text": "Regular medicines"
+        },
+        "valueString": "Regular medicines (none reported). Reports no regular medicines at this visit.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0001416-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Regular medicines (none reported). Reports no regular medicines at this visit.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9d101837-dd43-593b-abb9-68389962c37f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9d101837-dd43-593b-abb9-68389962c37f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Allergy history (unknown). Intake field left blank. No inference of tolerance. Source missing. Recorded 2025-01-19."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:f7e6a348-90fb-5378-a15a-365e381f15df",
+          "display": "Meera Khan"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-01-19",
+        "code": {
+          "text": "Allergy history"
+        },
+        "dataAbsentReason": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+              "code": "unknown",
+              "display": "Unknown"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0001416-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Allergy history (unknown). Intake field left blank. No inference of tolerance.</div>"
+        }
+      }
+    }
+  ]
+}

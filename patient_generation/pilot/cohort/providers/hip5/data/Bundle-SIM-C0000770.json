@@ -1,0 +1,859 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000770",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-07-10T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip5/documents",
+    "value": "DOC-SIM-C0000770"
+  },
+  "type": "document",
+  "timestamp": "2026-07-10T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:98baab0f-5359-52a7-a1bc-adc509671529",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "98baab0f-5359-52a7-a1bc-adc509671529",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-07-10T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip5/compositions",
+          "value": "a0381c67-d620-55a8-9e1c-19b0736d2438"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+          "display": "Encounter"
+        },
+        "date": "2026-07-10T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "title": "Review after carpal tunnel release",
+        "custodian": {
+          "reference": "urn:uuid:b405b521-054d-5aa9-8ad7-309240664131",
+          "display": "SIM Chennai Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Postoperative review after an outside day procedure in May.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:dca86fb0-4c7b-5b17-921c-a1609ab42e39",
+                "display": "Blood pressure 126/74 mmHg"
+              },
+              {
+                "reference": "urn:uuid:a9377c4c-2ebf-5a0d-bfad-831103bb78f6",
+                "display": "Pulse 76 bpm"
+              },
+              {
+                "reference": "urn:uuid:da11a5a6-e1ab-5d2e-aeb2-6df6a98fc28d",
+                "display": "SpO2 99 %"
+              },
+              {
+                "reference": "urn:uuid:6426b3a4-f3c7-55e0-95ac-e6f94c271079",
+                "display": "Temperature 36.5 degC"
+              },
+              {
+                "reference": "urn:uuid:fefae568-0bca-5ed6-9a9e-69a07f10633d",
+                "display": "Right grip strength 20 kg"
+              },
+              {
+                "reference": "urn:uuid:6988af2d-18c5-5375-9be1-5728a966b4ab",
+                "display": "Left grip strength 22 kg"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 126/74 mmHg</p><p>Pulse 76 bpm</p><p>SpO2 99 %</p><p>Temperature 36.5 degC</p><p>Right grip strength 20 kg</p><p>Left grip strength 22 kg</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:2598b113-17da-550e-94df-cde566fd782f",
+                "display": "Right carpal tunnel release (completed). Day surgery. No implant."
+              },
+              {
+                "reference": "urn:uuid:5d216da2-c805-5010-a889-c8dac3c2bd2c",
+                "display": "Right carpal tunnel syndrome (improving). Fewer symptoms after release."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Right carpal tunnel release (completed). Day surgery. No implant.</p><p>Right carpal tunnel syndrome (improving). Fewer symptoms after release.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:c1090323-6cc1-5980-b5e9-045685eaeed8",
+                "display": "Right wrist splint (discontinued). No longer used at night."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Right wrist splint (discontinued). No longer used at night.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Aditi Das on 2026-07-10</p><p>SIM Chennai Hospital / Aditi Pillai (Orthopedics)</p><p>Review after carpal tunnel release</p><p>Postoperative review after an outside day procedure in May.</p><p>The incision is healed. Night waking has stopped and grip strength is recovering. Mild fingertip numbness remains.</p><p>Scar care and a further hand-clinic review are documented in the visit note.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "f988613d-4060-5ec8-b7cc-7364a53598bf",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0075"
+          }
+        ],
+        "name": [
+          {
+            "text": "Aditi Pillai"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Aditi Pillai</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b405b521-054d-5aa9-8ad7-309240664131",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "b405b521-054d-5aa9-8ad7-309240664131",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000005"
+          }
+        ],
+        "name": "SIM Chennai Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Chennai Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "e341944c-17f3-5596-970d-894f165141b3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0154"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip5/patients",
+            "value": "HIP5-P000154"
+          }
+        ],
+        "name": [
+          {
+            "text": "Aditi Das"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1966-01-21",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Aditi Das</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/encounters",
+            "value": "SIM-C0000770"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+              "display": "Aditi Pillai"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:b405b521-054d-5aa9-8ad7-309240664131",
+          "display": "SIM Chennai Hospital"
+        },
+        "period": {
+          "start": "2026-07-10T10:00:00+05:30",
+          "end": "2026-07-10T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2026-07-10</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dca86fb0-4c7b-5b17-921c-a1609ab42e39",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dca86fb0-4c7b-5b17-921c-a1609ab42e39",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0000770-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 126,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0000770-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 74,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+          "display": "Outpatient visit 2026-07-10"
+        },
+        "effectiveDateTime": "2026-07-10",
+        "performer": [
+          {
+            "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 126/74 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a9377c4c-2ebf-5a0d-bfad-831103bb78f6",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "a9377c4c-2ebf-5a0d-bfad-831103bb78f6",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 76,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+          "display": "Outpatient visit 2026-07-10"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000770-O03"
+          }
+        ],
+        "effectiveDateTime": "2026-07-10",
+        "performer": [
+          {
+            "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 76 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:da11a5a6-e1ab-5d2e-aeb2-6df6a98fc28d",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "da11a5a6-e1ab-5d2e-aeb2-6df6a98fc28d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 99,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+          "display": "Outpatient visit 2026-07-10"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000770-O04"
+          }
+        ],
+        "effectiveDateTime": "2026-07-10",
+        "performer": [
+          {
+            "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 99 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6426b3a4-f3c7-55e0-95ac-e6f94c271079",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "6426b3a4-f3c7-55e0-95ac-e6f94c271079",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.5,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+          "display": "Outpatient visit 2026-07-10"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000770-O05"
+          }
+        ],
+        "effectiveDateTime": "2026-07-10",
+        "performer": [
+          {
+            "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.5 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fefae568-0bca-5ed6-9a9e-69a07f10633d",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "fefae568-0bca-5ed6-9a9e-69a07f10633d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Right grip strength"
+        },
+        "valueQuantity": {
+          "value": 20,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+          "display": "Outpatient visit 2026-07-10"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000770-O06"
+          }
+        ],
+        "effectiveDateTime": "2026-07-10",
+        "performer": [
+          {
+            "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Right grip strength 20 kg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6988af2d-18c5-5375-9be1-5728a966b4ab",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "6988af2d-18c5-5375-9be1-5728a966b4ab",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Left grip strength"
+        },
+        "valueQuantity": {
+          "value": 22,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3d4b3f22-7798-51b8-9b22-ffa1207f3d17",
+          "display": "Outpatient visit 2026-07-10"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0000770-O07"
+          }
+        ],
+        "effectiveDateTime": "2026-07-10",
+        "performer": [
+          {
+            "reference": "urn:uuid:f988613d-4060-5ec8-b7cc-7364a53598bf",
+            "display": "Aditi Pillai"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Left grip strength 22 kg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2598b113-17da-550e-94df-cde566fd782f",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "2598b113-17da-550e-94df-cde566fd782f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Procedure"
+          ]
+        },
+        "note": [
+          {
+            "text": "Right carpal tunnel release (completed). Day surgery. No implant. Source outside summary. Recorded 2026-07-10. Reported event or status date 2026-05-18."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "status": "completed",
+        "performedDateTime": "2026-05-18",
+        "code": {
+          "text": "Right carpal tunnel release"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0000770-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Procedure: Right carpal tunnel release (completed). Day surgery. No implant.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c1090323-6cc1-5980-b5e9-045685eaeed8",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "c1090323-6cc1-5980-b5e9-045685eaeed8",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Right wrist splint (discontinued). No longer used at night. Source patient report. Recorded 2026-07-10. Reported event or status date 2026-06."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "status": "final",
+        "performer": [
+          {
+            "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+            "display": "Aditi Das"
+          }
+        ],
+        "effectiveDateTime": "2026-07-10",
+        "code": {
+          "text": "Device history"
+        },
+        "valueString": "Right wrist splint (discontinued). No longer used at night.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0000770-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Right wrist splint (discontinued). No longer used at night.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5d216da2-c805-5010-a889-c8dac3c2bd2c",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "5d216da2-c805-5010-a889-c8dac3c2bd2c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Right carpal tunnel syndrome (improving). Fewer symptoms after release. Source consult. Recorded 2026-07-10. Reported event or status date 2026-07."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:e341944c-17f3-5596-970d-894f165141b3",
+          "display": "Aditi Das"
+        },
+        "recordedDate": "2026-07-10",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Right carpal tunnel syndrome"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0000770-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Right carpal tunnel syndrome (improving). Fewer symptoms after release.</div>"
+        }
+      }
+    }
+  ]
+}

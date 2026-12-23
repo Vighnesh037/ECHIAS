@@ -1,0 +1,467 @@
+{
+  "synthetic": true,
+  "patient": {
+    "patient_id": "SIM-P000154",
+    "name": "Aditi Das",
+    "gender": "F",
+    "birth_date": "1966-01-21",
+    "home_district_code": "555",
+    "ABHANumber": "00-0000-0000-0154",
+    "preferredAbhaAddress": "echiastest000154@abdm"
+  },
+  "theme": "Right hand numbness and decompression",
+  "retrospective_summary": "Repeated nerve studies document worsening median nerve compression before surgical release. This patient shares a name and two hospitals with the older Aditi Das.",
+  "visits": [
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000154",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1966-01-21",
+        "ABHANumber": "00-0000-0000-0154",
+        "visit_date": "2025-01-06",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0044",
+        "synthetic_doctor": "Kiran Rao",
+        "qualification": "MD",
+        "specialty": "Physiology",
+        "hprIdNumber": "00-1000-0000-0044",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000766",
+        "local_patient_ref": "HIP4-P000154",
+        "planned_document_id": "DOC-SIM-C0000766",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000766.json",
+        "preferredAbhaAddress": "echiastest000154@abdm"
+      },
+      "age_years": 58,
+      "visit_kind": "external_function_test_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Nocturnal hand numbness",
+      "reason": "Intermittent tingling in the right thumb and index finger wakes her at night.",
+      "assessment": "The outside study describes prolonged right median sensory latency across the wrist with preserved motor response. The left hand is asymptomatic.",
+      "follow_up_or_disposition": "Results forwarded for hand-clinic assessment.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000766-O01",
+          "name": "Median sensory latency at 14 cm, right",
+          "value": 4.1,
+          "unit": "ms",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000766-O02",
+          "name": "Median motor distal latency at 8 cm, right",
+          "value": 3.8,
+          "unit": "ms",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000766-F01",
+          "kind": "condition",
+          "label": "Right carpal tunnel syndrome",
+          "status": "active",
+          "evidence": "outside_report",
+          "detail": "Mild focal median neuropathy at the wrist.",
+          "event_date": "2025-01",
+          "recorded_on": "2025-01-06"
+        },
+        {
+          "fact_id": "SIM-C0000766-F02",
+          "kind": "condition",
+          "label": "Type 2 diabetes",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Oral medication listed.",
+          "event_date": "2021",
+          "recorded_on": "2025-01-06"
+        },
+        {
+          "fact_id": "SIM-C0000766-F03",
+          "kind": "medication",
+          "label": "Metformin",
+          "status": "active",
+          "evidence": "referral",
+          "detail": "Listed on the referring clinician’s note.",
+          "event_date": null,
+          "recorded_on": "2025-01-06",
+          "dose": null,
+          "frequency": null
+        },
+        {
+          "fact_id": "SIM-C0000766-F04",
+          "kind": "allergy",
+          "label": "Latex",
+          "status": "reported",
+          "evidence": "patient_report",
+          "detail": "Itchy rash after wearing rubber gloves. No systemic reaction documented.",
+          "event_date": "2020",
+          "recorded_on": "2025-01-06"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000154",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1966-01-21",
+        "ABHANumber": "00-0000-0000-0154",
+        "visit_date": "2025-07-26",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0014",
+        "synthetic_doctor": "Sneha Joshi",
+        "qualification": "MD",
+        "specialty": "Pathology",
+        "hprIdNumber": "00-1000-0000-0014",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000767",
+        "local_patient_ref": "HIP4-P000154",
+        "planned_document_id": "DOC-SIM-C0000767",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000767.json",
+        "preferredAbhaAddress": "echiastest000154@abdm"
+      },
+      "age_years": 59,
+      "visit_kind": "external_lab_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Metabolic results for persistent tingling",
+      "reason": "Review of glycaemic and nutritional investigations submitted by the diabetes clinic.",
+      "assessment": "The results include HbA1c and vitamin B12. They are recorded alongside the focal nerve study rather than used to diagnose diffuse neuropathy.",
+      "follow_up_or_disposition": "The laboratory review was returned to the diabetes team.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000767-O01",
+          "name": "HbA1c",
+          "value": 7.6,
+          "unit": "%",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000767-O02",
+          "name": "Vitamin B12",
+          "value": 410,
+          "unit": "pg/mL",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000767-O03",
+          "name": "Creatinine",
+          "value": 0.83,
+          "unit": "mg/dL",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000767-F01",
+          "kind": "blood_group",
+          "label": "ABO and RhD",
+          "status": "documented",
+          "evidence": "outside_report",
+          "detail": "B positive. Historical result only.",
+          "event_date": "2025-07-26",
+          "recorded_on": "2025-07-26",
+          "ABO": "B",
+          "RhD": "positive"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000154",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1966-01-21",
+        "ABHANumber": "00-0000-0000-0154",
+        "visit_date": "2025-10-02",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0075",
+        "synthetic_doctor": "Aditi Pillai",
+        "qualification": "MS",
+        "specialty": "Orthopedics",
+        "hprIdNumber": "00-1000-0000-0075",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0000768",
+        "local_patient_ref": "HIP5-P000154",
+        "planned_document_id": "DOC-SIM-C0000768",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0000768.json",
+        "preferredAbhaAddress": "echiastest000154@abdm"
+      },
+      "age_years": 59,
+      "visit_kind": "musculoskeletal_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Persistent median nerve symptoms",
+      "reason": "Night symptoms now interfere with sewing and household work.",
+      "assessment": "Provocative testing reproduces tingling in the median nerve distribution. Thenar bulk is preserved. She reports a rash with latex gloves.",
+      "follow_up_or_disposition": "A night splint trial and reassessment were recorded.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000768-O01",
+          "name": "Systolic BP",
+          "value": 128,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000768-O02",
+          "name": "Diastolic BP",
+          "value": 76,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000768-O03",
+          "name": "Pulse",
+          "value": 78,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000768-O04",
+          "name": "SpO2",
+          "value": 99,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000768-O05",
+          "name": "Temperature",
+          "value": 36.6,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000768-O06",
+          "name": "Right grip strength",
+          "value": 17,
+          "unit": "kg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000768-O07",
+          "name": "Left grip strength",
+          "value": 22,
+          "unit": "kg",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000768-F01",
+          "kind": "device",
+          "label": "Right wrist splint",
+          "status": "in_use",
+          "evidence": "consult",
+          "detail": "Used at night.",
+          "event_date": "2025-10",
+          "recorded_on": "2025-10-02"
+        },
+        {
+          "fact_id": "SIM-C0000768-F02",
+          "kind": "allergy",
+          "label": "Latex",
+          "status": "reported",
+          "evidence": "patient_report",
+          "detail": "Contact rash reconfirmed in the Chennai history.",
+          "event_date": "2020",
+          "recorded_on": "2025-10-02"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000154",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1966-01-21",
+        "ABHANumber": "00-0000-0000-0154",
+        "visit_date": "2026-03-05",
+        "hospital_district": "Ernakulam",
+        "hip_id": "HIP4",
+        "doctor_id": "SIM-D0044",
+        "synthetic_doctor": "Kiran Rao",
+        "qualification": "MD",
+        "specialty": "Physiology",
+        "hprIdNumber": "00-1000-0000-0044",
+        "facility_id": "SIM-F004",
+        "facilityId": "IN0000000004",
+        "context_id": "SIM-C0000769",
+        "local_patient_ref": "HIP4-P000154",
+        "planned_document_id": "DOC-SIM-C0000769",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip4/data/Bundle-SIM-C0000769.json",
+        "preferredAbhaAddress": "echiastest000154@abdm"
+      },
+      "age_years": 60,
+      "visit_kind": "external_function_test_review",
+      "suggested_document": "DiagnosticReportRecord",
+      "clinician_role": "reviewing_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Repeat median nerve study",
+      "reason": "Persistent numbness and occasional dropping of objects despite splint use.",
+      "assessment": "The right median sensory and motor latencies have increased on a comparable study. The report describes progression of the focal neuropathy.",
+      "follow_up_or_disposition": "The repeat report was returned to the hand surgeon.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000769-O01",
+          "name": "Median sensory latency at 14 cm, right",
+          "value": 4.9,
+          "unit": "ms",
+          "source": "external_report"
+        },
+        {
+          "observation_id": "SIM-C0000769-O02",
+          "name": "Median motor distal latency at 8 cm, right",
+          "value": 5.4,
+          "unit": "ms",
+          "source": "external_report"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000769-F01",
+          "kind": "condition",
+          "label": "Right carpal tunnel syndrome",
+          "status": "worsening",
+          "evidence": "outside_report",
+          "detail": "Progressive compression on repeat study.",
+          "event_date": "2026-03",
+          "recorded_on": "2026-03-05"
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "source_v2": {
+        "patient_id": "SIM-P000154",
+        "synthetic_patient": "Aditi Das",
+        "dob": "1966-01-21",
+        "ABHANumber": "00-0000-0000-0154",
+        "visit_date": "2026-07-10",
+        "hospital_district": "Chennai",
+        "hip_id": "HIP5",
+        "doctor_id": "SIM-D0075",
+        "synthetic_doctor": "Aditi Pillai",
+        "qualification": "MS",
+        "specialty": "Orthopedics",
+        "hprIdNumber": "00-1000-0000-0075",
+        "facility_id": "SIM-F005",
+        "facilityId": "IN0000000005",
+        "context_id": "SIM-C0000770",
+        "local_patient_ref": "HIP5-P000154",
+        "planned_document_id": "DOC-SIM-C0000770",
+        "document_status": "PLANNED",
+        "planned_file": "providers/hip5/data/Bundle-SIM-C0000770.json",
+        "preferredAbhaAddress": "echiastest000154@abdm"
+      },
+      "age_years": 60,
+      "visit_kind": "musculoskeletal_consult",
+      "suggested_document": "OPConsultRecord",
+      "clinician_role": "consulting_specialist",
+      "performing_diagnostic_site": null,
+      "title": "Review after carpal tunnel release",
+      "reason": "Postoperative review after an outside day procedure in May.",
+      "assessment": "The incision is healed. Night waking has stopped and grip strength is recovering. Mild fingertip numbness remains.",
+      "follow_up_or_disposition": "Scar care and a further hand-clinic review are documented in the visit note.",
+      "observations": [
+        {
+          "observation_id": "SIM-C0000770-O01",
+          "name": "Systolic BP",
+          "value": 126,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000770-O02",
+          "name": "Diastolic BP",
+          "value": 74,
+          "unit": "mmHg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000770-O03",
+          "name": "Pulse",
+          "value": 76,
+          "unit": "bpm",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000770-O04",
+          "name": "SpO2",
+          "value": 99,
+          "unit": "%",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000770-O05",
+          "name": "Temperature",
+          "value": 36.5,
+          "unit": "degC",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000770-O06",
+          "name": "Right grip strength",
+          "value": 20,
+          "unit": "kg",
+          "source": "visit"
+        },
+        {
+          "observation_id": "SIM-C0000770-O07",
+          "name": "Left grip strength",
+          "value": 22,
+          "unit": "kg",
+          "source": "visit"
+        }
+      ],
+      "history_updates": [
+        {
+          "fact_id": "SIM-C0000770-F01",
+          "kind": "procedure",
+          "label": "Right carpal tunnel release",
+          "status": "completed",
+          "evidence": "outside_summary",
+          "detail": "Day surgery. No implant.",
+          "event_date": "2026-05-18",
+          "recorded_on": "2026-07-10"
+        },
+        {
+          "fact_id": "SIM-C0000770-F02",
+          "kind": "device",
+          "label": "Right wrist splint",
+          "status": "discontinued",
+          "evidence": "patient_report",
+          "detail": "No longer used at night.",
+          "event_date": "2026-06",
+          "recorded_on": "2026-07-10"
+        },
+        {
+          "fact_id": "SIM-C0000770-F03",
+          "kind": "condition",
+          "label": "Right carpal tunnel syndrome",
+          "status": "improving",
+          "evidence": "consult",
+          "detail": "Fewer symptoms after release.",
+          "event_date": "2026-07",
+          "recorded_on": "2026-07-10"
+        }
+      ]
+    }
+  ]
+}

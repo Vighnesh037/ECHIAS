@@ -1,0 +1,872 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0003720",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-04-27T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip5/documents",
+    "value": "DOC-SIM-C0003720"
+  },
+  "type": "document",
+  "timestamp": "2026-04-27T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:77b5ecff-64c0-5372-a9d9-3f23b9b92123",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "77b5ecff-64c0-5372-a9d9-3f23b9b92123",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-04-27T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip5/compositions",
+          "value": "4ca7f8fd-49b7-5591-8c50-9d6484754edd"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+          "display": "Encounter"
+        },
+        "date": "2026-04-27T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "title": "Review after a respiratory admission",
+        "custodian": {
+          "reference": "urn:uuid:92640712-27c1-5ab0-b756-afa30353e240",
+          "display": "SIM Chennai Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Follow-up after an outside admission for worsening cough and wheeze.</p></div>"
+            }
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:efee2bee-4760-5e85-8f21-7ff50766c87a",
+                "display": "Blood pressure 130/76 mmHg"
+              },
+              {
+                "reference": "urn:uuid:7b696f24-dddd-50b1-a38d-8bbced592e55",
+                "display": "Pulse 82 bpm"
+              },
+              {
+                "reference": "urn:uuid:b6032752-f867-5318-9d81-2c410d1494aa",
+                "display": "SpO2 95 %"
+              },
+              {
+                "reference": "urn:uuid:55ce2468-1efd-5ed0-a994-40711c5b916a",
+                "display": "Temperature 36.7 degC"
+              },
+              {
+                "reference": "urn:uuid:14e4155d-5688-5044-a99e-396b5211b1e6",
+                "display": "Respiratory rate 18 breaths/min"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Blood pressure 130/76 mmHg</p><p>Pulse 82 bpm</p><p>SpO2 95 %</p><p>Temperature 36.7 degC</p><p>Respiratory rate 18 breaths/min</p></div>"
+            }
+          },
+          {
+            "title": "Medication history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:cc7b55f6-04f8-5b6e-bc91-0bade52cf344",
+                "display": "Prednisolone (completed). Short course completed after discharge."
+              },
+              {
+                "reference": "urn:uuid:7123337d-e8b7-5ecc-ae31-5fbef810bf46",
+                "display": "Tiotropium (active). Regular inhaler confirmed."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Prednisolone (completed). Short course completed after discharge.</p><p>Tiotropium (active). Regular inhaler confirmed.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:e6f34725-36f3-58f7-b6bb-3147c18319c1",
+                "display": "COPD exacerbation (discharged). Discharged 2026-03-15 after improvement. No home oxygen prescribed."
+              },
+              {
+                "reference": "urn:uuid:3db83a4d-b59f-5826-ba40-017a858e2707",
+                "display": "Seasonal influenza vaccine (recorded). Date copied from the card shown in April."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>COPD exacerbation (discharged). Discharged 2026-03-15 after improvement. No home oxygen prescribed.</p><p>Seasonal influenza vaccine (recorded). Date copied from the card shown in April.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sneha Shah on 2026-04-27</p><p>SIM Chennai Hospital / Sameer Kumar (Respiratory Medicine)</p><p>Review after a respiratory admission</p><p>Follow-up after an outside admission for worsening cough and wheeze.</p><p>The discharge letter describes a COPD exacerbation. She has completed a short steroid course and returned to her usual walking tolerance. Oxygen was confined to the admission.</p><p>The final medication list distinguishes completed treatment from regular inhaler use.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "13285ff0-f4fb-5127-87e9-54b31f024474",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0015"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sameer Kumar"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Sameer Kumar</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:92640712-27c1-5ab0-b756-afa30353e240",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "92640712-27c1-5ab0-b756-afa30353e240",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000005"
+          }
+        ],
+        "name": "SIM Chennai Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Chennai Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0744"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip5/patients",
+            "value": "HIP5-P000744"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Shah"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1955-04-21",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sneha Shah</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/encounters",
+            "value": "SIM-C0003720"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+              "display": "Sameer Kumar"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:92640712-27c1-5ab0-b756-afa30353e240",
+          "display": "SIM Chennai Hospital"
+        },
+        "period": {
+          "start": "2026-04-27T10:00:00+05:30",
+          "end": "2026-04-27T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2026-04-27</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:efee2bee-4760-5e85-8f21-7ff50766c87a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "efee2bee-4760-5e85-8f21-7ff50766c87a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ]
+        },
+        "component": [
+          {
+            "id": "SIM-C0003720-O01",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 130,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "id": "SIM-C0003720-O02",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 76,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+          "display": "Outpatient visit 2026-04-27"
+        },
+        "effectiveDateTime": "2026-04-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Blood pressure 130/76 mmHg</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7b696f24-dddd-50b1-a38d-8bbced592e55",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "7b696f24-dddd-50b1-a38d-8bbced592e55",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 82,
+          "unit": "bpm",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+          "display": "Outpatient visit 2026-04-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0003720-O03"
+          }
+        ],
+        "effectiveDateTime": "2026-04-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Pulse 82 bpm</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b6032752-f867-5318-9d81-2c410d1494aa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "b6032752-f867-5318-9d81-2c410d1494aa",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 95,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+          "display": "Outpatient visit 2026-04-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0003720-O04"
+          }
+        ],
+        "effectiveDateTime": "2026-04-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: SpO2 95 %</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:55ce2468-1efd-5ed0-a994-40711c5b916a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "55ce2468-1efd-5ed0-a994-40711c5b916a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 36.7,
+          "unit": "degC",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+          "display": "Outpatient visit 2026-04-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0003720-O05"
+          }
+        ],
+        "effectiveDateTime": "2026-04-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Temperature 36.7 degC</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:14e4155d-5688-5044-a99e-396b5211b1e6",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "14e4155d-5688-5044-a99e-396b5211b1e6",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 18,
+          "unit": "breaths/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ec302fe1-6322-50e1-825b-bf697fdc2c3c",
+          "display": "Outpatient visit 2026-04-27"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/measurements",
+            "value": "SIM-C0003720-O06"
+          }
+        ],
+        "effectiveDateTime": "2026-04-27",
+        "performer": [
+          {
+            "reference": "urn:uuid:13285ff0-f4fb-5127-87e9-54b31f024474",
+            "display": "Sameer Kumar"
+          }
+        ],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Respiratory rate 18 breaths/min</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e6f34725-36f3-58f7-b6bb-3147c18319c1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e6f34725-36f3-58f7-b6bb-3147c18319c1",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "COPD exacerbation (discharged). Discharged 2026-03-15 after improvement. No home oxygen prescribed. Source outside summary. Recorded 2026-04-27. Reported event or status date 2026-03-11."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "status": "final",
+        "code": {
+          "text": "Previous hospital admission"
+        },
+        "valueString": "COPD exacerbation (discharged). Discharged 2026-03-15 after improvement. No home oxygen prescribed.",
+        "effectivePeriod": {
+          "start": "2026-03-11",
+          "end": "2026-03-15"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0003720-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: COPD exacerbation (discharged). Discharged 2026-03-15 after improvement. No home oxygen prescribed.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cc7b55f6-04f8-5b6e-bc91-0bade52cf344",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "cc7b55f6-04f8-5b6e-bc91-0bade52cf344",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Prednisolone (completed). Short course completed after discharge. Source outside summary. Recorded 2026-04-27. Reported event or status date 2026-03-16."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "status": "completed",
+        "dateAsserted": "2026-04-27",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "116601002",
+              "display": "Prednisolone (substance)"
+            }
+          ],
+          "text": "Prednisolone"
+        },
+        "effectivePeriod": {
+          "end": "2026-03-16"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0003720-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Prednisolone (completed). Short course completed after discharge.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7123337d-e8b7-5ecc-ae31-5fbef810bf46",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "7123337d-e8b7-5ecc-ae31-5fbef810bf46",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Tiotropium (active). Regular inhaler confirmed. Source medicine review. Recorded 2026-04-27."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "status": "active",
+        "dateAsserted": "2026-04-27",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "409169006",
+              "display": "Tiotropium (substance)"
+            }
+          ],
+          "text": "Tiotropium"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0003720-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Tiotropium (active). Regular inhaler confirmed.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3db83a4d-b59f-5826-ba40-017a858e2707",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3db83a4d-b59f-5826-ba40-017a858e2707",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Seasonal influenza vaccine (recorded). Date copied from the card shown in April. Source patient card. Recorded 2026-04-27. Reported event or status date 2025-10-10."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:c6cb1c6d-c7ac-5caf-820a-8be43bc40698",
+          "display": "Sneha Shah"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-10-10",
+        "code": {
+          "text": "Immunization history"
+        },
+        "valueString": "Seasonal influenza vaccine (recorded). Date copied from the card shown in April.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip5/history",
+            "value": "SIM-C0003720-F04"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Seasonal influenza vaccine (recorded). Date copied from the card shown in April.</div>"
+        }
+      }
+    }
+  ]
+}

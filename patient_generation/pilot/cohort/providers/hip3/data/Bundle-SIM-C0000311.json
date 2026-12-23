@@ -1,0 +1,532 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000311",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-01-08T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip3/documents",
+    "value": "DOC-SIM-C0000311"
+  },
+  "type": "document",
+  "timestamp": "2025-01-08T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:42a1c4f5-35d1-526d-b8b2-4b5d5a09ee01",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "42a1c4f5-35d1-526d-b8b2-4b5d5a09ee01",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-01-08T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip3/compositions",
+          "value": "a0bae975-87d1-5432-b42b-d3e9698ae81f"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+          "display": "Anil Thomas"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ae2ba8a8-1e44-52be-8766-2b22b7cf5a8f",
+          "display": "Encounter"
+        },
+        "date": "2025-01-08T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:9e127425-eb74-5bdb-9d55-117df29abef1",
+            "display": "Nikhil Khan"
+          }
+        ],
+        "title": "Recurrent febrile urinary infection",
+        "custodian": {
+          "reference": "urn:uuid:b630fe16-eba4-55a3-b6fc-ae50b27f1c4d",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>A second febrile episode in six months prompted review of the urine report.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:fcbcd1a9-ecec-5bcb-9650-6ef048459b72",
+                "display": "Febrile urinary tract infection (active). Second episode since August 2024."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Febrile urinary tract infection (active). Second episode since August 2024.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:af4a8c7a-72eb-5bc8-a8aa-7b50b5ea2148",
+                "display": "Reviewed result. Urine culture Escherichia coli isolated"
+              },
+              {
+                "reference": "urn:uuid:1bb1bed0-3262-5aeb-b7e1-cad93ba03c75",
+                "display": "Reviewed result. Urine leukocyte esterase Positive"
+              },
+              {
+                "reference": "urn:uuid:7cd52236-6e4f-5eb7-8da7-51fce5043386",
+                "display": "Allergy history (unknown). No allergy field on the referral."
+              },
+              {
+                "reference": "urn:uuid:fcb9d3be-cfe8-5f36-a13a-035fe1c4791c",
+                "display": "Td vaccine (recorded). School card attached to the referral."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Urine culture Escherichia coli isolated</p><p>Reviewed result. Urine leukocyte esterase Positive</p><p>Allergy history (unknown). No allergy field on the referral.</p><p>Td vaccine (recorded). School card attached to the referral.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Anil Thomas on 2025-01-08</p><p>SIM Coimbatore Hospital / Nikhil Khan (Microbiology)</p><p>Recurrent febrile urinary infection</p><p>A second febrile episode in six months prompted review of the urine report.</p><p>The external report identifies E. coli. The referral notes fever and painful urination, with no known urinary tract abnormality.</p><p>Report returned to the paediatric team. Renal imaging follow-up is recorded in the referral.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9e127425-eb74-5bdb-9d55-117df29abef1",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "9e127425-eb74-5bdb-9d55-117df29abef1",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0043"
+          }
+        ],
+        "name": [
+          {
+            "text": "Nikhil Khan"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Nikhil Khan</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b630fe16-eba4-55a3-b6fc-ae50b27f1c4d",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "b630fe16-eba4-55a3-b6fc-ae50b27f1c4d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000003"
+          }
+        ],
+        "name": "SIM Coimbatore Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Coimbatore Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0063"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip3/patients",
+            "value": "HIP3-P000063"
+          }
+        ],
+        "name": [
+          {
+            "text": "Anil Thomas"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "2011-06-05",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Anil Thomas</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ae2ba8a8-1e44-52be-8766-2b22b7cf5a8f",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "ae2ba8a8-1e44-52be-8766-2b22b7cf5a8f",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/encounters",
+            "value": "SIM-C0000311"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+          "display": "Anil Thomas"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:9e127425-eb74-5bdb-9d55-117df29abef1",
+              "display": "Nikhil Khan"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:b630fe16-eba4-55a3-b6fc-ae50b27f1c4d",
+          "display": "SIM Coimbatore Hospital"
+        },
+        "period": {
+          "start": "2025-01-08T10:00:00+05:30",
+          "end": "2025-01-08T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-01-08</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:af4a8c7a-72eb-5bc8-a8aa-7b50b5ea2148",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "af4a8c7a-72eb-5bc8-a8aa-7b50b5ea2148",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Urine culture"
+        },
+        "valueString": "Escherichia coli isolated",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+          "display": "Anil Thomas"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ae2ba8a8-1e44-52be-8766-2b22b7cf5a8f",
+          "display": "Outpatient visit 2025-01-08"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000311-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-01-08. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Urine culture Escherichia coli isolated</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1bb1bed0-3262-5aeb-b7e1-cad93ba03c75",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "1bb1bed0-3262-5aeb-b7e1-cad93ba03c75",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Urine leukocyte esterase"
+        },
+        "valueString": "Positive",
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+          "display": "Anil Thomas"
+        },
+        "encounter": {
+          "reference": "urn:uuid:ae2ba8a8-1e44-52be-8766-2b22b7cf5a8f",
+          "display": "Outpatient visit 2025-01-08"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/measurements",
+            "value": "SIM-C0000311-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-01-08. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Urine leukocyte esterase Positive</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fcbcd1a9-ecec-5bcb-9650-6ef048459b72",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "fcbcd1a9-ecec-5bcb-9650-6ef048459b72",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Febrile urinary tract infection (active). Second episode since August 2024. Source referral. Recorded 2025-01-08. Reported event or status date 2025-01-06."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+          "display": "Anil Thomas"
+        },
+        "recordedDate": "2025-01-08",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Febrile urinary tract infection"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000311-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Febrile urinary tract infection (active). Second episode since August 2024.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7cd52236-6e4f-5eb7-8da7-51fce5043386",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "7cd52236-6e4f-5eb7-8da7-51fce5043386",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Allergy history (unknown). No allergy field on the referral. Source missing. Recorded 2025-01-08."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+          "display": "Anil Thomas"
+        },
+        "status": "final",
+        "effectiveDateTime": "2025-01-08",
+        "code": {
+          "text": "Allergy history"
+        },
+        "dataAbsentReason": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+              "code": "unknown",
+              "display": "Unknown"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000311-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Allergy history (unknown). No allergy field on the referral.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fcb9d3be-cfe8-5f36-a13a-035fe1c4791c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "fcb9d3be-cfe8-5f36-a13a-035fe1c4791c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "note": [
+          {
+            "text": "Td vaccine (recorded). School card attached to the referral. Source school record. Recorded 2025-01-08. Reported event or status date 2021-08."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:a8133fd7-ccc4-5006-8373-ac18e44d6cc5",
+          "display": "Anil Thomas"
+        },
+        "status": "final",
+        "effectiveDateTime": "2021-08",
+        "code": {
+          "text": "Immunization history"
+        },
+        "valueString": "Td vaccine (recorded). School card attached to the referral.",
+        "identifier": [
+          {
+            "system": "https://echias.example/hip3/history",
+            "value": "SIM-C0000311-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Td vaccine (recorded). School card attached to the referral.</div>"
+        }
+      }
+    }
+  ]
+}

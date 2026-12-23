@@ -1,0 +1,510 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0000763",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-09-24T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0000763"
+  },
+  "type": "document",
+  "timestamp": "2025-09-24T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:22bf847a-7736-5e07-8408-b4738af2f6ff",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "22bf847a-7736-5e07-8408-b4738af2f6ff",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-09-24T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "6a18d804-af33-5d40-b58b-b38632f01fac"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:d030e53e-2905-5b49-bfdb-81216344fa73",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3682ad7a-a47a-5804-97c0-61875c8da879",
+          "display": "Encounter"
+        },
+        "date": "2025-09-24T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:5ecd70b3-d6d4-5d24-9487-70cc789ed522",
+            "display": "Sneha Joshi"
+          }
+        ],
+        "title": "Detectable postoperative PSA",
+        "custodian": {
+          "reference": "urn:uuid:d621a500-103f-5742-85bd-65d31fbf28ca",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>The surgical follow-up record requests comparison with the June result.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:ea029669-bc38-543f-bf54-d5cf4077dc3b",
+                "display": "Lower urinary tract infection (resolved). No further dysuria reported."
+              },
+              {
+                "reference": "urn:uuid:cc4c8a5c-6204-5086-b0b7-1d5ea3b6088c",
+                "display": "Prostate adenocarcinoma (under surveillance). Postoperative surveillance."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Lower urinary tract infection (resolved). No further dysuria reported.</p><p>Prostate adenocarcinoma (under surveillance). Postoperative surveillance.</p></div>"
+            }
+          },
+          {
+            "title": "Medication history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:691ccc21-b49f-59fd-b6dc-fbc6694eb379",
+                "display": "Nitrofurantoin (completed). Past short course. No ongoing antibiotic listed."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Nitrofurantoin (completed). Past short course. No ongoing antibiotic listed.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:bf072fba-d003-54d9-848e-cc10a056b791",
+                "display": "Reviewed result. Total PSA 0.12 ng/mL"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. Total PSA 0.12 ng/mL</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sameer Roy on 2025-09-24</p><p>SIM Ernakulam Hospital / Sneha Joshi (Pathology)</p><p>Detectable postoperative PSA</p><p>The surgical follow-up record requests comparison with the June result.</p><p>The earlier outside value was below 0.05 ng/mL. PSA is now measurable. Urinary symptoms have settled according to the clinic note.</p><p>The result was sent to urology for trend review.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5ecd70b3-d6d4-5d24-9487-70cc789ed522",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "5ecd70b3-d6d4-5d24-9487-70cc789ed522",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0014"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Joshi"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Sneha Joshi</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d621a500-103f-5742-85bd-65d31fbf28ca",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "d621a500-103f-5742-85bd-65d31fbf28ca",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d030e53e-2905-5b49-bfdb-81216344fa73",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "d030e53e-2905-5b49-bfdb-81216344fa73",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0153"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000153"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sameer Roy"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-06-10",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sameer Roy</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3682ad7a-a47a-5804-97c0-61875c8da879",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "3682ad7a-a47a-5804-97c0-61875c8da879",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0000763"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:d030e53e-2905-5b49-bfdb-81216344fa73",
+          "display": "Sameer Roy"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:5ecd70b3-d6d4-5d24-9487-70cc789ed522",
+              "display": "Sneha Joshi"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:d621a500-103f-5742-85bd-65d31fbf28ca",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2025-09-24T10:00:00+05:30",
+          "end": "2025-09-24T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-09-24</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bf072fba-d003-54d9-848e-cc10a056b791",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "bf072fba-d003-54d9-848e-cc10a056b791",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Total PSA"
+        },
+        "valueQuantity": {
+          "value": 0.12,
+          "unit": "ng/mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "ng/mL"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:d030e53e-2905-5b49-bfdb-81216344fa73",
+          "display": "Sameer Roy"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3682ad7a-a47a-5804-97c0-61875c8da879",
+          "display": "Outpatient visit 2025-09-24"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0000763-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-09-24. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Total PSA 0.12 ng/mL</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ea029669-bc38-543f-bf54-d5cf4077dc3b",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "ea029669-bc38-543f-bf54-d5cf4077dc3b",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Lower urinary tract infection (resolved). No further dysuria reported. Source referral. Recorded 2025-09-24. Reported event or status date 2025-07."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:d030e53e-2905-5b49-bfdb-81216344fa73",
+          "display": "Sameer Roy"
+        },
+        "recordedDate": "2025-09-24",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "resolved",
+              "display": "Resolved"
+            }
+          ]
+        },
+        "code": {
+          "text": "Lower urinary tract infection"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000763-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Lower urinary tract infection (resolved). No further dysuria reported.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cc4c8a5c-6204-5086-b0b7-1d5ea3b6088c",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cc4c8a5c-6204-5086-b0b7-1d5ea3b6088c",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Prostate adenocarcinoma (under surveillance). Postoperative surveillance. Source referral. Recorded 2025-09-24. Reported event or status date 2025-04."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:d030e53e-2905-5b49-bfdb-81216344fa73",
+          "display": "Sameer Roy"
+        },
+        "recordedDate": "2025-09-24",
+        "code": {
+          "text": "Prostate adenocarcinoma"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000763-F02"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Prostate adenocarcinoma (under surveillance). Postoperative surveillance.</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:691ccc21-b49f-59fd-b6dc-fbc6694eb379",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "691ccc21-b49f-59fd-b6dc-fbc6694eb379",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/MedicationStatement"
+          ]
+        },
+        "note": [
+          {
+            "text": "Nitrofurantoin (completed). Past short course. No ongoing antibiotic listed. Source outside prescription. Recorded 2025-09-24. Reported event or status date 2025-07."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:d030e53e-2905-5b49-bfdb-81216344fa73",
+          "display": "Sameer Roy"
+        },
+        "status": "completed",
+        "dateAsserted": "2025-09-24",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "373543005",
+              "display": "Nitrofurantoin (substance)"
+            }
+          ],
+          "text": "Nitrofurantoin"
+        },
+        "effectivePeriod": {
+          "end": "2025-07"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0000763-F03"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC MedicationStatement: Nitrofurantoin (completed). Past short course. No ongoing antibiotic listed.</div>"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "resourceType": "Bundle",
+  "id": "SIM-C0004863",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2025-10-22T10:30:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+        "code": "V",
+        "display": "very restricted"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://echias.example/hip4/documents",
+    "value": "DOC-SIM-C0004863"
+  },
+  "type": "document",
+  "timestamp": "2025-10-22T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:e3821653-4937-5dea-b568-c42e8df44ba0",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "e3821653-4937-5dea-b568-c42e8df44ba0",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2025-10-22T10:30:00+05:30",
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "language": "en-IN",
+        "identifier": {
+          "system": "https://echias.example/hip4/compositions",
+          "value": "2c912213-1746-58ec-8cfe-cc18b0a11d87"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical Consultation report"
+        },
+        "subject": {
+          "reference": "urn:uuid:c48e7b90-e040-588f-867c-e235c063337b",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:bae57e79-8655-5df0-99ba-637c7a7cc905",
+          "display": "Encounter"
+        },
+        "date": "2025-10-22T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:78e36979-6206-5f64-92b1-7c0add5a3ce9",
+            "display": "Sneha Joshi"
+          }
+        ],
+        "title": "Recurrent biochemical hyperthyroidism",
+        "custodian": {
+          "reference": "urn:uuid:ab662fb6-74e3-5411-b152-5fa9e0c71c64",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "section": [
+          {
+            "title": "Reason for review",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>A repeat panel was requested after palpitations returned.</p></div>"
+            }
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:67c2c7c3-b3ec-541b-a9ea-a7b4fa5dd63a",
+                "display": "Graves hyperthyroidism (active). Persistent symptoms under endocrine follow-up."
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Graves hyperthyroidism (active). Persistent symptoms under endocrine follow-up.</p></div>"
+            }
+          },
+          {
+            "title": "Other observations",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "404684003",
+                  "display": "Clinical finding"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:49a743c4-afba-5a4a-8c23-68986167fcc3",
+                "display": "Reviewed result. TSH 0.01 mIU/L"
+              },
+              {
+                "reference": "urn:uuid:bbff6bd8-7f3f-508f-8f02-aa5843b28d04",
+                "display": "Reviewed result. Free T4 2.3 ng/dL"
+              },
+              {
+                "reference": "urn:uuid:f0e8e6c4-ad60-5409-abd2-8518410de2b3",
+                "display": "Reviewed result. ALT 24 U/L"
+              }
+            ],
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Reviewed result. TSH 0.01 mIU/L</p><p>Reviewed result. Free T4 2.3 ng/dL</p><p>Reviewed result. ALT 24 U/L</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\"><p>Synthetic outpatient consultation for Sneha Iyer on 2025-10-22</p><p>SIM Ernakulam Hospital / Sneha Joshi (Pathology)</p><p>Recurrent biochemical hyperthyroidism</p><p>A repeat panel was requested after palpitations returned.</p><p>Free T4 has risen since July and TSH remains suppressed. The outside clinic letter records discussion of definitive treatment.</p><p>The results were returned to the endocrine team for review.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:78e36979-6206-5f64-92b1-7c0add5a3ce9",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "78e36979-6206-5f64-92b1-7c0add5a3ce9",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "HPID",
+                  "display": "Healthcare Professional ID (HPID)"
+                }
+              ]
+            },
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "00-1000-0000-0014"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Joshi"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Practitioner: Sneha Joshi</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ab662fb6-74e3-5411-b152-5fa9e0c71c64",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "ab662fb6-74e3-5411-b152-5fa9e0c71c64",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://facility.ndhm.gov.in",
+            "value": "IN0000000004"
+          }
+        ],
+        "name": "SIM Ernakulam Hospital",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Organization: SIM Ernakulam Hospital</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c48e7b90-e040-588f-867c-e235c063337b",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "c48e7b90-e040-588f-867c-e235c063337b",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://nrces.in/ndhm/fhir/r4/CodeSystem/ndhm-identifier-type-code",
+                  "code": "ABHA",
+                  "display": "Ayushman Bharat Health Account (ABHA) ID"
+                }
+              ]
+            },
+            "system": "https://healthid.ndhm.gov.in",
+            "value": "00-0000-0000-0973"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://echias.example/hip4/patients",
+            "value": "HIP4-P000973"
+          }
+        ],
+        "name": [
+          {
+            "text": "Sneha Iyer"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1987-04-07",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Patient: Sneha Iyer</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bae57e79-8655-5df0-99ba-637c7a7cc905",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "bae57e79-8655-5df0-99ba-637c7a7cc905",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/encounters",
+            "value": "SIM-C0004863"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:c48e7b90-e040-588f-867c-e235c063337b",
+          "display": "Sneha Iyer"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:78e36979-6206-5f64-92b1-7c0add5a3ce9",
+              "display": "Sneha Joshi"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:ab662fb6-74e3-5411-b152-5fa9e0c71c64",
+          "display": "SIM Ernakulam Hospital"
+        },
+        "period": {
+          "start": "2025-10-22T10:00:00+05:30",
+          "end": "2025-10-22T10:30:00+05:30"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Encounter: Outpatient visit 2025-10-22</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:49a743c4-afba-5a4a-8c23-68986167fcc3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "49a743c4-afba-5a4a-8c23-68986167fcc3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "TSH"
+        },
+        "valueQuantity": {
+          "value": 0.01,
+          "unit": "mIU/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "m[IU]/L"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c48e7b90-e040-588f-867c-e235c063337b",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:bae57e79-8655-5df0-99ba-637c7a7cc905",
+          "display": "Outpatient visit 2025-10-22"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0004863-O01"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-10-22. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. TSH 0.01 mIU/L</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bbff6bd8-7f3f-508f-8f02-aa5843b28d04",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "bbff6bd8-7f3f-508f-8f02-aa5843b28d04",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "Free T4"
+        },
+        "valueQuantity": {
+          "value": 2.3,
+          "unit": "ng/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "ng/dL"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c48e7b90-e040-588f-867c-e235c063337b",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:bae57e79-8655-5df0-99ba-637c7a7cc905",
+          "display": "Outpatient visit 2025-10-22"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0004863-O02"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-10-22. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. Free T4 2.3 ng/dL</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f0e8e6c4-ad60-5409-abd2-8518410de2b3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "f0e8e6c4-ad60-5409-abd2-8518410de2b3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Observation"
+          ]
+        },
+        "code": {
+          "text": "ALT"
+        },
+        "valueQuantity": {
+          "value": 24,
+          "unit": "U/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "U/L"
+        },
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:c48e7b90-e040-588f-867c-e235c063337b",
+          "display": "Sneha Iyer"
+        },
+        "encounter": {
+          "reference": "urn:uuid:bae57e79-8655-5df0-99ba-637c7a7cc905",
+          "display": "Outpatient visit 2025-10-22"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/measurements",
+            "value": "SIM-C0004863-O03"
+          }
+        ],
+        "note": [
+          {
+            "text": "Reviewed on 2025-10-22. Collection date and performing site unknown."
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Observation: Reviewed result. ALT 24 U/L</div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:67c2c7c3-b3ec-541b-a9ea-a7b4fa5dd63a",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "67c2c7c3-b3ec-541b-a9ea-a7b4fa5dd63a",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+          ]
+        },
+        "note": [
+          {
+            "text": "Graves hyperthyroidism (active). Persistent symptoms under endocrine follow-up. Source referral. Recorded 2025-10-22. Reported event or status date 2025-10."
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:c48e7b90-e040-588f-867c-e235c063337b",
+          "display": "Sneha Iyer"
+        },
+        "recordedDate": "2025-10-22",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Graves hyperthyroidism"
+        },
+        "identifier": [
+          {
+            "system": "https://echias.example/hip4/history",
+            "value": "SIM-C0004863-F01"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-IN\" xml:lang=\"en-IN\">SYNTHETIC Condition: Graves hyperthyroidism (active). Persistent symptoms under endocrine follow-up.</div>"
+        }
+      }
+    }
+  ]
+}

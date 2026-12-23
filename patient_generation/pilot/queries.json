@@ -1,0 +1,238 @@
+[
+  {
+    "case_id": "Q01",
+    "patient_id": "SIM-P000063",
+    "as_of": "2025-08-01",
+    "hip_filter": null,
+    "situation": "School sports injury before the allergy interview.",
+    "expect_latest": [
+      "SIM-C0000311-F02",
+      "SIM-C0000312-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000313-F01"
+    ],
+    "interpretation": "A retrospective rash dated 2024 first enters the pilot in October 2025. Earlier allergy history is unknown."
+  },
+  {
+    "case_id": "Q02",
+    "patient_id": "SIM-P000063",
+    "as_of": "2026-06-01",
+    "hip_filter": null,
+    "situation": "Fall at practice after the rash interview.",
+    "expect_latest": [
+      "SIM-C0000315-F01",
+      "SIM-C0000315-F02",
+      "SIM-C0000312-F02"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000313-F01"
+    ],
+    "interpretation": "The later parent report supersedes the prior mention. A completed course is historical."
+  },
+  {
+    "case_id": "Q03",
+    "patient_id": "SIM-P000103",
+    "as_of": "2026-07-12",
+    "hip_filter": null,
+    "situation": "Collapse after treatment. Check whether an access port remains.",
+    "expect_latest": [
+      "SIM-C0000515-F01",
+      "SIM-C0000514-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000512-F02"
+    ],
+    "interpretation": "Port removal supersedes the earlier insertion record."
+  },
+  {
+    "case_id": "Q04",
+    "patient_id": "SIM-P000114",
+    "as_of": "2026-05-10",
+    "hip_filter": null,
+    "situation": "Unidentified fall victim matched by synthetic patient ID.",
+    "expect_latest": [
+      "SIM-C0000568-F02",
+      "SIM-C0000567-F01",
+      "SIM-C0000567-F03",
+      "SIM-C0000570-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000566-F04",
+      "SIM-C0000768-F02",
+      "SIM-C0000770-F01"
+    ],
+    "interpretation": "Show reported diclofenac hives and the medication change. Exclude the other Aditi Das."
+  },
+  {
+    "case_id": "Q05",
+    "patient_id": "SIM-P000124",
+    "as_of": "2026-03-15",
+    "hip_filter": null,
+    "situation": "Trauma handover after prior head and neck treatment.",
+    "expect_latest": [
+      "SIM-C0000617-F01",
+      "SIM-C0000619-F02",
+      "SIM-C0000618-F02"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000620-F01"
+    ],
+    "interpretation": "The April shoulder review has not happened at the cut-off."
+  },
+  {
+    "case_id": "Q06",
+    "patient_id": "SIM-P000153",
+    "as_of": "2026-06-01",
+    "hip_filter": null,
+    "situation": "Check treatment history during an unscheduled presentation.",
+    "expect_latest": [
+      "SIM-C0000765-F01",
+      "SIM-C0000765-F02",
+      "SIM-C0000763-F03"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000763-F02"
+    ],
+    "interpretation": "Keep proposed therapy distinct from completed surgery and a past antibiotic course."
+  },
+  {
+    "case_id": "Q07",
+    "patient_id": "SIM-P000154",
+    "as_of": "2026-08-01",
+    "hip_filter": null,
+    "situation": "Second same-name patient presents after a hand injury.",
+    "expect_latest": [
+      "SIM-C0000768-F02",
+      "SIM-C0000770-F01",
+      "SIM-C0000770-F02"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000568-F02",
+      "SIM-C0000568-F01",
+      "SIM-C0000768-F01"
+    ],
+    "interpretation": "The record includes latex and surgery, without the older patient’s knee or drug history."
+  },
+  {
+    "case_id": "Q08",
+    "patient_id": "SIM-P000284",
+    "as_of": "2026-02-01",
+    "hip_filter": null,
+    "situation": "Breathlessness while travelling before the delayed cough review.",
+    "expect_latest": [
+      "SIM-C0001418-F01",
+      "SIM-C0001416-F03",
+      "SIM-C0001418-F02"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0001420-F01"
+    ],
+    "interpretation": "Historical resolution was disclosed later. Unknown allergy status stays unknown."
+  },
+  {
+    "case_id": "Q09",
+    "patient_id": "SIM-P000683",
+    "as_of": "2026-05-01",
+    "hip_filter": null,
+    "situation": "Fall during travel with an incomplete medicine list.",
+    "expect_latest": [
+      "SIM-C0003415-F01",
+      "SIM-C0003412-F01",
+      "SIM-C0003411-F02",
+      "SIM-C0003415-F02"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0003414-F01"
+    ],
+    "interpretation": "Expose the last anticoagulant entry without inferring the last dose. The iron course ended."
+  },
+  {
+    "case_id": "Q10",
+    "patient_id": "SIM-P000744",
+    "as_of": "2026-05-02",
+    "hip_filter": null,
+    "situation": "Acute breathlessness after a previous admission.",
+    "expect_latest": [
+      "SIM-C0003720-F01",
+      "SIM-C0003720-F02",
+      "SIM-C0003719-F02",
+      "SIM-C0003717-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0003716-F04"
+    ],
+    "interpretation": "Preserve past steroid use. Do not revive superseded endocrine therapy."
+  },
+  {
+    "case_id": "Q11",
+    "patient_id": "SIM-P000973",
+    "as_of": "2026-02-10",
+    "hip_filter": null,
+    "situation": "Check thyroid treatment status before the updated letter arrived.",
+    "expect_latest": [
+      "SIM-C0004864-F01",
+      "SIM-C0004862-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0004865-F01",
+      "SIM-C0004865-F05"
+    ],
+    "interpretation": "January treatment is only confirmed in May. Show the date of the last known medication entry."
+  },
+  {
+    "case_id": "Q12",
+    "patient_id": "SIM-P000973",
+    "as_of": "2026-06-01",
+    "hip_filter": null,
+    "situation": "Follow-up to the earlier thyroid history query.",
+    "expect_latest": [
+      "SIM-C0004865-F01",
+      "SIM-C0004865-F03",
+      "SIM-C0004865-F05"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0004864-F01",
+      "SIM-C0004862-F01"
+    ],
+    "interpretation": "Completed treatment and the changed medication list are now present."
+  },
+  {
+    "case_id": "Q13",
+    "patient_id": "SIM-P000114",
+    "as_of": "2026-06-01",
+    "hip_filter": [
+      "HIP5"
+    ],
+    "situation": "Scope restricted to Chennai records only.",
+    "expect_latest": [
+      "SIM-C0000568-F01",
+      "SIM-C0000568-F02",
+      "SIM-C0000570-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000567-F03",
+      "SIM-C0000569-F01"
+    ],
+    "interpretation": "Ernakulam-only records stay outside the filtered result. This tests filtering, not authorization."
+  },
+  {
+    "case_id": "Q14",
+    "patient_id": "SIM-P000154",
+    "as_of": "2026-08-01",
+    "hip_filter": [
+      "HIP4"
+    ],
+    "situation": "Scope restricted to Ernakulam records only.",
+    "expect_latest": [
+      "SIM-C0000766-F04",
+      "SIM-C0000769-F01"
+    ],
+    "exclude_from_latest": [
+      "SIM-C0000770-F01",
+      "SIM-C0000768-F02",
+      "SIM-C0000568-F02"
+    ],
+    "interpretation": "Do not import a later surgery from a different provider or facts from the namesake."
+  }
+]
