@@ -2,6 +2,8 @@
 
 Emergency Critical Health Information Access System is a local prototype for testing emergency access to **synthetic records** across independent healthcare providers. The integrated pilot covers ten people and 50 FHIR documents across three hospitals. The older five-patient, 18-document demo remains separate.
 
+For the offline 100- and 1,000-patient research cohorts, see [generation and verification](patient_generation/longitudinal/README.md) and the [validation record](patient_generation/longitudinal/RESULTS.md). These exports preserve the integrated pilot and do not switch the running application to a different cohort.
+
 ## Run the integrated pilot
 
 From the project root, use Docker Desktop with Linux containers, Python 3.12 in an active virtual environment and Node 22.19 or compatible. Install dependencies and build the UI on first use.

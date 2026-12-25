@@ -63,6 +63,11 @@ def load():
     files = build()
     verify(ROOT / "pilot", files)
     catalog = load_pilot()
+    return project_rows(files, catalog)
+
+
+def project_rows(files, catalog):
+    """Pure seed projection shared with the isolated, offline dataset compatibility check."""
 
     def rows(name):
         return list(csv.DictReader(StringIO(files[name + ".csv"].decode("utf-8"))))
